@@ -1,5 +1,5 @@
 - ### Library
-	- [Arithmetic](Library:-Arithmetic)
+	- [Arithmetic](Library\:-Arithmetic)
 	- [Binary](Library:-Binary)
 	- [Collections](Library:-Collections)
 	- [Comparison](Library:-Comparison)
