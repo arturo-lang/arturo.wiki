@@ -1,4 +1,4 @@
-# Arturo Programming Language documentation
+# Arturo Programming Language reference
 
 Here you will find everything (hopefully) to successfully get started with Arturo.
 
