@@ -1,6 +1,4 @@
-**Functions**
-
----
+## Functions
 
 <!--ts-->
    * [add](#add)

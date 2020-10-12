@@ -1,6 +1,4 @@
-**Functions**
-
----
+## Functions
 
 <!--ts-->
    * [and?](#and)
