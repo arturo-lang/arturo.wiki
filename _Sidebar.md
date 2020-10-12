@@ -1,6 +1,5 @@
 ![Logo](https://github.com/arturo-lang/arturo/wiki/images/logo.png)
 
-### Arturo
 <hr>
 
 ### [Home](/arturo-lang/arturo/wiki)
