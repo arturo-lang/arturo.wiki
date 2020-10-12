@@ -2,7 +2,7 @@
 
 Here you will find everything (hopefully) to successfully get started with Arturo.
 
-## Library Reference
+## Library
 - [Arithmetic](Library-‣-Arithmetic)
 - [Binary](Library-‣-Binary)
 - [Collections](Library-‣-Collections)
