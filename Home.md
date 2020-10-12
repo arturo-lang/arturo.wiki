@@ -1,21 +1,15 @@
 # Arturo Programming Language reference
 
-Here you will find everything (hopefully) to successfully get started with Arturo.
+## Welcome to Arturo!
 
-## Library
-- [Arithmetic](Library-‣-Arithmetic)
-- [Binary](Library-‣-Binary)
-- [Collections](Library-‣-Collections)
-- [Comparison](Library-‣-Comparison)
-- [Conversion](Library-‣-Conversion)
-- [Core](Library-‣-Core)
-- [Crypto](Library-‣-Crypto)
-- [Dates](Library-‣-Dates)
-- [Files](Library-‣-Files)
-- [Logic](Library-‣-Logic)
-- [Net](Library-‣-Net)
-- [Numbers](Library-‣-Numbers)
-- [Path](Library-‣-Path)
-- [Reflection](Library-‣-Reflection)
-- [Shell](Library-‣-Shell)
-- [Strings](Library-‣-Strings)
+### The simple, modern and portable<br>interpreted programming language for efficient scripting.
+
+In this wiki, you will find everything (or - hopefully - mostly everything) you need, in order to get successfully started with Arturo. As you will soon or later realise, Arturo is practically a no-syntax language that is designed to make easier for you, so that you can be productive without bothering too much with the language.
+
+In any case, here's what you can find here...
+
+## At a glance
+
+|    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/language.png)   |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/terminal.png)    | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/library.png) |
+|-------------------------|-------------------|-------------------------|
+|    **[Language Reference](language)**   |    **[Command Line](terminal)**   |    **[Library Reference](library)**    |
