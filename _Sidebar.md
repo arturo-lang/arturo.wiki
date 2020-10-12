@@ -2,6 +2,8 @@
 # Arturo
 
 ### [Home](/arturo-lang/arturo/wiki)
+<hr>
+
 ### [Language](Language)
 ### [Terminal](Terminal)
 ### [Library](Library)
