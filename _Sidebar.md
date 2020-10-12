@@ -1,4 +1,6 @@
 ![Logo](logo.png)
+# Arturo
+
 - **[Home](/arturo-lang/arturo/wiki)**
 - **[Library](Library)**
 	- [Arithmetic](Library-‣-Arithmetic)
