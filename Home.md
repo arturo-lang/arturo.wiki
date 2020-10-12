@@ -1,8 +1,8 @@
-## Arturo Programming Language documentation
+# Arturo Programming Language documentation
 
 Here you will find everything (hopefully) to successfully get started with Arturo.
 
-### Library
+## Library
 - [Arithmetic](Library-‣-Arithmetic)
 - [Binary](Library-‣-Binary)
 - [Collections](Library-‣-Collections)
