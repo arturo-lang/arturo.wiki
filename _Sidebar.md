@@ -3,6 +3,7 @@
 <hr>
 
 ### [Home](/arturo-lang/arturo/wiki)
+### [Getting Started](Getting-Started)
 ### [Language](Language)
 ### [Terminal](Terminal)
 ### [Library](Library)
