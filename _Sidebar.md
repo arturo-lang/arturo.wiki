@@ -5,7 +5,7 @@
 ### [Home](/arturo-lang/arturo/wiki)
 ### [Getting Started](Getting-Started)
 ### [Language](Language)
-### [Terminal](Terminal)
+### [Command Line](Command-Line)
 ### [Library](Library)
 - [Arithmetic](Library-‣-Arithmetic)
 - [Binary](Library-‣-Binary)
