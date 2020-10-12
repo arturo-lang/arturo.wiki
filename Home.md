@@ -13,3 +13,9 @@ In any case, here's what you can find here...
 |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/language.png)   |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/terminal.png)    | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/library.png) |
 |-------------------------|-------------------|-------------------------|
 |    **[Language Reference](Language)**   |    **[Command Line](Terminal)**   |    **[Library Reference](Library)**    |
+
+## Code examples
+
+If you're more of a hands-on coder (trust me, I do undestand you) and want to see the language in action, just [look into the /examples folder](https://github.com/arturo-lang/arturo/wiki/). There you will find **lots** of *working* (and tested) examples, mostly following questions from Rosetta Code and Project Euler. 
+
+If you want to contribute your own, feel free to submit a pull request and it will be taken care of! ;-)
