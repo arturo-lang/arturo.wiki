@@ -2,6 +2,8 @@
 # Arturo
 
 ### [Home](/arturo-lang/arturo/wiki)
+### [Language](Language)
+### [Terminal](Terminal)
 ### [Library](Library)
 - [Arithmetic](Library-‣-Arithmetic)
 - [Binary](Library-‣-Binary)
