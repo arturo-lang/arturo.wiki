@@ -1,9 +1,9 @@
-![Logo](logo.png)
-# Arturo
+![Logo](https://github.com/arturo-lang/arturo/wiki/images/logo.png)
 
-### [Home](/arturo-lang/arturo/wiki)
+### Arturo
 <hr>
 
+### [Home](/arturo-lang/arturo/wiki)
 ### [Language](Language)
 ### [Terminal](Terminal)
 ### [Library](Library)
