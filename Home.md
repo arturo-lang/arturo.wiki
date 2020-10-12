@@ -10,9 +10,9 @@ In any case, here's what you can find here...
 
 ## At a glance
 
-|    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/language.png)   |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/terminal.png)    | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/library.png) |
-|-------------------------|-------------------|-------------------------|
-|    **[Language Reference](Language)**   |    **[Command Line](Terminal)**   |    **[Library Reference](Library)**    |
+|    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/getting-started.png)   | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/language.png)   |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/terminal.png)    | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/library.png) |
+|-------------------------|-------------------|-------------------|-------------------------|
+|    **[Getting Started](Getting-Started)**   | **[Language Reference](Language)**   |    **[Command Line](Terminal)**   |    **[Library Reference](Library)**    |
 
 ## Examples
 
