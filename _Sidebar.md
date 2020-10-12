@@ -1,4 +1,4 @@
-** Library
+** Library **
 	- [Arithmetic](Library-%5C-Arithmetic)
 	- [Binary](Library-%5C-Binary)
 	- [Collections](Library-%5C-Collections)
