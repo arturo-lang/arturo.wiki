@@ -1,4 +1,29 @@
-# Strings
+---
+
+<!--ts-->
+   * [capitalize](#capitalize)
+   * [color](#color)
+   * [levenshtein](#levenshtein)
+   * [lower](#lower)
+   * [lower?](#lower-1)
+   * [match](#match)
+   * [numeric?](#numeric)
+   * [pad](#pad)
+   * [prefix](#prefix)
+   * [prefix?](#prefix-1)
+   * [render](#render)
+   * [replace](#replace)
+   * [strip](#strip)
+   * [suffix](#suffix)
+   * [suffix?](#suffix-1)
+   * [upper](#upper)
+   * [upper?](#upper-1)
+   * [whitespace?](#whitespace)
+
+<!--te-->
+
+---
+
 
 ## capitalize
 
@@ -31,7 +56,7 @@ Get colored version of given string
 <b>color</b> <ins>string</ins> <i>:string</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
@@ -158,7 +183,7 @@ Align string by adding given padding (spaces)
     <ins>padding</ins> <i>:integer</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
@@ -203,7 +228,7 @@ Check if string starts with given prefix
         <ins>start</ins> <i>:string</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
@@ -226,7 +251,7 @@ Render template with |string| interpolation
 <b>render</b> <ins>template</ins> <i>:string</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
@@ -251,7 +276,7 @@ Look for substring in given string and replace them given replacement
         <ins>replacement</ins> <i>:string</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
@@ -315,7 +340,7 @@ Check if string ends with given suffix
         <ins>ending</ins> <i>:string</i>
 </pre>
 
-### Attributes
+#### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|

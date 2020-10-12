@@ -1,0 +1,86 @@
+---
+
+<!--ts-->
+   * [exists?](#exists)
+   * [read](#read)
+   * [write](#write)
+
+<!--te-->
+
+---
+
+
+## exists?
+
+#### Description
+
+Check if given file exists
+
+#### Usage
+
+<pre>
+<b>exists?</b> <ins>file</ins> <i>:string</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|dir||check for directory|
+
+
+#### Returns
+
+- *:boolean*
+
+## read
+
+#### Description
+
+Read file from given path
+
+#### Usage
+
+<pre>
+<b>read</b> <ins>file</ins> <i>:string</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|lines||read file lines into block|
+|json||read json file into a valid value|
+|binary||read as binary|
+
+
+#### Returns
+
+- *:string*  
+- *:binary*  
+- *:block*
+
+## write
+
+#### Description
+
+Write content to file at given path
+
+#### Usage
+
+<pre>
+<b>write</b> <ins>file</ins> <i>:string</i>
+      <ins>content</ins> <i>:any</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|json||write value as json|
+|binary||write as binary|
+
+
+#### Returns
+
+- *:null*
