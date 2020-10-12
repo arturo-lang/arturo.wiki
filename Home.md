@@ -12,4 +12,4 @@ In any case, here's what you can find here...
 
 |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/language.png)   |    ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/terminal.png)    | ![Language Reference](https://github.com/arturo-lang/arturo/wiki/images/library.png) |
 |-------------------------|-------------------|-------------------------|
-|    **[Language Reference](language)**   |    **[Command Line](terminal)**   |    **[Library Reference](library)**    |
+|    **[Language Reference](Language)**   |    **[Command Line](Terminal)**   |    **[Library Reference](Library)**    |
