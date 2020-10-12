@@ -1,6 +1,4 @@
----
-title: "Library: Arithmetic"
----
+
 ## Functions
 
 <!--ts-->
