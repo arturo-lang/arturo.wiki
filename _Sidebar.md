@@ -1,3 +1,4 @@
+- **[Home](/arturo-lang/arturo/wiki)**
 - **Library**
 	- [Arithmetic](Library-‣-Arithmetic)
 	- [Binary](Library-‣-Binary)
