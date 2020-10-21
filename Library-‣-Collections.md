@@ -10,6 +10,7 @@
    * [empty?](#empty-1)
    * [filter](#filter)
    * [first](#first)
+   * [flatten](#flatten)
    * [fold](#fold)
    * [in](#in)
    * [in?](#in-1)
@@ -28,7 +29,9 @@
    * [reverse](#reverse)
    * [sample](#sample)
    * [select](#select)
+   * [set](#set)
    * [shuffle](#shuffle)
+   * [size](#size)
    * [slice](#slice)
    * [sort](#sort)
    * [split](#split)
@@ -90,7 +93,7 @@ Append value to given collection
 #### Usage
 
 <pre>
-<b>append</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:block</i>
+<b>append</b> <ins>collection</ins> <i>:char</i> <i>:string</i> <i>:literal</i> <i>:block</i>
        <ins>value</ins> <i>:any</i>
 </pre>
 
@@ -222,11 +225,29 @@ Return the first item of the given collection
 
 - *:any*
 
+## flatten
+
+#### Description
+
+Flatten given collection by eliminating nested blocks
+
+#### Usage
+
+<pre>
+<b>flatten</b> <ins>collection</ins> <i>:block</i>
+</pre>
+
+
+
+#### Returns
+
+- *:block*
+
 ## fold
 
 #### Description
 
-Fold collection's items by applying given action
+Fold collection's items by applying given action and an initial seed value
 
 #### Usage
 
@@ -240,13 +261,14 @@ Fold collection's items by applying given action
 
 |Attribute|Type|Description|
 |---|---|---|
-|first|<i>:any</i>|use given first value|
+|seed|<i>:any</i>|use specific seed value|
+|right||perform right folding|
 
 
 #### Returns
 
 - *:null*  
-- *:any*
+- *:block*
 
 ## in
 
@@ -606,6 +628,26 @@ Get collection's items that fulfil given condition
 - *:null*  
 - *:block*
 
+## set
+
+#### Description
+
+Set collection's item at index to given value
+
+#### Usage
+
+<pre>
+<b>set</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
+    <ins>index</ins> <i>:integer</i> <i>:string</i> <i>:literal</i>
+    <ins>value</ins> <i>:any</i>
+</pre>
+
+
+
+#### Returns
+
+- *:null*
+
 ## shuffle
 
 #### Description
@@ -624,6 +666,24 @@ Get given collection shuffled
 
 - *:null*  
 - *:block*
+
+## size
+
+#### Description
+
+Get size/length of given collection
+
+#### Usage
+
+<pre>
+<b>size</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
+</pre>
+
+
+
+#### Returns
+
+- *:integer*
 
 ## slice
 
@@ -650,7 +710,7 @@ Get a slice of collection between given indices
 
 #### Description
 
-Sort given block
+Sort given block in ascending order
 
 #### Usage
 
@@ -658,6 +718,13 @@ Sort given block
 <b>sort</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
 </pre>
 
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|as|<i>:literal</i>|localized by ISO 639-1 language code|
+|sensitive||case-sensitive sort|
+|descending||sort descending|
 
 
 #### Returns

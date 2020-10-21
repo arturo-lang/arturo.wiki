@@ -28,6 +28,7 @@ Format given value as given type (attribute)
 |binary||format integer as binary|
 |hex||format integer as hexadecimal|
 |octal||format integer as octal|
+|ascii*||transliterate string to ASCII|
 
 
 #### Returns

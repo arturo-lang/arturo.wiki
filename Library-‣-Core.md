@@ -1,6 +1,7 @@
 ## Functions
 
 <!--ts-->
+   * [call](#call)
    * [case](#case)
    * [clear](#clear)
    * [do](#do)
@@ -30,6 +31,25 @@
 
 ---
 
+
+## call
+
+#### Description
+
+Call function with given list of parameters
+
+#### Usage
+
+<pre>
+<b>call</b> <ins>function</ins> <i>:string</i> <i>:literal</i> <i>:function</i>
+     <ins>params</ins> <i>:block</i>
+</pre>
+
+
+
+#### Returns
+
+- *:any*
 
 ## case
 

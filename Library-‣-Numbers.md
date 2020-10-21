@@ -15,9 +15,11 @@
    * [csech](#csech)
    * [ctan](#ctan)
    * [ctanh](#ctanh)
+   * [even?](#even)
    * [factors](#factors)
    * [gcd](#gcd)
    * [median](#median)
+   * [odd?](#odd)
    * [prime?](#prime)
    * [product](#product)
    * [random](#random)
@@ -288,6 +290,24 @@ Calculate the hyperbolic cotangent of given angle
 
 - *:floating*
 
+## even?
+
+#### Description
+
+Check if given number is even
+
+#### Usage
+
+<pre>
+<b>even?</b> <ins>number</ins> <i>:integer</i>
+</pre>
+
+
+
+#### Returns
+
+- *:null*
+
 ## factors
 
 #### Description
@@ -348,6 +368,24 @@ Get median from given collection of numbers
 - *:null*  
 - *:integer*  
 - *:floating*
+
+## odd?
+
+#### Description
+
+Check if given number is odd
+
+#### Usage
+
+<pre>
+<b>odd?</b> <ins>number</ins> <i>:integer</i>
+</pre>
+
+
+
+#### Returns
+
+- *:null*
 
 ## prime?
 

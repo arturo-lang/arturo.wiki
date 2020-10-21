@@ -1,12 +1,32 @@
 ## Functions
 
 <!--ts-->
+   * [module](#module)
    * [relative](#relative)
 
 <!--te-->
 
 ---
 
+
+## module
+
+#### Description
+
+Get module path for given name
+
+#### Usage
+
+<pre>
+<b>module</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
+</pre>
+
+
+
+#### Returns
+
+- *:null*  
+- *:string*
 
 ## relative
 

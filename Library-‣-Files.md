@@ -51,6 +51,10 @@ Read file from given path
 |---|---|---|
 |lines||read file lines into block|
 |json||read json file into a valid value|
+|csv||read CSV file into a block of rows|
+|withHeaders||read CSV headers|
+|html*||read html file into node dictionary|
+|markdown*||read markdown and convert to html|
 |binary||read as binary|
 
 

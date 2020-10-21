@@ -9,6 +9,9 @@
    * [info](#info)
    * [inspect](#inspect)
    * [is?](#is)
+   * [set?](#set)
+   * [stack](#stack)
+   * [symbols](#symbols)
    * [type](#type)
 
 <!--te-->
@@ -167,6 +170,60 @@ Check if given parameter is of a specific datatype
 #### Returns
 
 - *:boolean*
+
+## set?
+
+#### Description
+
+Check if given variable is defined
+
+#### Usage
+
+<pre>
+<b>set?</b> <ins>symbol</ins> <i>:literal</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
+
+## stack
+
+#### Description
+
+Get current stack
+
+#### Usage
+
+<pre>
+<b>stack</b> 
+</pre>
+
+
+
+#### Returns
+
+- *:dictionary*
+
+## symbols
+
+#### Description
+
+Get currently defined symbols
+
+#### Usage
+
+<pre>
+<b>symbols</b> 
+</pre>
+
+
+
+#### Returns
+
+- *:dictionary*
 
 ## type
 
