@@ -17,7 +17,7 @@ Show webview window with given url
 #### Usage
 
 <pre>
-<b>webview*</b> <ins>url</ins> <i>:string</i> <i>:literal</i>
+<b>webview</b> <ins>url</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Attributes
