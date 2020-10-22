@@ -538,7 +538,7 @@ Get list of numbers in given range (inclusive)
 
 #### Returns
 
-- *:null*
+- *:block*
 
 ## remove
 

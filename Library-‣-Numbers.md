@@ -19,7 +19,9 @@
    * [factors](#factors)
    * [gcd](#gcd)
    * [median](#median)
+   * [negative?](#negative)
    * [odd?](#odd)
+   * [positive?](#positive)
    * [prime?](#prime)
    * [product](#product)
    * [random](#random)
@@ -31,6 +33,7 @@
    * [sum](#sum)
    * [tan](#tan)
    * [tanh](#tanh)
+   * [zero?](#zero)
 
 <!--te-->
 
@@ -306,7 +309,7 @@ Check if given number is even
 
 #### Returns
 
-- *:null*
+- *:boolean*
 
 ## factors
 
@@ -369,6 +372,24 @@ Get median from given collection of numbers
 - *:integer*  
 - *:floating*
 
+## negative?
+
+#### Description
+
+Check if given number is negative
+
+#### Usage
+
+<pre>
+<b>negative?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
+
 ## odd?
 
 #### Description
@@ -385,7 +406,25 @@ Check if given number is odd
 
 #### Returns
 
-- *:null*
+- *:boolean*
+
+## positive?
+
+#### Description
+
+Check if given number is positive
+
+#### Usage
+
+<pre>
+<b>positive?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
 
 ## prime?
 
@@ -587,3 +626,21 @@ Calculate the hyperbolic tangent of given angle
 #### Returns
 
 - *:floating*
+
+## zero?
+
+#### Description
+
+Check if given number is zero
+
+#### Usage
+
+<pre>
+<b>zero?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*

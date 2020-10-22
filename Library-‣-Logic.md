@@ -2,8 +2,11 @@
 
 <!--ts-->
    * [and?](#and)
+   * [nand?](#nand)
+   * [nor?](#nor)
    * [not?](#not)
    * [or?](#or)
+   * [xnor?](#xnor)
    * [xor?](#xor)
 
 <!--te-->
@@ -21,6 +24,44 @@ Return the logical AND for the given values
 
 <pre>
 <b>and?</b> <ins>valueA</ins> <i>:boolean</i>
+     <ins>valueB</ins> <i>:boolean</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
+
+## nand?
+
+#### Description
+
+Return the logical NAND for the given values
+
+#### Usage
+
+<pre>
+<b>nand?</b> <ins>valueA</ins> <i>:boolean</i>
+      <ins>valueB</ins> <i>:boolean</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
+
+## nor?
+
+#### Description
+
+Return the logical NOR for the given values
+
+#### Usage
+
+<pre>
+<b>nor?</b> <ins>valueA</ins> <i>:boolean</i>
      <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
@@ -59,6 +100,25 @@ Return the logical OR for the given values
 <pre>
 <b>or?</b> <ins>valueA</ins> <i>:boolean</i>
     <ins>valueB</ins> <i>:boolean</i>
+</pre>
+
+
+
+#### Returns
+
+- *:boolean*
+
+## xnor?
+
+#### Description
+
+Return the logical XNOR for the given values
+
+#### Usage
+
+<pre>
+<b>xnor?</b> <ins>valueA</ins> <i>:boolean</i>
+      <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
 
