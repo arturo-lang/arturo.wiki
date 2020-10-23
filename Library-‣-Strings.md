@@ -26,7 +26,6 @@
 
 ---
 
-
 ## capitalize
 
 #### Description
@@ -38,8 +37,6 @@ Convert given string to capitalized
 <pre>
 <b>capitalize</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -92,8 +89,6 @@ Get the Levenshtein edit distance between given strings
             <ins>stringB</ins> <i>:string</i>
 </pre>
 
-
-
 #### Returns
 
 - *:integer*
@@ -109,8 +104,6 @@ Convert given string to lowercase
 <pre>
 <b>lower</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -129,8 +122,6 @@ Check if given string is lowercase
 <b>lower?</b> <ins>string</ins> <i>:string</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -148,8 +139,6 @@ Get matches within string using given regular expression
       <ins>regex</ins> <i>:string</i>
 </pre>
 
-
-
 #### Returns
 
 - *:block*
@@ -165,8 +154,6 @@ Check if given string contains a valid number
 <pre>
 <b>numeric?</b> <ins>string</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 
@@ -209,8 +196,6 @@ Add given prefix to string
 <b>prefix</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
        <ins>start</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 
@@ -302,8 +287,6 @@ Strip whitespace from given string
 <b>strip</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -321,8 +304,6 @@ Add given suffix to string
 <b>suffix</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
        <ins>ending</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 
@@ -365,8 +346,6 @@ Convert given string to uppercase
 <b>upper</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -384,8 +363,6 @@ Check if given string is uppercase
 <b>upper?</b> <ins>string</ins> <i>:string</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -401,8 +378,6 @@ Check if given string consists only of whitespace
 <pre>
 <b>whitespace?</b> <ins>string</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 

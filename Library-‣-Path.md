@@ -10,7 +10,6 @@
 
 ---
 
-
 ## module
 
 #### Description
@@ -22,8 +21,6 @@ Get module path for given name
 <pre>
 <b>module</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -41,8 +38,6 @@ Get relative path for given path based on current script's location
 <pre>
 <b>relative</b> <ins>path</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 

@@ -33,7 +33,6 @@
 
 ---
 
-
 ## call
 
 #### Description
@@ -46,8 +45,6 @@ Call function with given list of parameters
 <b>call</b> <ins>function</ins> <i>:string</i> <i>:literal</i> <i>:function</i>
      <ins>params</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -65,8 +62,6 @@ Initiate a case block to check for different cases
 <b>case</b> <ins>predicate</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -82,8 +77,6 @@ Clear terminal
 <pre>
 <b>clear</b> 
 </pre>
-
-
 
 #### Returns
 
@@ -124,8 +117,6 @@ Perform action, if last condition was not true
 <b>else</b> <ins>alternative</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -165,8 +156,6 @@ Make all symbols within current context global
 <b>globalize</b> 
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -183,8 +172,6 @@ Perform action, if given condition is true
 <b>if</b> <ins>condition</ins> <i>:boolean</i>
    <ins>action</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -203,8 +190,6 @@ Perform action, if given condition is true and return condition
     <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -220,8 +205,6 @@ Print prompt and get user input
 <pre>
 <b>input</b> <ins>prompt</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 
@@ -240,8 +223,6 @@ Set symbol to given value
     <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -258,8 +239,6 @@ Create new value by cloning given one
 <b>new</b> <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:any*
@@ -275,8 +254,6 @@ Pause program's execution for the given amount of milliseconds
 <pre>
 <b>pause</b> <ins>time</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -317,8 +294,6 @@ Print given value to screen with newline
 <b>print</b> <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -335,8 +310,6 @@ Print given value to screen
 <b>prints</b> <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -352,8 +325,6 @@ Push given value to stack
 <pre>
 <b>push</b> <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -372,8 +343,6 @@ Repeat action the given number of times
        <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -389,8 +358,6 @@ Return given value from current function
 <pre>
 <b>return</b> <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -408,8 +375,6 @@ Perform action and catch possible errors
 <b>try</b> <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -425,8 +390,6 @@ Perform action, catch possible errors and return status
 <pre>
 <b>try?</b> <ins>action</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -445,8 +408,6 @@ Execute action until the given condition is true
       <ins>condition</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -462,8 +423,6 @@ Get symbol value by given name
 <pre>
 <b>var</b> <ins>symbol</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -482,8 +441,6 @@ Check if a specific condition is fulfilled and if so, execute given action
       <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -500,8 +457,6 @@ Execute action while the given condition is true
 <b>while</b> <ins>condition</ins> <i>:block</i>
       <ins>action</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 

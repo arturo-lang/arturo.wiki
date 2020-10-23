@@ -41,7 +41,6 @@
 
 ---
 
-
 ## abs
 
 #### Description
@@ -53,8 +52,6 @@ Get the absolute value for given integer
 <pre>
 <b>abs</b> <ins>value</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -72,8 +69,6 @@ Calculate the inverse cosine of given angle
 <b>acos</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -89,8 +84,6 @@ Calculate the inverse hyperbolic cosine of given angle
 <pre>
 <b>acosh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -108,8 +101,6 @@ Calculate the inverse sine of given angle
 <b>asin</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -125,8 +116,6 @@ Calculate the inverse hyperbolic sine of given angle
 <pre>
 <b>asinh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -144,8 +133,6 @@ Calculate the inverse tangent of given angle
 <b>atan</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -162,8 +149,6 @@ Calculate the inverse hyperbolic tangent of given angle
 <b>atanh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -179,8 +164,6 @@ Get average from given collection of numbers
 <pre>
 <b>average</b> <ins>collection</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -199,8 +182,6 @@ Calculate the cosine of given angle
 <b>cos</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -216,8 +197,6 @@ Calculate the hyperbolic cosine of given angle
 <pre>
 <b>cosh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -235,8 +214,6 @@ Calculate the cosecant of given angle
 <b>csec</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -252,8 +229,6 @@ Calculate the hyperbolic cosecant of given angle
 <pre>
 <b>csech</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -271,8 +246,6 @@ Calculate the cotangent of given angle
 <b>ctan</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -289,8 +262,6 @@ Calculate the hyperbolic cotangent of given angle
 <b>ctanh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -306,8 +277,6 @@ Check if given number is even
 <pre>
 <b>even?</b> <ins>number</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -348,8 +317,6 @@ Calculate greatest common divisor for given collection of integers
 <b>gcd</b> <ins>numbers</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:integer*
@@ -365,8 +332,6 @@ Get median from given collection of numbers
 <pre>
 <b>median</b> <ins>collection</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -386,8 +351,6 @@ Check if given number is negative
 <b>negative?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -403,8 +366,6 @@ Check if given number is odd
 <pre>
 <b>odd?</b> <ins>number</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -422,8 +383,6 @@ Check if given number is positive
 <b>positive?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -440,8 +399,6 @@ Check if given integer is prime
 <b>prime?</b> <ins>number</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -457,8 +414,6 @@ Calculate the product of all values in given list
 <pre>
 <b>product</b> <ins>numbers</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -478,8 +433,6 @@ Get a random integer between given limits
        <ins>upperLimit</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:integer*
@@ -495,8 +448,6 @@ Calculate the secant of given angle
 <pre>
 <b>sec</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -514,8 +465,6 @@ Calculate the hyperbolic secant of given angle
 <b>sech</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -531,8 +480,6 @@ Calculate the sine of given angle
 <pre>
 <b>sin</b> <ins>angle</ins> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -550,8 +497,6 @@ Calculate the hyperbolic sine of given angle
 <b>sinh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -568,8 +513,6 @@ Get square root of given value
 <b>sqrt</b> <ins>value</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -585,8 +528,6 @@ Calculate the sum of all values in given list
 <pre>
 <b>sum</b> <ins>numbers</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -605,8 +546,6 @@ Calculate the tangent of given angle
 <b>tan</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -623,8 +562,6 @@ Calculate the hyperbolic tangent of given angle
 <b>tanh</b> <ins>angle</ins> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:floating*
@@ -640,8 +577,6 @@ Check if given number is zero
 <pre>
 <b>zero?</b> <ins>number</ins> <i>:integer</i> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 

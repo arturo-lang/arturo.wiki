@@ -10,7 +10,6 @@
 
 ---
 
-
 ## execute
 
 #### Description
@@ -22,8 +21,6 @@ Execute given shell command
 <pre>
 <b>execute</b> <ins>command</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 

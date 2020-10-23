@@ -11,7 +11,6 @@
 
 ---
 
-
 ## download
 
 #### Description
@@ -48,8 +47,6 @@ Send mail using given message and configuration
      <ins>message</ins> <i>:dictionary</i>
      <ins>config</ins> <i>:dictionary</i>
 </pre>
-
-
 
 #### Returns
 

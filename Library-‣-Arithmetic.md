@@ -18,7 +18,6 @@
 
 ---
 
-
 ## add
 
 #### Description
@@ -31,8 +30,6 @@ Add given values
 <b>add</b> <ins>valueA</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -52,8 +49,6 @@ Decrease first argument by 1
 <b>dec</b> <ins>value</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -70,8 +65,6 @@ Perform Integer division between given values
 <b>div</b> <ins>valueA</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 
@@ -91,8 +84,6 @@ Divide given values
      <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -110,8 +101,6 @@ Increase first argument by 1
 <b>inc</b> <ins>value</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -128,8 +117,6 @@ Calculate the modulo between given values
 <b>mod</b> <ins>valueA</ins> <i>:integer</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -149,8 +136,6 @@ Multiply given values
     <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -168,8 +153,6 @@ Return negative using given value
 <pre>
 <b>neg</b> <ins>value</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -190,8 +173,6 @@ Calculate the power with given values
     <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -210,8 +191,6 @@ Substract given values
 <b>sub</b> <ins>valueA</ins> <i>:integer</i> <i>:floating</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i> <i>:floating</i>
 </pre>
-
-
 
 #### Returns
 

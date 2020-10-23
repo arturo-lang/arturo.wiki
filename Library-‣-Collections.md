@@ -45,7 +45,6 @@
 
 ---
 
-
 ## all?
 
 #### Description
@@ -59,8 +58,6 @@ Check if all of collection's item satisfy given condition
      <ins>params</ins> <i>:literal</i> <i>:block</i>
      <ins>condition</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -80,8 +77,6 @@ Check if any of collection's item satisfy given condition
      <ins>condition</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -98,8 +93,6 @@ Append value to given collection
 <b>append</b> <ins>collection</ins> <i>:char</i> <i>:string</i> <i>:literal</i> <i>:block</i>
        <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -120,8 +113,6 @@ Get combination of elements in given collections
         <ins>collection</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:block*
@@ -138,8 +129,6 @@ Drop first <number> of elements from given collection and return the remaining o
 <b>drop</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:block</i>
      <ins>number</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -159,8 +148,6 @@ Empty given collection
 <b>empty</b> <ins>collection</ins> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -176,8 +163,6 @@ Check if given collection is empty
 <pre>
 <b>empty?</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -196,8 +181,6 @@ Get collection's items by filtering those that do not fulfil given condition
        <ins>params</ins> <i>:literal</i> <i>:block</i>
        <ins>condition</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -238,8 +221,6 @@ Flatten given collection by eliminating nested blocks
 <pre>
 <b>flatten</b> <ins>collection</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -286,8 +267,6 @@ Insert value in collection at given index
    <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -328,8 +307,6 @@ Return first index of value in given collection
 <b>index</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
       <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -374,8 +351,6 @@ Check if dictionary contains given key
      <ins>key</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -391,8 +366,6 @@ Get list of keys for given dictionary
 <pre>
 <b>keys</b> <ins>dictionary</ins> <i>:dictionary</i>
 </pre>
-
-
 
 #### Returns
 
@@ -435,8 +408,6 @@ Loop through collection using given iterator and block
      <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -455,8 +426,6 @@ Map collection's items by applying given action
     <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -473,8 +442,6 @@ Get maximum element in given collection
 <pre>
 <b>max</b> <ins>collection</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -493,8 +460,6 @@ Get minimum element in given collection
 <b>min</b> <ins>collection</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -511,8 +476,6 @@ Get all possible permutations of the elements in given collection
 <pre>
 <b>permutate</b> <ins>collection</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -583,8 +546,6 @@ Reverse given collection
 <b>reverse</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -603,8 +564,6 @@ Get a random element from given collection
 <b>sample</b> <ins>collection</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:any*
@@ -622,8 +581,6 @@ Get collection's items that fulfil given condition
        <ins>params</ins> <i>:literal</i> <i>:block</i>
        <ins>condition</ins> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -644,8 +601,6 @@ Set collection's item at index to given value
     <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -661,8 +616,6 @@ Get given collection shuffled
 <pre>
 <b>shuffle</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
 </pre>
-
-
 
 #### Returns
 
@@ -681,8 +634,6 @@ Get size/length of given collection
 <b>size</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:integer*
@@ -700,8 +651,6 @@ Get a slice of collection between given indices
       <ins>from</ins> <i>:integer</i>
       <ins>to</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -776,8 +725,6 @@ Return first <number> of elements from given collection
      <ins>number</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -796,8 +743,6 @@ Get given block without duplicates
 <b>unique</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -814,8 +759,6 @@ Get list of values for given dictionary
 <pre>
 <b>values</b> <ins>dictionary</ins> <i>:dictionary</i>
 </pre>
-
-
 
 #### Returns
 

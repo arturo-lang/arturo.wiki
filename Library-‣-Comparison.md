@@ -14,7 +14,6 @@
 
 ---
 
-
 ## equal?
 
 #### Description
@@ -27,8 +26,6 @@ Check if valueA = valueB (equality)
 <b>equal?</b> <ins>valueA</ins> <i>:any</i>
        <ins>valueB</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -47,8 +44,6 @@ Check if valueA > valueB (greater than)
          <ins>valueB</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -65,8 +60,6 @@ Check if valueA >= valueB (greater than or equal)
 <b>greaterOrEqual?</b> <ins>valueA</ins> <i>:any</i>
                 <ins>valueB</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 
@@ -85,8 +78,6 @@ Check if valueA < valueB (less than)
       <ins>valueB</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -104,8 +95,6 @@ Check if valueA =< valueB (less than or equal)
              <ins>valueB</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -122,8 +111,6 @@ Check if valueA <> valueB (inequality)
 <b>notEqual?</b> <ins>valueA</ins> <i>:any</i>
           <ins>valueB</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 

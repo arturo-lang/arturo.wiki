@@ -17,7 +17,6 @@
 
 ---
 
-
 ## and
 
 #### Description
@@ -30,8 +29,6 @@ Calculate the binary AND for the given values
 <b>and</b> <ins>valueA</ins> <i>:integer</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -51,8 +48,6 @@ Calculate the binary NAND for the given values
      <ins>valueB</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -71,8 +66,6 @@ Calculate the binary NOR for the given values
     <ins>valueB</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -89,8 +82,6 @@ Calculate the binary complement of the given value
 <pre>
 <b>not</b> <ins>value</ins> <i>:integer</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -110,8 +101,6 @@ Calculate the binary OR for the given values
    <ins>valueB</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -129,8 +118,6 @@ Shift-left first value bits by second value
 <b>shl</b> <ins>value</ins> <i>:integer</i> <i>:literal</i>
     <ins>bits</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 
@@ -150,8 +137,6 @@ Shift-right first value bits by second value
     <ins>bits</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -170,8 +155,6 @@ Calculate the binary XNOR for the given values
      <ins>valueB</ins> <i>:integer</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*  
@@ -189,8 +172,6 @@ Calculate the binary XOR for the given values
 <b>xor</b> <ins>valueA</ins> <i>:integer</i> <i>:literal</i>
     <ins>valueB</ins> <i>:integer</i>
 </pre>
-
-
 
 #### Returns
 

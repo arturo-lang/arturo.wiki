@@ -20,7 +20,6 @@
 
 ---
 
-
 ## attr
 
 #### Description
@@ -32,8 +31,6 @@ Get given attribute, if it exists
 <pre>
 <b>attr</b> <ins>attribute</ins> <i>:string</i>
 </pre>
-
-
 
 #### Returns
 
@@ -52,8 +49,6 @@ Check if given attribute exists
 <b>attr?</b> <ins>attribute</ins> <i>:string</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -69,8 +64,6 @@ Get dictionary of set attributes
 <pre>
 <b>attrs</b> 
 </pre>
-
-
 
 #### Returns
 
@@ -88,8 +81,6 @@ Benchmark given code
 <b>benchmark</b> <ins>action</ins> <i>:block</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -105,8 +96,6 @@ Print complete list of built-in functions
 <pre>
 <b>help</b> 
 </pre>
-
-
 
 #### Returns
 
@@ -148,8 +137,6 @@ Print full dump of given value to screen
 <b>inspect</b> <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:null*
@@ -167,8 +154,6 @@ Check if given parameter is of a specific datatype
     <ins>value</ins> <i>:any</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -184,8 +169,6 @@ Check if given variable is defined
 <pre>
 <b>set?</b> <ins>symbol</ins> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -203,8 +186,6 @@ Get current stack
 <b>stack</b> 
 </pre>
 
-
-
 #### Returns
 
 - *:dictionary*
@@ -221,8 +202,6 @@ Get currently defined symbols
 <b>symbols</b> 
 </pre>
 
-
-
 #### Returns
 
 - *:dictionary*
@@ -238,8 +217,6 @@ Get datatype of given value
 <pre>
 <b>type</b> <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 

@@ -11,7 +11,6 @@
 
 ---
 
-
 ## decode
 
 #### Description
@@ -23,8 +22,6 @@ Base-64 decode given value
 <pre>
 <b>decode</b> <ins>value</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 
@@ -41,8 +38,6 @@ Base-64 encode given value
 <pre>
 <b>encode</b> <ins>value</ins> <i>:string</i> <i>:literal</i>
 </pre>
-
-
 
 #### Returns
 

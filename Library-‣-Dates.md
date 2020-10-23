@@ -9,7 +9,6 @@
 
 ---
 
-
 ## now
 
 #### Description
@@ -21,8 +20,6 @@ Get date/time now
 <pre>
 <b>now</b> 
 </pre>
-
-
 
 #### Returns
 

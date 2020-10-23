@@ -11,7 +11,6 @@
 
 ---
 
-
 ## exists?
 
 #### Description
@@ -33,7 +32,11 @@ Check if given file exists
 
 #### Returns
 
-- *:boolean*
+- *:boolean*#### Examples
+
+```red
+if exists? "somefile.txt" [ print "file exists" ]
+```
 
 ## read
 

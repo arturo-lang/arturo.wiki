@@ -10,7 +10,6 @@
 
 ---
 
-
 ## as
 
 #### Description
@@ -49,8 +48,6 @@ Convert value to given type
 <b>to</b> <ins>type</ins> <i>:type</i>
    <ins>value</ins> <i>:any</i>
 </pre>
-
-
 
 #### Returns
 

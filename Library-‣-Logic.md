@@ -15,7 +15,6 @@
 
 ---
 
-
 ## and?
 
 #### Description
@@ -28,8 +27,6 @@ Return the logical AND for the given values
 <b>and?</b> <ins>valueA</ins> <i>:boolean</i>
      <ins>valueB</ins> <i>:boolean</i>
 </pre>
-
-
 
 #### Returns
 
@@ -48,8 +45,6 @@ Return the logical NAND for the given values
       <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -67,8 +62,6 @@ Return the logical NOR for the given values
      <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -84,8 +77,6 @@ Return the logical complement of the given value
 <pre>
 <b>not?</b> <ins>value</ins> <i>:boolean</i>
 </pre>
-
-
 
 #### Returns
 
@@ -104,8 +95,6 @@ Return the logical OR for the given values
     <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -123,8 +112,6 @@ Return the logical XNOR for the given values
       <ins>valueB</ins> <i>:boolean</i>
 </pre>
 
-
-
 #### Returns
 
 - *:boolean*
@@ -141,8 +128,6 @@ Return the logical XOR for the given values
 <b>xor?</b> <ins>valueA</ins> <i>:boolean</i>
      <ins>valueB</ins> <i>:boolean</i>
 </pre>
-
-
 
 #### Returns
 
