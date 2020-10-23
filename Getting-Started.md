@@ -3,6 +3,15 @@ Pick the one that suits you best and you are ready to go :)
 
 ---
 
+- [Homebrew](#homebrew)
+- [Manually](#manually)
+   * [Prerequisites](#prerequisites)
+   * [Build & Install Arturo](#build--install-arturo)
+- [Docker](#docker)
+- [Online](#online)
+
+---
+
 ### Homebrew
 
 On OSX, you can easily install it using [Homebrew](https://brew.sh/) as well:
