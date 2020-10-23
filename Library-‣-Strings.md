@@ -43,6 +43,15 @@ Convert given string to capitalized
 - *:null*  
 - *:string*
 
+#### Examples
+
+```red
+print capitalize "hello World"      ; "Hello World"
+
+str: "hello World"
+capitalize 'str                     ; str: "Hello World"
+```
+
 ## color
 
 #### Description
@@ -76,6 +85,13 @@ Get colored version of given string
 
 - *:string*
 
+#### Examples
+
+```red
+print color.green "Hello!"                ; Hello! (in green)
+print color.red.bold "Some text"          ; Some text (in red/bold)
+```
+
 ## levenshtein
 
 #### Description
@@ -92,6 +108,13 @@ Get the Levenshtein edit distance between given strings
 #### Returns
 
 - *:integer*
+
+#### Examples
+
+```red
+print levenshtein "for" "fur"         ; 1
+print levenshtein "one" "one"         ; 0
+```
 
 ## lower
 
@@ -110,6 +133,15 @@ Convert given string to lowercase
 - *:null*  
 - *:string*
 
+#### Examples
+
+```red
+print lower "hello World, 你好!"      ; "hello world, 你好!"
+
+str: "hello World, 你好!"
+lower 'str                           ; str: "hello world, 你好!"
+```
+
 ## lower?
 
 #### Description
@@ -125,6 +157,15 @@ Check if given string is lowercase
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+lower? "ñ"               ; => true
+lower? "X"               ; => false
+lower? "Hello World"     ; => false
+lower? "hello"           ; => true
+```
 
 ## match
 
@@ -143,6 +184,14 @@ Get matches within string using given regular expression
 
 - *:block*
 
+#### Examples
+
+```red
+print match "hello" "hello"             ; => ["hello"]
+match "x: 123, y: 456" "[0-9]+"         ; => [123 456]
+match "this is a string" "[0-9]+"       ; => []
+```
+
 ## numeric?
 
 #### Description
@@ -158,6 +207,15 @@ Check if given string contains a valid number
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+numeric? "hello"           ; => false
+numeric? "3.14"            ; => true
+numeric? "18966"           ; => true
+numeric? "123xxy"          ; => false
+```
 
 ## pad
 
@@ -184,6 +242,17 @@ Align string by adding given padding (spaces)
 
 - *:string*
 
+#### Examples
+
+```red
+pad "good" 10                 ; => "      good"
+pad.right "good" 10           ; => "good      "
+pad.center "good" 10          ; => "   good   "
+
+a: "hello"
+pad 'a 10            ; a: "     hello"
+```
+
 ## prefix
 
 #### Description
@@ -201,6 +270,15 @@ Add given prefix to string
 
 - *:null*  
 - *:string*
+
+#### Examples
+
+```red
+prefix "ello" "h"                  ; => "hello"
+
+str: "ello"
+prefix 'str                        ; str: "hello"
+```
 
 ## prefix?
 
@@ -226,6 +304,13 @@ Check if string starts with given prefix
 
 - *:boolean*
 
+#### Examples
+
+```red
+prefix? "hello" "he"          ; => true
+prefix? "boom" "he"           ; => false
+```
+
 ## render
 
 #### Description
@@ -248,6 +333,23 @@ Render template with |string| interpolation
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+x: 2
+greeting: "hello"
+print ~"|greeting|, your number is |x|"       ; hello, your number is 2
+
+data: #[
+    name: "John"
+    age: 34
+]
+
+print render.with: data
+    "Hello, your name is |name| and you are |age| years old"
+    ; Hello, your name is John and you are 34 years old
+```
 
 ## replace
 
@@ -275,6 +377,15 @@ Look for substring in given string and replace them given replacement
 - *:null*  
 - *:string*
 
+#### Examples
+
+```red
+replace "hello" "l" "x"           ; => "hexxo"
+
+str: "hello"
+replace 'str "l" "x"              ; str: "hexxo"
+```
+
 ## strip
 
 #### Description
@@ -291,6 +402,15 @@ Strip whitespace from given string
 
 - *:null*  
 - *:string*
+
+#### Examples
+
+```red
+strip "  this is a string "        ; => "this is a string"
+
+str: "  some string  "
+strip 'str                         ; str: "some string"
+```
 
 ## suffix
 
@@ -309,6 +429,15 @@ Add given suffix to string
 
 - *:null*  
 - *:string*
+
+#### Examples
+
+```red
+suffix "hell" "o"                  ; => "hello"
+
+str: "hell"
+suffix 'str                        ; str: "hello"
+```
 
 ## suffix?
 
@@ -334,6 +463,13 @@ Check if string ends with given suffix
 
 - *:boolean*
 
+#### Examples
+
+```red
+suffix? "hello" "lo"          ; => true
+suffix? "boom" "lo"           ; => false
+```
+
 ## upper
 
 #### Description
@@ -351,6 +487,15 @@ Convert given string to uppercase
 - *:null*  
 - *:string*
 
+#### Examples
+
+```red
+print upper "hello World, 你好!"       ; "HELLO WORLD, 你好!"
+
+str: "hello World, 你好!"
+upper 'str                           ; str: "HELLO WORLD, 你好!"
+```
+
 ## upper?
 
 #### Description
@@ -367,6 +512,15 @@ Check if given string is uppercase
 
 - *:boolean*
 
+#### Examples
+
+```red
+upper? "Ñ"               ; => true
+upper? "x"               ; => false
+upper? "Hello World"     ; => false
+upper? "HELLO"           ; => true
+```
+
 ## whitespace?
 
 #### Description
@@ -382,3 +536,11 @@ Check if given string consists only of whitespace
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+whitespace? "hello"           ; => false
+whitespace? " "               ; => true
+whitespace? "\n \n"           ; => true
+```
