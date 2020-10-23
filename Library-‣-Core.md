@@ -50,6 +50,18 @@ Call function with given list of parameters
 
 - *:any*
 
+#### Examples
+
+```red
+multiply: function [x y][
+    x * y
+]
+
+call 'multiply [3 5]          ; => 15
+
+call $[x][x+2] [5]            ; 7
+```
+
 ## case
 
 #### Description
@@ -66,6 +78,16 @@ Initiate a case block to check for different cases
 
 - *:null*
 
+#### Examples
+
+```red
+a: 2
+case [a]
+    when? [<2] -> print "a is less than 2"
+    when? [=2] -> print "a is 2"
+    else       -> print "a is greater than 2"
+```
+
 ## clear
 
 #### Description
@@ -81,6 +103,12 @@ Clear terminal
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+clear             ; (clears the screen)
+```
 
 ## do
 
@@ -106,6 +134,25 @@ Evaluate and execute given code
 - *:null*  
 - *:any*
 
+#### Examples
+
+```red
+do "print 123"                ; 123
+
+do [
+    x: 3
+    print ["x =>" x]          ; x => 3
+]
+
+do.import [
+    x: 3
+]
+print ["x =>" x]              ; x => 3
+
+print do "https://raw.githubusercontent.com/arturo-lang/arturo/master/examples/projecteuler/euler1.art"
+; 233168
+```
+
 ## else
 
 #### Description
@@ -121,6 +168,20 @@ Perform action, if last condition was not true
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+x: 2
+z: 3
+
+if? x>z [
+    print "x was greater than z"
+]
+else [
+    print "nope, x was not greater than z"
+]
+```
 
 ## exit
 
@@ -144,6 +205,14 @@ Exit program
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+exit              ; (terminates the program)
+
+exit.with: 3      ; (terminates the program with code 3)
+```
 
 ## globalize
 
@@ -178,6 +247,31 @@ Perform action, if given condition is true
 
 - *:null*
 
+#### Examples
+
+```red
+x: 2
+
+if x=2 -> print "yes, that's right!"
+; yes, that's right!
+x: 2
+
+result: if? x=2 -> print "yes, that's right!"
+; yes, that's right!
+
+print result
+; true
+
+z: 3
+
+if? x>z [
+    print "x was greater than z"
+]
+else [
+    print "nope, x was not greater than z"
+]
+```
+
 ## if?
 
 #### Description
@@ -195,6 +289,27 @@ Perform action, if given condition is true and return condition
 
 - *:boolean*
 
+#### Examples
+
+```red
+x: 2
+
+result: if? x=2 -> print "yes, that's right!"
+; yes, that's right!
+
+print result
+; true
+
+z: 3
+
+if? x>z [
+    print "x was greater than z"
+]
+else [
+    print "nope, x was not greater than z"
+]
+```
+
 ## input
 
 #### Description
@@ -210,6 +325,16 @@ Print prompt and get user input
 #### Returns
 
 - *:string*
+
+#### Examples
+
+```red
+name: input "What is your name? "
+; (user enters his name: Bob)
+
+print ["Hello" name "!"]
+; Hello Bob!
+```
 
 ## let
 
@@ -227,6 +352,13 @@ Set symbol to given value
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+let 'x 10         ; x: 10
+print x           ; 10
+```
 
 ## new
 
@@ -299,6 +431,17 @@ Print given value to screen with newline
 
 - *:null*
 
+#### Examples
+
+```red
+print "Hello world!"          ; Hello world!
+prints "Hello "
+prints "world"
+print "!"
+
+; Hello world!
+```
+
 ## prints
 
 #### Description
@@ -314,6 +457,16 @@ Print given value to screen
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+prints "Hello "
+prints "world"
+print "!"
+
+; Hello world!
+```
 
 ## push
 
@@ -348,6 +501,18 @@ Repeat action the given number of times
 
 - *:null*
 
+#### Examples
+
+```red
+repeat 3 [
+    print "hi there"
+]
+
+; hi there
+; hi there
+; hi there
+```
+
 ## return
 
 #### Description
@@ -363,6 +528,20 @@ Return given value from current function
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+f: function [x][
+    loop 1..x 'y [
+        if y=5 [ return y*2 ]
+    ]
+    return x*2
+]
+
+print f 3         ; 6
+print f 6         ; 10
+```
 
 ## try
 
@@ -380,6 +559,26 @@ Perform action and catch possible errors
 
 - *:null*
 
+#### Examples
+
+```red
+try [
+    ; let's try something dangerous
+    print 10 / 0
+]
+
+; we catch the exception but do nothing with it
+try? [
+    ; let's try something dangerous
+    print 10 / 0
+]
+else [
+    print "something went terribly wrong..."
+]
+
+; something went terribly wrong...
+```
+
 ## try?
 
 #### Description
@@ -395,6 +594,20 @@ Perform action, catch possible errors and return status
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+try? [
+    ; let's try something dangerous
+    print 10 / 0
+]
+else [
+    print "something went terribly wrong..."
+]
+
+; something went terribly wrong...
+```
 
 ## until
 
@@ -412,6 +625,27 @@ Execute action until the given condition is true
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+i: 0
+until [
+    print ["i =>" i]
+    i: i + 1
+][i = 10]
+
+; i => 0
+; i => 1
+; i => 2
+; i => 3
+; i => 4
+; i => 5
+; i => 6
+; i => 7
+; i => 8
+; i => 9
+```
 
 ## var
 
@@ -446,6 +680,16 @@ Check if a specific condition is fulfilled and if so, execute given action
 
 - *:boolean*
 
+#### Examples
+
+```red
+a: 2
+case [a]
+    when? [<2] -> print "a is less than 2"
+    when? [=2] -> print "a is 2"
+    else       -> print "a is greater than 2"
+```
+
 ## while
 
 #### Description
@@ -462,3 +706,24 @@ Execute action while the given condition is true
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+i: 0
+while [i<10][
+    print ["i =>" i]
+    i: i + 1
+]
+
+; i => 0
+; i => 1
+; i => 2
+; i => 3
+; i => 4
+; i => 5
+; i => 6
+; i => 7
+; i => 8
+; i => 9
+```
