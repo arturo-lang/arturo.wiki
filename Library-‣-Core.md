@@ -254,22 +254,6 @@ x: 2
 
 if x=2 -> print "yes, that's right!"
 ; yes, that's right!
-x: 2
-
-result: if? x=2 -> print "yes, that's right!"
-; yes, that's right!
-
-print result
-; true
-
-z: 3
-
-if? x>z [
-    print "x was greater than z"
-]
-else [
-    print "nope, x was not greater than z"
-]
 ```
 
 ## if?

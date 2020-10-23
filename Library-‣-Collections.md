@@ -102,6 +102,25 @@ Append value to given collection
 - *:string*  
 - *:block*
 
+#### Examples
+
+```red
+append "hell" "o"         ; => "hello"
+append [1 2 3] 4          ; => [1 2 3 4]
+append [1 2 3] [4 5]      ; => [1 2 3 4 5]
+
+print "hell" ++ "o!"      ; hello!
+print [1 2 3] ++ 4 ++ 5   ; [1 2 3 4 5]
+
+a: "hell"
+append 'a "o"
+print a                   ; hello
+
+b: [1 2 3]
+'b ++ 4
+print b                   ; [1 2 3 4]
+```
+
 ## combine
 
 #### Description
@@ -118,6 +137,13 @@ Get combination of elements in given collections
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+combine ["one" "two" "three"] [1 2 3]
+; => [[1 "one"] [2 "two"] [3 "three"]]
+```
 
 ## drop
 
@@ -138,6 +164,16 @@ Drop first <number> of elements from given collection and return the remaining o
 - *:string*  
 - *:block*
 
+#### Examples
+
+```red
+str: drop "some text" 5
+print str                     ; text
+
+arr: 1..10
+drop 'arr 3                   ; arr: [4 5 6 7 8 9 10]
+```
+
 ## empty
 
 #### Description
@@ -153,6 +189,16 @@ Empty given collection
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+a: [1 2 3]
+empty 'a              ; a: []
+
+str: "some text"
+empty 'str            ; str: ""
+```
 
 ## empty?
 
@@ -189,6 +235,20 @@ Get collection's items by filtering those that do not fulfil given condition
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+print filter 1..10 [x][
+    even? x
+]
+; 1 3 5 7 9
+
+arr: 1..10
+filter 'arr 'x -> even? x
+print arr
+; 1 3 5 7 9
+```
+
 ## first
 
 #### Description
@@ -211,6 +271,15 @@ Return the first item of the given collection
 #### Returns
 
 - *:any*
+
+#### Examples
+
+```red
+print first "this is some text"       ; t
+print first ["one" "two" "three"]     ; one
+
+print first.n:2 ["one" "two" "three"] ; one two
+```
 
 ## flatten
 
@@ -398,6 +467,15 @@ Return the last item of the given collection
 
 - *:any*
 
+#### Examples
+
+```red
+print last "this is some text"       ; t
+print last ["one" "two" "three"]     ; three
+
+print last.n:2 ["one" "two" "three"] ; two three
+```
+
 ## loop
 
 #### Description
@@ -415,6 +493,42 @@ Loop through collection using given iterator and block
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+loop [1 2 3] 'x [
+    print x
+]
+; 1
+; 2
+; 3
+
+loop 1..3 [x][
+    print ["x =>" x]
+]
+; x => 1
+; x => 2
+; x => 3
+
+loop [A a B b C c] [x y][
+    print [x "=>" y]
+]
+; A => a
+; B => b
+; C => c
+
+user: #[
+    name: "John"
+    surname: "Doe"
+]
+
+loop user [k v][
+    print [k "=>" v]
+]
+; name => John
+; surname => Doe
+```
 
 ## map
 
@@ -435,6 +549,20 @@ Map collection's items by applying given action
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+print map 1..5 [x][
+    2*x
+]
+; 2 4 6 8 10
+
+arr: 1..5
+map 'arr 'x -> 2*x
+print arr
+; 2 4 6 8 10
+```
+
 ## max
 
 #### Description
@@ -451,6 +579,12 @@ Get maximum element in given collection
 
 - *:null*  
 - *:any*
+
+#### Examples
+
+```red
+print max [4 2 8 5 1 9]       ; 9
+```
 
 ## min
 
@@ -469,6 +603,12 @@ Get minimum element in given collection
 - *:null*  
 - *:any*
 
+#### Examples
+
+```red
+print min [4 2 8 5 1 9]       ; 1
+```
+
 ## permutate
 
 #### Description
@@ -484,6 +624,13 @@ Get all possible permutations of the elements in given collection
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+permutate [A B C]
+; => [[A B C] [A C B] [C A B] [B A C] [B C A] [C B A]]
+```
 
 ## range
 
@@ -510,6 +657,13 @@ Get list of numbers in given range (inclusive)
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+print range 1 4       ; 1 2 3 4
+1..10                 ; [1 2 3 4 5 6 7 8 9 10]
+```
 
 ## remove
 
@@ -542,6 +696,22 @@ Remove value from given collection
 - *:dictionary*  
 - *:block*
 
+#### Examples
+
+```red
+remove "hello" "l"        ; => "heo"
+print "hello" -- "l"      ; heo
+
+str: "mystring"
+remove 'str "str"
+print str                 ; mying
+
+print remove.once "hello" "l"
+; helo
+
+remove [1 2 3 4] 4        ; => [1 2 3]
+```
+
 ## reverse
 
 #### Description
@@ -560,6 +730,17 @@ Reverse given collection
 - *:string*  
 - *:block*
 
+#### Examples
+
+```red
+print reverse [1 2 3 4]           ; 4 3 2 1
+print reverse "Hello World"       ; dlroW olleH
+
+str: "my string"
+reverse 'str
+print str                         ; gnirts ym
+```
+
 ## sample
 
 #### Description
@@ -575,6 +756,14 @@ Get a random element from given collection
 #### Returns
 
 - *:any*
+
+#### Examples
+
+```red
+sample [1 2 3]        ; (return a random number from 1 to 3)
+print sample ["apple" "appricot" "banana"]
+; apple
+```
 
 ## select
 
@@ -595,6 +784,20 @@ Get collection's items that fulfil given condition
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+print select 1..10 [x][
+    even? x
+]
+; 2 4 6 8 10
+
+arr: 1..10
+select 'arr 'x -> even? x
+print arr
+; 2 4 6 8 10
+```
+
 ## set
 
 #### Description
@@ -613,6 +816,20 @@ Set collection's item at index to given value
 
 - *:null*
 
+#### Examples
+
+```red
+myDict: #[
+    name: "John"
+    age: 34
+]
+
+set myDict 'name "Michael"        ; => [name: "Michael", age: 34]
+
+arr: [1 2 3 4]
+set arr 0 "one"                   ; => ["one" 2 3 4]
+```
+
 ## shuffle
 
 #### Description
@@ -630,6 +847,16 @@ Get given collection shuffled
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+shuffle [1 2 3 4 5 6]         ; => [1 5 6 2 3 4 ]
+
+arr: [2 5 9]
+shuffle 'arr
+print arr                     ; 5 9 2
+```
+
 ## size
 
 #### Description
@@ -645,6 +872,15 @@ Get size/length of given collection
 #### Returns
 
 - *:integer*
+
+#### Examples
+
+```red
+str: "some text"
+print size str                ; 9
+
+print size "你好!"              ; 3
+```
 
 ## slice
 
@@ -664,6 +900,13 @@ Get a slice of collection between given indices
 
 - *:string*  
 - *:block*
+
+#### Examples
+
+```red
+slice "Hello" 0 3             ; => "Hell"
+print slice 1..10 3 4         ; 4 5
+```
 
 ## sort
 
@@ -690,6 +933,19 @@ Sort given block in ascending order
 
 - *:null*  
 - *:block*
+
+#### Examples
+
+```red
+a: [3 1 6]
+print sort a                  ; 1 3 6
+
+print sort.descending a       ; 6 3 1
+
+b: ["one" "two" "three"]
+sort 'b
+print b                       ; one three two
+```
 
 ## split
 
@@ -720,6 +976,23 @@ Split collection to components
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+split "hello"                 ; => [`h` `e` `l` `l` `o`]
+split.words "hello world"     ; => ["hello" "world"]
+
+split.every: 2 "helloworld"
+; => ["he" "ll" "ow" "or" "ld"]
+
+split.at: 4 "helloworld"
+; => ["hell" "oworld"]
+
+arr: 1..9
+split.at:3 'arr
+; => [ [1 2 3 4] [5 6 7 8 9] ]
+```
+
 ## take
 
 #### Description
@@ -739,6 +1012,16 @@ Return first <number> of elements from given collection
 - *:string*  
 - *:block*
 
+#### Examples
+
+```red
+str: take "some text" 5
+print str                     ; some
+
+arr: 1..10
+take 'arr 3                   ; arr: [1 2 3]
+```
+
 ## unique
 
 #### Description
@@ -755,6 +1038,17 @@ Get given block without duplicates
 
 - *:null*  
 - *:block*
+
+#### Examples
+
+```red
+arr: [1 2 4 1 3 2]
+print unique arr              ; 1 2 4 3
+
+arr: [1 2 4 1 3 2]
+unique 'arr
+print arr                     ; 1 2 4 3
+```
 
 ## values
 
