@@ -32,7 +32,9 @@ Check if given file exists
 
 #### Returns
 
-- *:boolean*#### Examples
+- *:boolean*
+
+#### Examples
 
 ```red
 if exists? "somefile.txt" [ print "file exists" ]
