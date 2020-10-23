@@ -74,9 +74,16 @@ Read file from given path
 #### Examples
 
 ```red
+; reading a simple local file
 str: read "somefile.txt"
+
+; also works with remote urls
 page: read "http://www.somewebsite.com/page.html"
+
+; we can also "read" JSON data as an object
 data: read.json "mydata.json"
+
+; or even convert markdown on-the-fly
 md: read.markdown "## Hello" ; "<h2>Hello</h2>"
 ```
 
@@ -108,6 +115,9 @@ Write content to file at given path
 #### Examples
 
 ```red
+; write some string data to given file path
 write "somefile.txt" "Hello world!"
+
+; we can also write any type of data as JSON
 write.json "data.json" myData
 ```
