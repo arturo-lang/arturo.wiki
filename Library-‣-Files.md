@@ -37,7 +37,9 @@ Check if given file exists
 #### Examples
 
 ```red
-if exists? "somefile.txt" [ print "file exists!" ]
+if exists? "somefile.txt" [
+    print "file exists!"
+]
 ```
 
 ## read
