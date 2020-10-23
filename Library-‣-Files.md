@@ -37,7 +37,7 @@ Check if given file exists
 #### Examples
 
 ```red
-if exists? "somefile.txt" [ print "file exists" ]
+if exists? "somefile.txt" [ print "file exists!" ]
 ```
 
 ## read
@@ -71,6 +71,15 @@ Read file from given path
 - *:binary*  
 - *:block*
 
+#### Examples
+
+```red
+str: read "somefile.txt"
+page: read "http://www.somewebsite.com/page.html"
+data: read.json "mydata.json"
+md: read.markdown "## Hello" ; "<h2>Hello</h2>"
+```
+
 ## write
 
 #### Description
@@ -95,3 +104,10 @@ Write content to file at given path
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+write "somefile.txt" "Hello world!"
+write.json "data.json" myData
+```
