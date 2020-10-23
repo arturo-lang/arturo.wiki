@@ -28,7 +28,7 @@ Get date/time now
 #### Examples
 
 ```red
-print now 		; 2020-10-23T14:16:13+02:00
+print now           ; 2020-10-23T14:16:13+02:00
 
 time: now
 inspect now
@@ -45,5 +45,5 @@ inspect now
 ;       utc         :	-7200 :integer
 ; ]
 
-print now\year    ; 2020
+print now\year      ; 2020
 ```
