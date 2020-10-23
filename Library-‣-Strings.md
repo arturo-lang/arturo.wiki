@@ -348,7 +348,8 @@ data: #[
 
 print render.with: data
     "Hello, your name is |name| and you are |age| years old"
-    ; Hello, your name is John and you are 34 years old
+
+; Hello, your name is John and you are 34 years old
 ```
 
 ## replace
