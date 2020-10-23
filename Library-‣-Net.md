@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [download](#download)
    * [mail](#mail)

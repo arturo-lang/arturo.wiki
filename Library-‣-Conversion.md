@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [as](#as)
    * [to](#to)

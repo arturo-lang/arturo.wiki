@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [equal?](#equal)
    * [greater?](#greater)

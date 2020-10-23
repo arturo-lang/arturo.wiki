@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [and?](#and)
    * [nand?](#nand)

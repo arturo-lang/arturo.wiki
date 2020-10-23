@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [capitalize](#capitalize)
    * [color](#color)

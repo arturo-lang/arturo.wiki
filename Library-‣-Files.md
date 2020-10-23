@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [exists?](#exists)
    * [read](#read)

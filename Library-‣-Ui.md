@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [webview](#webview)
 

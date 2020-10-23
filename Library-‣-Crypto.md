@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [decode](#decode)
    * [encode](#encode)

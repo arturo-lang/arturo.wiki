@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [execute](#execute)
    * [list](#list)

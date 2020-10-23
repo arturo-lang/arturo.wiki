@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [call](#call)
    * [case](#case)

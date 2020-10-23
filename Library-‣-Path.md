@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [module](#module)
    * [relative](#relative)

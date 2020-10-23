@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [add](#add)
    * [dec](#dec)

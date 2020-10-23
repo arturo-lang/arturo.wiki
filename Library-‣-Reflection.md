@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [attr](#attr)
    * [attr?](#attr-1)

@@ -1,5 +1,7 @@
 ## Functions
 
+---
+
 <!--ts-->
    * [all?](#all)
    * [any?](#any)
