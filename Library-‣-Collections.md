@@ -83,6 +83,8 @@ Check if any of collection's item satisfy given condition
 
 ## append
 
+**Alias:** `++`
+
 #### Description
 
 Append value to given collection
@@ -269,7 +271,9 @@ Insert value in collection at given index
 
 #### Returns
 
-- *:null*
+- *:string*  
+- *:dictionary*  
+- *:block*
 
 ## in?
 
@@ -483,6 +487,8 @@ Get all possible permutations of the elements in given collection
 
 ## range
 
+**Alias:** `..`
+
 #### Description
 
 Get list of numbers in given range (inclusive)
@@ -506,6 +512,8 @@ Get list of numbers in given range (inclusive)
 - *:block*
 
 ## remove
+
+**Alias:** `--`
 
 #### Description
 

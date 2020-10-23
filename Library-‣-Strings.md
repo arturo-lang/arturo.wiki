@@ -313,6 +313,8 @@ prefix? "boom" "he"           ; => false
 
 ## render
 
+**Alias:** `~`
+
 #### Description
 
 Render template with |string| interpolation
@@ -332,7 +334,7 @@ Render template with |string| interpolation
 
 #### Returns
 
-- *:null*
+- *:string*
 
 #### Examples
 

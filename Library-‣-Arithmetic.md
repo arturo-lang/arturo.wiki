@@ -20,6 +20,8 @@
 
 ## add
 
+**Alias:** `+`
+
 #### Description
 
 Add given values
@@ -61,7 +63,9 @@ Decrease first argument by 1
 
 #### Returns
 
-- *:null*
+- *:null*  
+- *:integer*  
+- *:floating*
 
 #### Examples
 
@@ -73,6 +77,8 @@ dec 'a             ; a: 3
 ```
 
 ## div
+
+**Alias:** `/`
 
 #### Description
 
@@ -141,7 +147,9 @@ Increase first argument by 1
 
 #### Returns
 
-- *:null*
+- *:null*  
+- *:integer*  
+- *:floating*
 
 #### Examples
 
@@ -153,6 +161,8 @@ inc 'a             ; a: 5
 ```
 
 ## mod
+
+**Alias:** `%`
 
 #### Description
 
@@ -181,6 +191,8 @@ mod 'a 3           ; a: 2
 ```
 
 ## mul
+
+**Alias:** `*`
 
 #### Description
 
@@ -238,6 +250,8 @@ neg 'a             ; a: -5
 
 ## pow
 
+**Alias:** `^`
+
 #### Description
 
 Calculate the power with given values
@@ -266,6 +280,8 @@ pow 'a 2           ; a: 25
 ```
 
 ## sub
+
+**Alias:** `-`
 
 #### Description
 

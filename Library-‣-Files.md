@@ -44,6 +44,8 @@ if exists? "somefile.txt" [
 
 ## read
 
+**Alias:** `<<`
+
 #### Description
 
 Read file from given path
@@ -90,6 +92,8 @@ html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
 ```
 
 ## write
+
+**Alias:** `>>`
 
 #### Description
 

@@ -16,6 +16,8 @@
 
 ## equal?
 
+**Alias:** `=`
+
 #### Description
 
 Check if valueA = valueB (equality)
@@ -32,6 +34,8 @@ Check if valueA = valueB (equality)
 - *:boolean*
 
 ## greater?
+
+**Alias:** `>`
 
 #### Description
 
@@ -50,6 +54,8 @@ Check if valueA > valueB (greater than)
 
 ## greaterOrEqual?
 
+**Alias:** `>=`
+
 #### Description
 
 Check if valueA >= valueB (greater than or equal)
@@ -66,6 +72,8 @@ Check if valueA >= valueB (greater than or equal)
 - *:boolean*
 
 ## less?
+
+**Alias:** `<`
 
 #### Description
 
@@ -84,6 +92,8 @@ Check if valueA < valueB (less than)
 
 ## lessOrEqual?
 
+**Alias:** `=<`
+
 #### Description
 
 Check if valueA =< valueB (less than or equal)
@@ -100,6 +110,8 @@ Check if valueA =< valueB (less than or equal)
 - *:boolean*
 
 ## notEqual?
+
+**Alias:** `<>`
 
 #### Description
 

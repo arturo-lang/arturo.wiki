@@ -51,4 +51,4 @@ Convert value to given type
 
 #### Returns
 
-- *:null*
+- *:any*

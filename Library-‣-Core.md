@@ -103,7 +103,8 @@ Evaluate and execute given code
 
 #### Returns
 
-- *:null*
+- *:null*  
+- *:any*
 
 ## else
 
