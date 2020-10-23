@@ -1,14 +1,19 @@
-There are different ways to get started with Arturo.
+There are different ways to get started with Arturo.  
+Pick the one that suits you best and you are ready to go :)
 
-### Online
+---
 
-► [arturo-lang.io](http://arturo-lang.io/)
+### Homebrew
 
-<img src="https://raw.githubusercontent.com/arturo-lang/arturo/master/demo.gif"/>
+On OSX, you can easily install it using [Homebrew](https://brew.sh/) as well:
 
-### Manually (* recommended)
+```bash
+brew install arturo
+```
 
-> 💡  Arturo should be able to compiler on practically everything: Windows, Linux, Mac OS. In case you encounter any issue, or your OS is not supported, drop me a line!
+### Manually
+
+> 💡  Arturo should compile practically everywhere: Windows, Linux, Mac OS. If you encounter any issue, or your OS is not supported, drop me a line!
 
 #### Prerequisites
 
@@ -16,18 +21,34 @@ There are different ways to get started with Arturo.
   if you don't have it installed, all it'll take is 2 simple commands:
 
       curl https://nim-lang.org/choosenim/init.sh -sSf | sh
-      choosenim install devel
+      choosenim stable
+* Dependencies (for Linux):
+   - gtk+-3.0 *(\* needed only for "complete" builds)*
+   - webkit2gtk-4.0 *(\* needed only for "complete" builds)*
+   - libgmp-dev
 
 #### Build & Install Arturo
-	
-    ./build.sh install
 
-The compiler will be built and installed automatically in your `/usr/local/bin`. (So, make sure the folder is in your `$PATH` variable!)
+a) via the main build script
 
-That's it!
+    sudo ./build.sh install
+
+The binary will be automatically installed in `/usr/local/bin`
+
+b) via Nimble
+
+    nimble install -Y
+
+The compiler will be built and installed automatically in your `$HOME/.nimble/bin`. (So, make sure the folder is in your `$PATH` variable!)
 
 ### Docker
 
 Just use the existing docker image:
 
 	docker run -it fingidor/arturo-repl
+	
+### Online
+
+► [arturo-lang.io](http://arturo-lang.io/)
+
+<img src="https://raw.githubusercontent.com/arturo-lang/arturo/master/demo.gif"/>
