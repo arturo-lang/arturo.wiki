@@ -37,6 +37,36 @@ Get given attribute, if it exists
 - *:null*  
 - *:any*
 
+#### Examples
+
+```red
+multiply: function [x][
+    if? attr? "with" [
+        x * attr "with"
+    ]
+    else [
+        2*x
+    ]
+]
+
+print multiply 5
+; 10
+
+print multiply.with: 6 5
+; 60
+greet: function [x][
+    print ["Hello" x "!"]
+    print attrs
+]
+
+greet.later "John"
+
+; Hello John!
+; [
+;    later:    true
+; ]
+```
+
 ## attr?
 
 #### Description
@@ -52,6 +82,23 @@ Check if given attribute exists
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+greet: function [x][
+    if? not? attr? 'later [
+        print ["Hello" x "!"]
+    ]
+    else [
+        print [x "I'm afraid I'll greet you later!"]
+    ]
+]
+
+greet.later "John"
+
+; John I'm afraid I'll greet you later!
+```
 
 ## attrs
 
@@ -69,6 +116,22 @@ Get dictionary of set attributes
 
 - *:dictionary*
 
+#### Examples
+
+```red
+greet: function [x][
+    print ["Hello" x "!"]
+    print attrs
+]
+
+greet.later "John"
+
+; Hello John!
+; [
+;    later:    true
+; ]
+```
+
 ## benchmark
 
 #### Description
@@ -85,6 +148,17 @@ Benchmark given code
 
 - *:null*
 
+#### Examples
+
+```red
+benchmark [
+    ; some process that takes some time
+    loop 1..10000 => prime?
+]
+
+; [benchmark] time: 0.065s
+```
+
 ## help
 
 #### Description
@@ -100,6 +174,17 @@ Print complete list of built-in functions
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+help
+
+; abs      (value)   get the absolute value for given integer
+; acos     (angle)   calculate the inverse cosine of given angle
+; acosh    (angle)   calculate the inverse hyperbolic cosine of given angle
+; ...
+```
 
 ## info
 
@@ -125,6 +210,41 @@ Print info for given symbol
 - *:null*  
 - *:dictionary*
 
+#### Examples
+
+```red
+info 'print
+
+; |------------------------------------------------------------------
+;           print  print given value to screen with newline
+; |------------------------------------------------------------------
+; |          usage  print value  :any
+; |
+; |        returns  :null
+; |------------------------------------------------------------------
+
+print info.get 'print
+
+; [
+;    name:           print
+;    description:    print given value to screen with newline
+;    alias:
+;    arguments:      [
+;        [
+;            name:           value
+;            type:           [
+;                :any
+;            ]
+;        ]
+;    ]
+;    attributes:     [
+;    ]
+;    return:         [
+;        :null
+;    ]
+; ]
+```
+
 ## inspect
 
 #### Description
@@ -140,6 +260,15 @@ Print full dump of given value to screen
 #### Returns
 
 - *:null*
+
+#### Examples
+
+```red
+inspect 3                 ; 3 :integer
+
+a: "some text"
+inspect a                 ; some text :string
+```
 
 ## is?
 
@@ -158,6 +287,18 @@ Check if given parameter is of a specific datatype
 
 - *:boolean*
 
+#### Examples
+
+```red
+is? :string "hello"       ; => true
+is? :block [1 2 3]        ; => true
+is? :integer "boom"       ; => false
+boom: 12
+print set? 'boom          ; true
+
+print set? 'zoom          ; false
+```
+
 ## set?
 
 #### Description
@@ -173,6 +314,15 @@ Check if given variable is defined
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+boom: 12
+print set? 'boom          ; true
+
+print set? 'zoom          ; false
+```
 
 ## stack
 
@@ -190,6 +340,15 @@ Get current stack
 
 - *:dictionary*
 
+#### Examples
+
+```red
+10 15           ; push something to the stack
+print stack
+
+; [ 10 ]
+```
+
 ## symbols
 
 #### Description
@@ -205,6 +364,20 @@ Get currently defined symbols
 #### Returns
 
 - *:dictionary*
+
+#### Examples
+
+```red
+a: 2
+b: "hello"
+
+print symbols
+
+; [
+;    a: 2
+;    b: "hello"
+; ]
+```
 
 ## type
 

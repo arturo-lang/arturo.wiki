@@ -26,6 +26,16 @@ Execute given shell command
 
 - *:string*
 
+#### Examples
+
+```red
+print execute "pwd"
+; /Users/admin/Desktop
+
+split.lines execute "ls"
+; => ["tests" "var" "data.txt"]
+```
+
 ## list
 
 #### Description
@@ -49,3 +59,23 @@ Get files at given path
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+loop list "." 'file [
+   print file
+]
+
+; ./tests
+; ./var
+; ./data.txt
+
+loop list.relative "tests" 'file [
+   print file
+]
+
+; test1.art
+; test2.art
+; test3.art
+```

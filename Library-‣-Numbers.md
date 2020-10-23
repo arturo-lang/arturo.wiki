@@ -57,6 +57,13 @@ Get the absolute value for given integer
 
 - *:integer*
 
+#### Examples
+
+```red
+print abs 6       ; 6
+print abs 6-7     ; 1
+```
+
 ## acos
 
 #### Description
@@ -170,6 +177,13 @@ Get average from given collection of numbers
 - *:integer*  
 - *:floating*
 
+#### Examples
+
+```red
+print average [2 4 5 6 7 2 3]
+; 4.142857142857143
+```
+
 ## cos
 
 #### Description
@@ -282,6 +296,15 @@ Check if given number is even
 
 - *:boolean*
 
+#### Examples
+
+```red
+even? 4           ; => true
+even? 3           ; => false
+
+print select 1..10 => even?       ; 2 4 6 8 10
+```
+
 ## factors
 
 #### Description
@@ -305,6 +328,13 @@ Get list of factors for given integer
 
 - *:block*
 
+#### Examples
+
+```red
+factors 16          ; => [1 2 4 8 16]
+factors.prime 16    ; => [2]
+```
+
 ## gcd
 
 #### Description
@@ -320,6 +350,12 @@ Calculate greatest common divisor for given collection of integers
 #### Returns
 
 - *:integer*
+
+#### Examples
+
+```red
+print gcd [48 60 120]         ; 12
+```
 
 ## median
 
@@ -339,6 +375,16 @@ Get median from given collection of numbers
 - *:integer*  
 - *:floating*
 
+#### Examples
+
+```red
+print median [2 4 5 6 7 2 3]
+; 6
+
+print median [1 5 2 3 4 7 9 8]
+; 3.5
+```
+
 ## negative?
 
 #### Description
@@ -354,6 +400,13 @@ Check if given number is negative
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+negative? 5       ; => false
+negative? 6-7     ; => true
+```
 
 ## odd?
 
@@ -371,6 +424,15 @@ Check if given number is odd
 
 - *:boolean*
 
+#### Examples
+
+```red
+odd? 4            ; => false
+odd? 3            ; => true
+
+print select 1..10 => odd?       ; 1 3 5 7 9
+```
+
 ## positive?
 
 #### Description
@@ -387,6 +449,13 @@ Check if given number is positive
 
 - *:boolean*
 
+#### Examples
+
+```red
+positive? 5       ; => true
+positive? 6-7     ; => false
+```
+
 ## prime?
 
 #### Description
@@ -402,6 +471,21 @@ Check if given integer is prime
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+prime? 2          ; => true
+prime? 6          ; => false
+prime? 11         ; => true
+
+; let's check the 14th Mersenne:
+; 53113799281676709868958820655246862732959311772703192319944413
+; 82004035598608522427391625022652292856688893294862465010153465
+; 79337652707239409519978766587351943831270835393219031728127
+
+prime? (2^607)-1  ; => true
+```
 
 ## product
 
@@ -420,6 +504,15 @@ Calculate the product of all values in given list
 - *:integer*  
 - *:floating*
 
+#### Examples
+
+```red
+print product [3 4]       ; 12
+print product [1 2 4 6]   ; 48
+
+print product 1..10       ; 3628800
+```
+
 ## random
 
 #### Description
@@ -436,6 +529,12 @@ Get a random integer between given limits
 #### Returns
 
 - *:integer*
+
+#### Examples
+
+```red
+rnd: random 0 60          ; rnd: (a random number between 0 and 60)
+```
 
 ## sec
 
@@ -534,6 +633,15 @@ Calculate the sum of all values in given list
 - *:integer*  
 - *:floating*
 
+#### Examples
+
+```red
+print sum [3 4]           ; 7
+print sum [1 2 4 6]       ; 13
+
+print sum 1..10           ; 55
+```
+
 ## tan
 
 #### Description
@@ -581,3 +689,10 @@ Check if given number is zero
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+zero? 5-5         ; => true
+zero? 4           ; => false
+```
