@@ -30,9 +30,9 @@ Get module path for given name
 #### Examples
 
 ```red
-print module 'html 		; /usr/local/lib/arturo/html.art
+print module 'html        ; /usr/local/lib/arturo/html.art
 
-do.import module 'html	; (imports given module)
+do.import module 'html    ; (imports given module)
 ```
 
 ## relative

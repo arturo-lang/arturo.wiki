@@ -27,6 +27,13 @@ Base-64 decode given value
 
 - *:string*
 
+#### Examples
+
+```red
+print decode "TnVtcXVhbSBmdWdpZW5zIHJlc3BleGVyaXM="
+; Numquam fugiens respexeris
+```
+
 ## encode
 
 #### Description
@@ -42,6 +49,13 @@ Base-64 encode given value
 #### Returns
 
 - *:string*
+
+#### Examples
+
+```red
+print encode "Numquam fugiens respexeris"
+; TnVtcXVhbSBmdWdpZW5zIHJlc3BleGVyaXM=
+```
 
 ## hash
 
@@ -65,3 +79,13 @@ Get (MD5) hash for given value
 #### Returns
 
 - *:string*
+
+#### Examples
+
+```red
+print hash "Hello world"
+; 3e25960a79dbc69b674cd4ec67a72c62
+
+print hash.sha "Hello world"
+; 7b502c3a1f48c8609ae212cdfb639dee39673f5e
+```
