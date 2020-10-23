@@ -86,7 +86,7 @@ page: read "http://www.somewebsite.com/page.html"
 data: read.json "mydata.json"
 
 ; or even convert Markdown to HTML on-the-fly
-html: read.markdown "## Hello"     ; => "<h2>Hello</h2>"
+html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
 ```
 
 ## write
