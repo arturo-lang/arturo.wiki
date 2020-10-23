@@ -1,3 +1,9 @@
+The Standard Library is split into different modules/dictionaries for keeping things better organized.  
+
+Here is the complete list, each one containing all the defined words/function:
+
+---
+
 - [Arithmetic](Library-‣-Arithmetic)
 - [Binary](Library-‣-Binary)
 - [Collections](Library-‣-Collections)
@@ -15,3 +21,5 @@
 - [Shell](Library-‣-Shell)
 - [Strings](Library-‣-Strings)
 - [Ui](Library-‣-Ui)
+
+---
