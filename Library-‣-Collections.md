@@ -6,7 +6,9 @@
    * [all?](#all)
    * [any?](#any)
    * [append](#append)
+   * [array](#array)
    * [combine](#combine)
+   * [dictionary](#dictionary)
    * [drop](#drop)
    * [empty](#empty)
    * [empty?](#empty-1)
@@ -14,6 +16,7 @@
    * [first](#first)
    * [flatten](#flatten)
    * [fold](#fold)
+   * [function](#function)
    * [in](#in)
    * [in?](#in-1)
    * [index](#index)
@@ -121,6 +124,24 @@ b: [1 2 3]
 print b                   ; [1 2 3 4]
 ```
 
+## array
+
+**Alias:** `@`
+
+#### Description
+
+Create array from given block by calculating all internal values
+
+#### Usage
+
+<pre>
+<b>array</b> <ins>source</ins> <i>:string</i> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:block*
+
 ## combine
 
 #### Description
@@ -144,6 +165,24 @@ Get combination of elements in given collections
 combine ["one" "two" "three"] [1 2 3]
 ; => [[1 "one"] [2 "two"] [3 "three"]]
 ```
+
+## dictionary
+
+**Alias:** `#`
+
+#### Description
+
+Create dictionary from given block or file by getting all internal symbols
+
+#### Usage
+
+<pre>
+<b>dictionary</b> <ins>source</ins> <i>:string</i> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:dictionary*
 
 ## drop
 
@@ -215,6 +254,16 @@ Check if given collection is empty
 #### Returns
 
 - *:boolean*
+
+#### Examples
+
+```red
+empty? ""             ; => true
+empty? []             ; => true
+empty? #[]            ; => true
+
+empty [1 "two" 3]     ; => false
+```
 
 ## filter
 
@@ -297,6 +346,18 @@ Flatten given collection by eliminating nested blocks
 
 - *:block*
 
+#### Examples
+
+```red
+arr: [[1 2 3] [4 5 6]]
+print flatten arr
+; 1 2 3 4 5 6
+
+arr: [[1 2 3] [4 5 6]]
+flatten 'arr
+; arr: [1 2 3 4 5 6]
+```
+
 ## fold
 
 #### Description
@@ -324,6 +385,49 @@ Fold collection's items by applying given action and an initial seed value
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+fold 1..10 [x,y]-> x + y
+; => 55 (1+2+3+4..)
+
+fold 1..10 .seed:1 [x,y][ x * y ]
+; => 3628800 (10!)
+
+fold 1..3 [x y]-> x - y
+; => -6
+
+fold.right 1..3 [x y]-> x - y
+; => 2
+```
+
+## function
+
+**Alias:** `$`
+
+#### Description
+
+Create function with given arguments and body
+
+#### Usage
+
+<pre>
+<b>function</b> <ins>arguments</ins> <i>:block</i>
+         <ins>body</ins> <i>:block</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|export|<i>:block</i>|export given symbols to parent|
+|pure||denotes pure function with no access to parent|
+
+
+#### Returns
+
+- *:function*
+
 ## in
 
 #### Description
@@ -343,6 +447,30 @@ Insert value in collection at given index
 - *:string*  
 - *:dictionary*  
 - *:block*
+
+#### Examples
+
+```red
+in [1 2 3 4] 0 "zero"
+; => ["zero" 1 2 3 4]
+
+print in "heo" 2 "ll"
+; hello
+
+dict: #[
+    name: John
+]
+
+in 'dict 'name "Jane"
+; dict: [name: "Jane"]
+ind: index "hello" "e"
+print ind                 ; 1
+
+print index [1 2 3] 3     ; 2
+
+type index "hello" "x"
+; :null
+```
 
 ## in?
 
@@ -368,6 +496,27 @@ Check if value exists in given collection
 
 - *:boolean*
 
+#### Examples
+
+```red
+arr: [1 2 3 4]
+
+in? arr 5             ; => false
+in? arr 2             ; => true
+
+user: #[
+    name: "John"
+    surname: "Doe"
+]
+
+in? dict "John"       ; => true
+in? dict "Paul"       ; => false
+
+in? keys dict "name"  ; => true
+
+in? "hello" "x"       ; => false
+```
+
 ## index
 
 #### Description
@@ -386,6 +535,18 @@ Return first index of value in given collection
 - *:null*  
 - *:integer*  
 - *:string*
+
+#### Examples
+
+```red
+ind: index "hello" "e"
+print ind                 ; 1
+
+print index [1 2 3] 3     ; 2
+
+type index "hello" "x"
+; :null
+```
 
 ## join
 
@@ -411,6 +572,20 @@ Join collection of strings into string
 - *:null*  
 - *:block*
 
+#### Examples
+
+```red
+arr: ["one" "two" "three"]
+print join arr
+; onetwothree
+
+print join.with:"," arr
+; one,two,three
+
+join 'arr
+; arr: "onetwothree"
+```
+
 ## key?
 
 #### Description
@@ -428,6 +603,21 @@ Check if dictionary contains given key
 
 - *:boolean*
 
+#### Examples
+
+```red
+user: #[
+    name: "John"
+    surname: "Doe"
+]
+
+key? user 'age            ; => false
+if key? user 'name [
+    print ["Hello" user\name]
+]
+; Hello John
+```
+
 ## keys
 
 #### Description
@@ -443,6 +633,18 @@ Get list of keys for given dictionary
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+user: #[
+    name: "John"
+    surname: "Doe"
+]
+
+keys user
+=> ["name" "surname"]
+```
 
 ## last
 
@@ -1065,3 +1267,15 @@ Get list of values for given dictionary
 #### Returns
 
 - *:block*
+
+#### Examples
+
+```red
+user: #[
+    name: "John"
+    surname: "Doe"
+]
+
+values user
+=> ["John" "Doe"]
+```
