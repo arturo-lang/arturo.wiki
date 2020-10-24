@@ -31,6 +31,8 @@ To start the interactive console (see: *REPL*), just open up your terminal and t
 
 This is is what Arturo's interactive console looks like:
 
+![REPL](https://github.com/arturo-lang/arturo/wiki/images/repl.png)
+
 Here you may easily try things out and see things first hand. :)
 
 ### Package manager
@@ -46,6 +48,8 @@ To list all available modules, just type:
 This will show you all the modules you have installed locally.
 
 It looks like this:
+
+![Module listing](https://github.com/arturo-lang/arturo/wiki/images/module_list.png)
 
 #### List remote modules
 
