@@ -142,6 +142,26 @@ Create array from given block by calculating all internal values
 
 - *:block*
 
+#### Examples
+
+```red
+none: @[]               ; none: []
+a: @[1 2 3]             ; a: [1 2 3]
+
+b: 5
+c: @[b b+1 b+2]         ; c: [5 6 7]
+
+d: @[
+    3+1
+    print "we are in the block"
+    123
+    print "yep"
+]
+; we are in the block
+; yep
+; => [4 123]
+```
+
 ## combine
 
 #### Description
@@ -183,6 +203,27 @@ Create dictionary from given block or file by getting all internal symbols
 #### Returns
 
 - *:dictionary*
+
+#### Examples
+
+```red
+none: #[]               ; none: []
+a: #[
+    name: "John"
+    age: 34
+]
+; a: [name: "John", age: 34]
+
+d: #[
+    name: "John"
+    print "we are in the block"
+    age: 34
+    print "yep"
+]
+; we are in the block
+; yep
+; => [name: "John", age: 34]
+```
 
 ## drop
 
@@ -427,6 +468,41 @@ Create function with given arguments and body
 #### Returns
 
 - *:function*
+
+#### Examples
+
+```red
+f: function [x][ x + 2 ]
+print f 10                ; 12
+
+f: $[x][x+2]
+print f 10                ; 12
+
+multiply: function [x,y][
+    x * y
+]
+print multiply 3 5        ; 15
+
+publicF: function .export['x] [z][
+    print ["z =>" z]
+    x: 5
+]
+
+publicF 10
+; z => 10
+
+print x
+; 5
+
+pureF: function.pure [sth][
+    print ["sth =>" sth]
+    print ["is x set?" set? 'x]
+]
+
+pureF 23
+; sth => 23
+; is x set? false
+```
 
 ## in
 
