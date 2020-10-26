@@ -1,31 +1,437 @@
-The Language 
-------------------------------
+Introduction
+---
 
-Arturo is a modern programming language, vaguely inspired by various other ones - including but not limited to Rebol, Forth, Ruby, Haskell, D, SmallTalk, Tcl and Lisp.
+Arturo's syntax is probably as easy as it could get. Basically, you could say: *there is no syntax*.
 
-The language has been designed following some very simple and straightforward principles:
+Let's try to resume some key points of Arturo's no-syntax:
 
-- Code is just a list of words and symbols
-- Words and symbols within a block are interpreted - when needed - according to the context
-- No reserved words or keywords - look for them as hard as you can; there are absolutely none
+- Code is just a list of **words**, **labels**, **symbols**, **values** and **attributes** (you'll learn what all this is about very soon!)
+- Code can be grouped into **blocks** (that is: a *list* of words, labels, symbols and values within square brackets: `[ ... ]`
+- A block has no meaning until it is given one, or interpreted within some specific context, that is: `[ lorem ipsum ]` is perfectly valid Arturo code, until you try to "run" it - where the interpreter will complain that it has no idea what `lorem` and `ipsum` is. Pretty much like if I tell you a word in Swahili - you'll most likely need a dictionary to figure out what it might mean.
+- There are <u>no reserved "keywords"</u>. Every can be re-defined.
+- You can format your code any way you want: no semicolons to add, no obligatory newlines, no commas, no parentheses
+- Every **function** expects a pre-determined number of arguments and "consumes" values until it reaches that number
+
+As you can see, there is not much to learn from scratch here:
+
+Once you learn what the language [**main components**](#main-components) are & a few details about **[precedence and evaluation](#precedence-and-evaluation)**, then only with the [**Library Reference**](https://github.com/arturo-lang/arturo/wiki/Library) at hand (the built-in functions that are already there for you, available to use), you're pretty much ready to write *any* program. ;-)
+
+So, let's get to the gist of the matter!
+
+The main components
+---
+
+### Words
+
+*Words* in Arturo are pretty much like words in English: a series of characters separated by *spaces* or some [*symbol*](#symbols). E.g.: `this is a series of words` (in this case, `this`, `is`,`a`,`series`,`of`,`words` are all - well... - *words*.
+
+> 💡 In Arturo, a word can be formed by any letter + the character `?`
+
+As with a real (spoken) language, every word has a specific meaning. And if you don't know the meaning of a word, you'll have to look it up in the dictionary. That's pretty much the way things works in Arturo as well.
+
+In Arturo, a *word* may have 3 main different uses:
+
+- refer to a value (that is: a variable, e.g. `x + 2`)
+- refer to an action, which does something (that is: a function, e.g. `doSomething`) - Arturo comes with close to 150 already defined such words/functions
+- refer to nothing (that is: a word without meaning, as in the `[lorem ipsum`] example above)
+
+### Labels
+
+A label is nothing but Arturo's way of assigning a value to a word - what you would normally call *variable assignment* or *variable initialization*. (In Arturo, these two terms can be used invariably, since there is practically no difference: you can set and re-define a word/variable as many times as you wish).
+
+So, let's say you want to give a new meaning to the word `x`:
+
+```red
+x: 2
+```
+Basically, that was it: from now on, `x` will mean `2` (until and if it's changed). So if you follow the above statement with:
+```red
+print x
+```
+...Arturo will print `2` for you.
+
+### Symbols
+
+As the mere word says, *symbols* are used to symbolize something, mainly as an alias to an existing *word* - although, by convention, as *infix* operators.
+
+Hence, let's take the function `add`. This takes two parameters, adds them up and returns the result.
+
+So, you may write:
 
 ```
-print "Hello world!"
+print add 2 3
+```
+and Arturo will print out `5` for you.
 
-loop 1..10 'x [
-    if? even? x -> print [x "is even"]
-    else        -> print [x "is odd"]
+Now, if you don't want to use the `add` function (and *prefix notation*, which is the standard for *all* function call), there is a *symbol-alias* for that: `+`
+
+So, you could just as well write:
+
+```
+print 2 + 3
+```
+Only, this time you're expressing it more like you would in a normal math expression: with *infix notation*.
+
+Some of the existing *aliases* in the built-in dictionary:
+
+|Symbol| Aliased word |
+|--|--|
+| `+` | add |
+| `-` | sub |
+| `*` | mul |
+| `/` | div |
+| `%` | mod |
+| `^` | pow |
+| `=` | equal? |
+| `>` | greater? |
+| `<` | less? |
+| `>=` | greaterOrEqual? |
+| `=<` | lessOrEqual? |
+| `<>` | notEqual? |
+| `@` | array |
+| `#` | dictionary |
+| `$` | function |
+| `~` | render |
+| `<<` | read |
+| `>>` | write |
+| `++` | append |
+| `--` | remove |
+
+To find out all currently recognized *symbols*, you may have a look at the appendix.
+
+### Values
+
+Values are the very core of Arturo and is used to refer to pretty much all the different kinds of data you can have.
+
+We could split them in 2 categories: a) literal values - that is values you can directly define in your code and b) constructable - values that are created using some function.
+
+The complete list follows:
+
+#### :null
+
+Null values generally denote *nothing* and it's most used as a return value by functions to inform us that something went wrong. If you want to set it as a  value, you may just use the *word* `null`, like:
+
+```
+x: null
+```
+
+#### :boolean
+
+Booleans are Arturo's logical values. And they can have a value of either `true` or `false`
+
+```
+x: true
+y: false
+```
+
+#### :integer
+
+Integers represent positive or negative integers. When they are declared they are comprised only by digits (`[0-9]+`) and they can be as long as you want - Arturo does support big numbers.
+
+```
+x: 2
+y: 876528347613438247982374913423423947329
+```
+
+#### :floating
+
+Floating values are basically floating-point numbers, that is: decimals. They begin with an initial all-digit part, followed by a `.` (dot) and another all-digit part: `[0-9]+\.[0-9]+`
+
+```
+pi: 3.14159
+```
+
+#### :type
+
+Type value represent another... type. To specify a type value, the format is a `:` (colon) followed by a word - the type's name: `:\w+`
+
+```
+myType: :integer
+```
+or
+```
+if type x = :integer [ print "it's an integer!" ]
+```
+
+#### :char
+
+Characters in Arturo can be declared using backticks:  `` `\w` ``
+
+```
+ch: `a`
+```
+
+#### :string
+
+String is nothing but a series of characters, seen as one unit. In Arturo, in order to define a string, there are various ways:
+
+- using double quotes: ```x: "this is a string"```
+- using right smart quote notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
+- using triple-dash blocks for multi-line strings:
+  ```
+  x: 
+  ---
+  this is a very
+  long string
+  that spans more
+  than
+  one
+  line
+  ---
+  ```
+
+#### :literal
+
+Literals in Arturo as just a way of referring to the *name* of a word or symbol. Think of it like the *string* version of a word. 
+
+For example, the function `info` takes as an argument the name of the function for which you want some information. If you wrote like `info print`, the interpreter would execute the function `print` and try to... print something (which would not be there). If you wanted to refer to the *name* of the function -- that is: without actually calling it -- you would precede it with a `'` (single-quote): `'[\w+]`
+
+```
+func: 'print
+info func
+```
+
+#### :path
+
+Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo we'd use a series of *values* or *words* delimited with a `\` (backslash)
+
+```
+print user\name
+```
+
+or
+
+```
+x: "name"
+print user\(x)
+```
+
+#### :inline
+
+*Inline*s in Arturo generally denote a list of words/symbols/values that are grouped and given some type of priority in evaluation. An *inline* block is denoted by `(...)` (parentheses).
+
+```
+print (2+3)*4
+```
+
+Please not though that, apart from precedence, `:inline` is a value type on its own:
+
+```
+a: [(one) two three]
+print type a\0 			; that is: (one)
+
+; prints :inline
+```
+
+#### :block
+
+Blocks are a fundamental part of Arturo.
+
+As we've already said, it's just a `[...]` (square-bracket enclosed) block of words/symbols/values that - in constrast with *inline* blocks above which are evaluated in-place - are <u>not evaluated</u> until it's necessary.
+
+```
+myBlock: [one two three]
+anArray: [1 2 3 4 5]
+anotherArray: ["zero" 1 "two" 3 "cuatro"]
+```
+
+As you can see, blocks can contain practically anything: any word, any symbol and any value. Of course, they can contain other blocks too:
+
+```
+x: [
+   1 2 [
+       3 4 [
+           5 "six" 7
+       ] 
+       8 
+   ] 
+   9
 ]
 ```
 
-Simple, isn't it?
+#### :dictionary
 
-> 💡  For more - working - examples, just have a look into the /examples folder
+Dictionaries in Arturo as what in other languages you'd call an *associative array* or *hash table*. If you want to create one, just give the `dictionary` function (or use the `#` alias) a block, with different label, and it'll automatically convert it to a dictionary.
+
+```
+user: #[
+     name: "John"
+     surname: "Doe"
+     age: 34
+]
+```
+
+What the `#` function here does is:
+- execute the block
+- retrieve only the words/variables defined in there
+- return a dictionary with the aforementioned words
+
+> 💡 As you can probably assume from the above definition, a dictionary block doesn't necessarily have to contain just labels and word definitions - it may contain whatever you want, even function calls; only it will return you back just a table with the defined words in there
+
+#### :function
+
+Functions are another important value type in Arturo - and yes, you heard right: *functions* a *value* too. You can assign them to a word/variable, pass them around, re-define them and whatever you want with them, pretty much like you would do with another value, let's say a number.
+
+To define a function, all you have to do is call the `function`... function (or use the `$` alias) followed by two parameters:
+- the parameters' names (this can be either a literal, e.g. `'x` - if it's just one argument - or a block, e.g. `[x y]`. If you want to use commas, for readability, like `[x,y]` you are free to do so: Arturo will simply ignore them.
+
+```
+multiply: function [x y][
+     x * y
+]
+
+print multiply 2 3
+
+; would print 6
+```
+
+or
+
+```
+addThemUp: $[x,y][x+y]
+
+print addThemUp 2 3
+
+; would print 5
+```
+
+#### :date
+
+Dates in Arturo are a distinct type of value. If you want to create one, you'll have to use one of the corresponding functions. For example, the function `now` returns a `:date` object, representing the current point in time. And it can be handled pretty much like you would handle a `:dictionary`.
+
+```
+print now
+
+; would print 2020-10-26T10:27:14+01:00
+
+print now\year
+
+; would print 2020
+```
+
+#### :binary
+
+Binary values are used to represent *binary* data, that is: an array of bytes. You cannot define them directly, however you can sure convert other data to binary.
+
+```
+print to :binary "Hello world!"
+
+; would print 4865 6C6C 6F20 776F 726C 6421
+```
+
+### Attributes
+
+Another interesting feature of Arturo is what we'll analyze here: attributes.
+
+Basically, *attributes* are nothing but an easy way of defining optional named parameters for functions - but which can however transcend between different function calls.
+
+The are two types: 
+
+ a. attributes
+ b. attribute labels
+
+#### :attr
+
+Attributes are basically an optional on/off type of value, set during a function call, that is there to denote some variation of the initial meaning of the function. To define an attribute, we'll be using a `.`(dot) followed by a normal word: `\.\w+`
+
+Let's say we used the function `split`, to split a string into parts:
+```
+split "hello world"
+
+; => [`h` `e` `l` `l` `o` ` ` `w` `o` `r` `l` `d` ]
+```
+That does what it says: splits the string into an array of `:char`s.
+
+What if we want for example to split the string into words? For that, there is the `.words` attribute for the function `split`. So:
+
+```
+split.words "hello world"
+
+; = ["hello" "world"]
+```
+> 💡 The order in which you pass the different attributes does <u>not</u> matter. Also, there is no issue at all whether you want to use spaces between them and the surrounding function call ; Arturo will still be able to parse them and recognize them fine
+
+#### :attrLabel
+
+Attribute labels are pretty much like simple *attributes*, only they can also take a value. As it worked with *attributes*, we'll be using a `.`(dot) followed by a normal word, but now also follow by a `:`(colon) -- exactly like with normal *labels*, as we've seen above.
+
+Here's an example:
+
+```
+split .every: 2 "hello world"
+
+; => ["he" "ll" "ow" "or" "ld"]
+```
+
+Precedence and Evaluation
+---
+
+The easiest way to explain precedence rules in Arturo is pretty much like it happened with our introduction: there are <u>no precedence rules</u> whatsoever.
+
+So, in an expression like `2 * 3 + 4`, if you'd normally expect to get a result of `10`, you would be wrong: the result is `14`.
+
+But in order to understand why, you'd have to understand how evaluation in Arturo works.
+
+### The right-to-left rule
+
+The main expression evaluation order of Arturo is *right-to-left*. But with a tiny asterisk: Your code *will* be evaluated from left-to-right, it is the expressions passed to your function calls that will be evaluated from right-to-left.
+
+Let's take a very simple example:
+
+```
+print add 1 2 
+print "Done"
+```
+
+As you would expect, the first function to be execute is the first `print` function and then the second one. Nothing new here.
+
+Now let's take the first `print`. How is it working?
+
+Let's see:
+
+- First, the value `2 ` is pushed onto the stack
+- Then, we push the value `1	`
+- Then, we execute the function `add`: it pops two values from the stack, adds them up, and pushes the result (`3`) back onto the stack
+- Finally, we execute the function `print`: it pops the top value from the stack (`3`) and print it.
+
+Then, execution would move on and... `print "Done."`
+
+What you have to understand here is that evaluation within an expression will *always* be done from right to left, irrespective of what you might know from other languages, or math operator precedence. In Arturo, you have to learn <u>no precedence rules</u> at all. You'll just have to remember to always calculate from right to left.
+
+Re-visiting our previous, seemingly paradoxical, example:
+
+```
+2 * 3 + 4
+```
+> 💡 Remember: our `+` and `*` operators are nothing but simple *infix* aliases to the functions `add` and `mul` respectively -- nothing more!
+
+This is as if we had written (moving the operators in front):
+
+```
+* 2 + 3 4
+```
+
+which practically means: FIRST add 3 and 4 and THEN take the result and multiply it with 2.
+
+If this is not what intended, then the right way in Arturo would be, either:
+
+```
+4 + 2 * 3
+```
+
+or (giving precedence to the multiplication, artificially, using parentheses): 
+
+```
+(2 * 3) + 4
+``` 
 
 ----
 
-## PAGE UNDER CONSTRUCTION
+Conclusion
+---
 
-Before too long, I will add more content here.
+If you made it until here, then I can assure you've already learned more than you need in order to be fully proficient in Arturo.
 
-In the meantime, you can always check the [Library Reference](Library) or [try the language online](http://arturo-lang.io).
+Just head to the [Library Reference](https://github.com/arturo-lang/arturo/wiki/Library) and have a look at the built-in functions (with explanations and example code) and see what's already available for you or - if you want to see the language in action - just browse through the `/examples` folder in the main source repo: there are many many *working* examples, to get more than just an idea.
+
+**Welcome on board! :)**
