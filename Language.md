@@ -133,8 +133,6 @@ Some of the existing *aliases* in the built-in dictionary:
 | `++` | append |
 | `--` | remove |
 
-To find out all currently recognized *symbols*, you may have a look at the appendix.
-
 ### Values
 
 Values are the very core of Arturo and is used to refer to pretty much all the different kinds of data you can have.
