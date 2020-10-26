@@ -462,7 +462,7 @@ or (giving precedence to the multiplication, artificially, using parentheses):
 Conclusion
 ---
 
-If you made it until here, then I can assure you've already learned more than you need in order to be fully proficient in Arturo.
+If you made it till here, then I can assure you: you've already learned more than you need in order to be fully proficient in Arturo.
 
 Just head to the [Library Reference](https://github.com/arturo-lang/arturo/wiki/Library) and have a look at the built-in functions (with explanations and example code) and see what's already available for you or - if you want to see the language in action - just browse through the `/examples` folder in the main source repo: there are many many *working* examples, to get more than just an idea.
 
