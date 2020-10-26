@@ -42,11 +42,11 @@ Arturo's syntax is probably as easy as it could get. Basically, you could say: *
 Let's try to resume some key points of Arturo's no-syntax:
 
 - Code is just a list of **words**, **labels**, **symbols**, **values** and **attributes** (you'll learn what all this is about very soon!)
-- Code can be grouped into **blocks** (that is: a *list* of words, labels, symbols and values within square brackets: `[ ... ]`
+- Code can be grouped into **blocks** (that is: a *list* of words, labels, symbols, and values within square brackets: `[ ... ]`
 - A block has no meaning until it is given one, or interpreted within some specific context, that is: `[ lorem ipsum ]` is perfectly valid Arturo code, until you try to "run" it - where the interpreter will complain that it has no idea what `lorem` and `ipsum` is. Pretty much like if I tell you a word in Swahili - you'll most likely need a dictionary to figure out what it might mean.
 - There are <u>no reserved "keywords"</u>. Every word can be re-defined.
 - You can format your code any way you want: no semicolons to add, no obligatory newlines, no commas, no parentheses, no Python-style indentation rules
-- Every **function** expects a pre-determined number of arguments. Initially, we check during evaluation and during runtime we "consume" values until we reach the number of arguments required.
+- Every **function** expects a pre-determined number of arguments. Initially, we check during evaluation, and during runtime we "consume" values until we reach the number of arguments required.
 
 As you can see, there is not much to learn from scratch here:
 
@@ -59,11 +59,11 @@ The main components
 
 ### Words
 
-*Words* in Arturo are pretty much like words in English: a series of characters separated by *spaces* or some [*symbol*](#symbols). E.g.: `this is a series of words` (in this case, `this`, `is`,`a`,`series`,`of`,`words` are all - well... - *words*.
+*Words* in Arturo are pretty much like words in English: a series of characters separated by *spaces* or some [*symbol*](#symbols). E.g.: `this is a series of words` (in this case, `this`, `is`, `a`, `series`, `of`, `words` are all - well... - *words*.
 
 > 💡 In Arturo, a word can be formed by any letter + the character `?`
 
-As with a real (spoken) language, every word has a specific meaning. And if you don't know the meaning of a word, you'll have to look it up in the dictionary. That's pretty much the way things works in Arturo as well.
+As with a real (spoken) language, every word has a specific meaning. And if you don't know the meaning of a word, you'll have to look it up in the dictionary. That's pretty much the way things work in Arturo as well.
 
 In Arturo, a *word* may have 3 main different uses:
 
@@ -73,7 +73,7 @@ In Arturo, a *word* may have 3 main different uses:
 
 ### Labels
 
-A label is nothing but Arturo's way of assigning meaning (read as: a value) to a word - what you would normally call *variable assignment* or *variable initialization*. (In Arturo, these two terms can be used invariably, since there is practically no difference: you can set and re-define a word/variable as many times as you wish).
+A label is nothing but Arturo's way of assigning meaning (to be read as: a value) to a word - what you would normally call *variable assignment* or *variable initialization*. (In Arturo, these two terms can be used invariably, since there is practically no difference: you can set and re-define a word/variable as many times as you wish).
 
 So, let's say you want to give a new meaning to the word `x`:
 
@@ -90,7 +90,7 @@ print x
 
 As the mere word says, *symbols* are used to symbolize something, mainly as an alias to an existing *word* - although, by convention, as *infix* operators.
 
-Hence, let's take the function `add`. This takes two parameters, adds them up and returns the result.
+Hence, let's take the function `add`. This takes two parameters, adds them up, and returns the result.
 
 So, you may write:
 
@@ -137,7 +137,7 @@ Some of the existing *aliases* in the built-in dictionary:
 
 Values are the very core of Arturo and are used to refer to pretty much all the different kinds of data you can have.
 
-We could split them in 2 categories: a) literal values - that is values you can directly define in your code and b) constructable - values that are created using some function.
+We could split them into 2 categories: a) literal values - that is values you can directly define in your code and b) constructible - values that are created using some function.
 
 The complete list follows:
 
@@ -197,7 +197,7 @@ ch: `a`
 
 #### :string
 
-String is nothing but a series of characters, seen as one unit. In Arturo, in order to define a string, there are various ways:
+A string is nothing but a series of characters, seen as one unit. In Arturo, in order to define a string, there are various ways:
 
 - using double quotes: ```x: "this is a string"```
 - using right *smart-quote* notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
@@ -216,7 +216,7 @@ String is nothing but a series of characters, seen as one unit. In Arturo, in or
 
 #### :literal
 
-Literals in Arturo are just a way of referring to the *name* of a word or symbol. Think of it like the *string* version of a word, or like Ruby's *symbols*. 
+Literals in Arturo are just a way of referring to the *name* of a word or symbol. Think of it as the *string* version of a word, or like Ruby's *symbols*. 
 
 For example, the function `info` takes as an argument the name of the function for which you want some information. If you wrote like `info print`, the interpreter would execute the function `print` and try to... print something (which would not be there). If you wanted to refer to the *name* of the function -- that is: without actually calling it -- you would precede it with a `'` (single-quote): `'[\w+]`
 
@@ -227,7 +227,7 @@ info func
 
 #### :path
 
-Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo we'd use a series of *values* or *words* delimited with a `\` (backslash). You can think of them as *indexes* in other programming languages.
+Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo, we'd use a series of *values* or *words* delimited with a `\` (backslash). You can think of them as *indexes* in other programming languages.
 
 ```
 print user\name
@@ -270,7 +270,7 @@ print type a\0 			; that is: (one)
 
 Blocks are a fundamental part of Arturo.
 
-As we've already said, it's just a `[...]` (square-bracket enclosed) block of words/symbols/values that - in constrast with *inline* blocks above which are evaluated in-place - are <u>not evaluated</u> until it's necessary.
+As we've already said, it's just a `[...]` (square-bracket enclosed) block of words/symbols/values that - in contrast with *inline* blocks above which are evaluated in-place - are <u>not evaluated</u> until it's necessary.
 
 ```
 myBlock: [one two three]
@@ -278,7 +278,7 @@ anArray: [1 2 3 4 5]
 anotherArray: ["zero" 1 "two" 3 "cuatro"]
 ```
 
-As you can see, blocks can contain practically anything: any word, any symbol and any value. Of course, they can contain other blocks too:
+As you can see, blocks can contain practically anything: any word, any symbol, and any value. Of course, they can contain other blocks too:
 
 ```
 x: [
@@ -294,7 +294,7 @@ x: [
 
 #### :dictionary
 
-Dictionaries in Arturo as what in other languages you'd call an *associative array* or *hash table*. If you want to create one, just give the `dictionary` function (or use the `#` alias) a block, with different label, and it'll automatically convert it to a dictionary.
+Dictionaries in Arturo as what in other languages you'd call an *associative array* or *hash table*. If you want to create one, just give the `dictionary` function (or use the `#` alias) a block, with different labels, and it'll automatically convert it to a dictionary.
 
 ```
 user: #[
@@ -313,7 +313,7 @@ What the `#` function here does is:
 
 #### :function
 
-Functions are another important value type in Arturo - and yes, you heard right: *functions* a *value* too. You can assign them to a word/variable, pass them around, re-define them and whatever you want with them, pretty much like you would do with another value, let's say a number.
+Functions are another important value type in Arturo - and yes, you heard right: *functions* a *value* too. You can assign them to a word/variable, pass them around, re-define them and whatever you want with them, pretty much as you would do with another value, let's say a number.
 
 To define a function, all you have to do is call the `function`... function (or use the `$` alias) followed by two parameters:
 - the parameters' names (this can be either a literal, e.g. `'x` - if it's just one argument - or a block, e.g. `[x y]`. If you want to use commas, for readability, like `[x,y]` you are free to do so: Arturo will simply ignore them.
@@ -354,7 +354,7 @@ print now\year
 
 #### :binary
 
-Binary values are used to represent *binary* data, that is: an array of bytes. You cannot define them directly, however you can sure convert other data to binary.
+Binary values are used to represent *binary* data, that is: an array of bytes. You cannot define them directly, however, you can sure convert other data to binary.
 
 ```
 print to :binary "Hello world!"
@@ -368,14 +368,14 @@ Another interesting feature of Arturo is what we'll analyze here: attributes.
 
 Basically, *attributes* are nothing but an easy way of defining optional named parameters for functions - but which can however transcend between different function calls.
 
-The are two types: 
+There are two types: 
 
- a. attributes
+ a. attributes   
  b. attribute labels
 
 #### :attr
 
-Attributes are basically an optional on/off type of value, set during a function call, that is there to denote some variation of the initial meaning of the function. To define an attribute, we'll be using a `.`(dot) followed by a normal word: `\.\w+`
+Attributes are basically optional on/off-type of values, set during a function call, that is there to denote some variation of the initial meaning of the function. To define an attribute, we'll be using a `.`(dot) followed by a normal word: `\.\w+`
 
 Let's say we used the function `split`, to split a string into parts:
 ```
@@ -392,11 +392,11 @@ split.words "hello world"
 
 ; = ["hello" "world"]
 ```
-> 💡 The order in which you pass the different attributes does <u>not</u> matter. Also, there is no issue at all whether you want to use spaces between them and the surrounding function call ; Arturo will still be able to parse them and recognize them fine
+> 💡 The order in which you pass the different attributes does <u>not</u> matter. Also, there is no issue at all whether you want to use spaces between them and the surrounding function call; Arturo will still be able to parse them and recognize them fine
 
 #### :attrLabel
 
-Attribute labels are pretty much like simple *attributes*, only they can also take a value. As it worked with *attributes*, we'll be using a `.`(dot) followed by a normal word, but now also follow by a `:`(colon) -- exactly like with normal *labels*, as we've seen above.
+Attribute labels are pretty much like simple *attributes*, only they can also take a value. As it worked with *attributes*, we'll be using a `.`(dot) followed by a normal word, but now also followed by a `:`(colon) -- exactly like with normal *labels*, as we've seen above.
 
 Here's an example:
 
@@ -426,7 +426,7 @@ print add 1 2
 print "Done"
 ```
 
-As you would expect, the first function to be execute is the first `print` function and then the second one. Nothing new here.
+As you would expect, the first function to be executed is the first `print` function and then the second one. Nothing new here.
 
 Now let's take the first `print`. How is it working?
 
@@ -435,11 +435,11 @@ Let's see:
 - First, the value `2 ` is pushed onto the stack
 - Then, we push the value `1	`
 - Then, we execute the function `add`: it pops two values from the stack, adds them up, and pushes the result (`3`) back onto the stack
-- Finally, we execute the function `print`: it pops the top value from the stack (`3`) and print it.
+- Finally, we execute the function `print`: it pops the top value from the stack (`3`) and prints it.
 
 Then, execution would move on and... `print "Done."`
 
-What you have to understand here is that evaluation within an expression will *always* be done from right to left, irrespective of what you might know from other languages, or math operator precedence. In Arturo, you have to learn <u>no precedence rules</u> at all. You'll just have to remember to always calculate from right to left.
+What you have to understand here is that evaluation within an expression will *always* be done from right to left, irrespective of what you might know from other languages or math operator precedence. In Arturo, you have to learn <u>no precedence rules</u> at all. You'll just have to remember to always calculate from right to left.
 
 Re-visiting our previous, seemingly paradoxical, example:
 
@@ -471,7 +471,7 @@ or (giving precedence to the multiplication, artificially, using parentheses):
 Syntactic sugar
 ---
 
-As you have hopefully seen so far, Arturo is a rather simple simple, with fairly simple rules and that's pretty much it.
+As you have hopefully seen so far, Arturo is rather simple, with fairly simple rules and that's pretty much it.
 
 However, we also have some "syntactic sugar": a fancy way of referring to syntactic constructs, so that something more complicated will look better, or easier-to-write, or more readable.
 
@@ -479,7 +479,7 @@ Here you'll learn about some useful examples of *syntactic sugar* supported in A
 
 ### Right-arrow operator: `->`
 
-The function of the right operator is rather straightforward: basically it wraps the following *terminal* value inside a block.
+The function of the right operator is rather straightforward: basically, it wraps the following *terminal* value inside a block.
 
 Let's take a simple example.
 
@@ -513,7 +513,7 @@ For example:
 x: -> 2 3
 ```
 
-This doesn't result to `x: [2 3]` but to `x: [2] 3`
+This doesn't result in `x: [2 3]` but in `x: [2] 3`
 
 Another interesting way of making use of the power of the *right-arrow operator*:
 
