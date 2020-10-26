@@ -26,6 +26,10 @@
        - [:attrLabel](#attrLabel)
 - [Precedence and evaluation](#precedence-and-evaluation)
    * [The right-to-left rule](#the-right-to-left-rule)
+- [Syntactic sugar](#syntactic-sugar)
+   * [Right-arrow operator: `->`](#right-arrow-operator--)
+   * [Fat right-arrow operator: `=>`](#fat-right-arrow-operator-)
+   * [Pipe operator: `|`](#pipe-operator-)
 - [Conclusion](#conclusion)
 
 ---
@@ -40,9 +44,9 @@ Let's try to resume some key points of Arturo's no-syntax:
 - Code is just a list of **words**, **labels**, **symbols**, **values** and **attributes** (you'll learn what all this is about very soon!)
 - Code can be grouped into **blocks** (that is: a *list* of words, labels, symbols and values within square brackets: `[ ... ]`
 - A block has no meaning until it is given one, or interpreted within some specific context, that is: `[ lorem ipsum ]` is perfectly valid Arturo code, until you try to "run" it - where the interpreter will complain that it has no idea what `lorem` and `ipsum` is. Pretty much like if I tell you a word in Swahili - you'll most likely need a dictionary to figure out what it might mean.
-- There are <u>no reserved "keywords"</u>. Every can be re-defined.
+- There are <u>no reserved "keywords"</u>. Every word can be re-defined.
 - You can format your code any way you want: no semicolons to add, no obligatory newlines, no commas, no parentheses
-- Every **function** expects a pre-determined number of arguments and "consumes" values until it reaches that number
+- Every **function** expects a pre-determined number of arguments. Initially, we check during evaluation and during runtime we "consume" values until we reach the number of arguments required.
 
 As you can see, there is not much to learn from scratch here:
 
@@ -456,6 +460,141 @@ or (giving precedence to the multiplication, artificially, using parentheses):
 ```
 (2 * 3) + 4
 ``` 
+
+Syntactic sugar
+---
+
+As you have hopefully seen so far, Arturo is a rather simple simple, with fairly simple rules and that's pretty much it.
+
+However, we also have some "syntactic sugar": a fancy way of referring to syntactic constructs, so that something more complicated will look better, or easier-to-write, or more readable.
+
+Here you'll learn about some useful examples of *syntactic sugar* supported in Arturo.
+
+### Right-arrow operator: `->`
+
+The function of the right operator is rather straightforward: basically it wraps the following *terminal* value inside a block.
+
+Let's take a simple example.
+
+```
+x: -> 2
+```
+This is 100% equivalent to:
+
+```
+x: [2]
+```
+
+You can also use the right-arrow operator to make many common constructs far more readable.
+
+For example:
+
+```
+if x=2 -> print "x was 2!"
+```
+is the same as writing:
+
+```
+if x=2 [ print "x was 2!" ]
+```
+
+As you can see, it can be pretty handy. Just remember that `->` can wrap only <u>one</u> *terminal* value.
+
+For example:
+
+```
+x: -> 2 3
+```
+
+This doesn't result to `x: [2 3]` but to `x: [2] 3`
+
+Another interesting way of making use of the power of the *right-arrow operator*:
+
+```
+loop 1..10 'x -> print x
+```
+
+which is the same as writing (only much more elegant):
+
+```
+loop 1..10 'x [ print x ]
+```
+
+### Fat right-arrow operator: `=>`
+
+> ⚠️ This is experimental and may still not be stable enough for use in production scripts
+
+The fat right-arrow operator is like a super-charged *simple* right arrow operator (`->`) as described above.
+
+If `->` was used to wrap the following terminal into a block, the `=>` operator does even more.
+
+Let's take this simple example:
+
+```
+x: $ => 2+
+```
+
+This is equivalent to writing:
+
+```
+x: $[y] [2+y]
+```
+
+Basically, we do as with the `->` operator (wrap the following terminal *or* partial into a block), add an extra anonymous word/variable at the end and also add another parameter block with that anonymous variable in it.
+
+As you can already imagine, this is perfect for easily defining functions or action blocks that take exactly one parameter.
+
+For example, to print an array of the even numbers between 1 and 10:
+
+```
+print select 1..10 'x [even? x]
+```
+
+This could be easily written as (using the `->` operator):
+
+```
+print select 1..10 'x -> even? x
+```
+
+But pushing the limits more, we can also use the `=>` operator:
+
+```
+print select 1..10 => even?
+```
+
+That's surely much more readable, isn't it?
+
+
+### Pipe operator: `|`
+
+> ⚠️ This is experimental and may still not be stable enough for use in production scripts
+
+The *pipe* operator is an easy way of reversing the default *prefix* notation of function calls and simulating what in OOP languages is called *function chain*.
+
+Let's take this simple example:
+
+```
+1..10 | print
+```
+
+This equivalent to:
+
+```
+print 1..10
+```
+Or a bit more elaborate example (using *pipes* and the `=>` operator):
+
+```
+1..10 | map => 2*
+      | select => even?
+      | print
+```
+
+which would be like writing:
+
+```
+print select map 1..10 'x [2*x] 'x [even? x] 
+```
 
 ----
 
