@@ -45,7 +45,7 @@ Let's try to resume some key points of Arturo's no-syntax:
 - Code can be grouped into **blocks** (that is: a *list* of words, labels, symbols and values within square brackets: `[ ... ]`
 - A block has no meaning until it is given one, or interpreted within some specific context, that is: `[ lorem ipsum ]` is perfectly valid Arturo code, until you try to "run" it - where the interpreter will complain that it has no idea what `lorem` and `ipsum` is. Pretty much like if I tell you a word in Swahili - you'll most likely need a dictionary to figure out what it might mean.
 - There are <u>no reserved "keywords"</u>. Every word can be re-defined.
-- You can format your code any way you want: no semicolons to add, no obligatory newlines, no commas, no parentheses
+- You can format your code any way you want: no semicolons to add, no obligatory newlines, no commas, no parentheses, no Python-style indentation rules
 - Every **function** expects a pre-determined number of arguments. Initially, we check during evaluation and during runtime we "consume" values until we reach the number of arguments required.
 
 As you can see, there is not much to learn from scratch here:
@@ -73,7 +73,7 @@ In Arturo, a *word* may have 3 main different uses:
 
 ### Labels
 
-A label is nothing but Arturo's way of assigning a value to a word - what you would normally call *variable assignment* or *variable initialization*. (In Arturo, these two terms can be used invariably, since there is practically no difference: you can set and re-define a word/variable as many times as you wish).
+A label is nothing but Arturo's way of assigning meaning (read as: a value) to a word - what you would normally call *variable assignment* or *variable initialization*. (In Arturo, these two terms can be used invariably, since there is practically no difference: you can set and re-define a word/variable as many times as you wish).
 
 So, let's say you want to give a new meaning to the word `x`:
 
@@ -135,7 +135,7 @@ Some of the existing *aliases* in the built-in dictionary:
 
 ### Values
 
-Values are the very core of Arturo and is used to refer to pretty much all the different kinds of data you can have.
+Values are the very core of Arturo and are used to refer to pretty much all the different kinds of data you can have.
 
 We could split them in 2 categories: a) literal values - that is values you can directly define in your code and b) constructable - values that are created using some function.
 
@@ -143,7 +143,7 @@ The complete list follows:
 
 #### :null
 
-Null values generally denote *nothing* and it's most used as a return value by functions to inform us that something went wrong. If you want to set it as a  value, you may just use the *word* `null`, like:
+Null values generally denote *nothing* and it's mostly used as a return value by functions to inform us that something went wrong. If you want to set it as a  value, you may just use the *word* `null`, like:
 
 ```
 x: null
@@ -177,7 +177,7 @@ pi: 3.14159
 
 #### :type
 
-Type value represent another... type. To specify a type value, the format is a `:` (colon) followed by a word - the type's name: `:\w+`
+Type is a value representing another... type. To specify a type value, the format is a `:` (colon) followed by a word - the type's name: `:\w+`
 
 ```
 myType: :integer
@@ -200,7 +200,7 @@ ch: `a`
 String is nothing but a series of characters, seen as one unit. In Arturo, in order to define a string, there are various ways:
 
 - using double quotes: ```x: "this is a string"```
-- using right smart quote notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
+- using right *smart-quote* notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
 - using triple-dash blocks for multi-line strings:
   ```
   x: 
