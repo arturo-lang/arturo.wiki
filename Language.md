@@ -216,7 +216,7 @@ String is nothing but a series of characters, seen as one unit. In Arturo, in or
 
 #### :literal
 
-Literals in Arturo as just a way of referring to the *name* of a word or symbol. Think of it like the *string* version of a word. 
+Literals in Arturo are just a way of referring to the *name* of a word or symbol. Think of it like the *string* version of a word, or like Ruby's *symbols*. 
 
 For example, the function `info` takes as an argument the name of the function for which you want some information. If you wrote like `info print`, the interpreter would execute the function `print` and try to... print something (which would not be there). If you wanted to refer to the *name* of the function -- that is: without actually calling it -- you would precede it with a `'` (single-quote): `'[\w+]`
 
@@ -227,7 +227,7 @@ info func
 
 #### :path
 
-Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo we'd use a series of *values* or *words* delimited with a `\` (backslash)
+Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo we'd use a series of *values* or *words* delimited with a `\` (backslash). You can think of them as *indexes* in other programming languages.
 
 ```
 print user\name
@@ -240,6 +240,15 @@ x: "name"
 print user\(x)
 ```
 
+or
+
+```
+myArray: ["zero" "one" "two" "three"]
+print myArray\1
+
+; prints "one"
+```
+
 #### :inline
 
 *Inline*s in Arturo generally denote a list of words/symbols/values that are grouped and given some type of priority in evaluation. An *inline* block is denoted by `(...)` (parentheses).
@@ -248,7 +257,7 @@ print user\(x)
 print (2+3)*4
 ```
 
-Please not though that, apart from precedence, `:inline` is a value type on its own:
+Please note though that, apart from precedence, `:inline` is a value type on its own:
 
 ```
 a: [(one) two three]
