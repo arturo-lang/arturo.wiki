@@ -1,3 +1,35 @@
+---
+
+- [Introduction](#introduction)
+- [The main components](#the-main-components)
+   * [Words](#words)
+   * [Labels](#labels)
+   * [Symbols](#symbols)
+   * [Values](#values)
+       - [:null](#null)
+       - [:boolean](#boolean)
+       - [:integer](#integer)
+       - [:floating](#floating)
+       - [:type](#type)
+       - [:char](#char)
+       - [:string](#string)
+       - [:literal](#literal)
+       - [:path](#path)
+       - [:inline](#inline)
+       - [:block](#block)
+       - [:dictionary](#dictionary)
+       - [:function](#function)
+       - [:date](#date)
+       - [:binary](#binary)
+   * [Attributes](#attributes)
+       - [:attr](#attr)
+       - [:attrLabel](#attrLabel)
+- [Precedence and evaluation](#precedence-and-evaluation)
+   * [The right-to-left rule](#the-right-to-left-rule)
+- [Conclusion](#conclusion)
+
+---
+
 Introduction
 ---
 
