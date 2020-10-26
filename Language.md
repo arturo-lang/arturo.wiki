@@ -184,7 +184,7 @@ myType: :integer
 ```
 or
 ```
-if type x = :integer [ print "it's an integer!" ]
+if (type x) = :integer [ print "it's an integer!" ]
 ```
 
 #### :char
