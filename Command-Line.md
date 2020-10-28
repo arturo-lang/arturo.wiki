@@ -5,6 +5,7 @@ The command line is where the whole journey starts: whether you want to try out 
 - [Using the command line](#using-the-command-line)
    * [Run a script](#run-a-script)
    * [Start the interactive console](#start-the-interactive-console)
+   * [Working with bytecode](#working-with-bytecode)
 - [Package manager](#package-manager)
    * [List available modules](#list-available-modules)
    * [List remote modules](#list-remote-modules)
@@ -34,6 +35,28 @@ This is is what Arturo's interactive console looks like:
 ![REPL](https://github.com/arturo-lang/arturo/wiki/images/repl.png)
 
 Here you may easily try things out and see things first hand. :)
+
+#### Working with bytecode
+
+Since Arturo is, internally, a bytecode-based VM, it also allows you to save and read bytecode directly. 
+
+> 💡 Bytecode, also termed portable code or p-code, is a form of instruction set designed for efficient execution by a software interpreter. Unlike human-readable source code, bytecodes are compact numeric codes, constants, and references (normally numeric addresses) that encode the result of compiler parsing and performing semantic analysis of things like type, scope, and nesting depths of program objects.
+
+This way, you will be able to share your code, without sharing your source, or accelerate your script's execution (since when reading a bytecode file in, the initial parsing & evaluation phase has already been completed).
+
+##### To write a bytecode file from a script:
+
+```bash
+arturo -o path/to/your/script.art
+```
+
+This will output a `path/to/your/script.art.bcode` file.
+
+##### To read and execute a bytecode file:
+
+```bash
+arturo -i path/to/your/script.art.bcode
+```
 
 ### Package manager
 
