@@ -213,6 +213,28 @@ A string is nothing but a series of characters, seen as one unit. In Arturo, in 
   line
   ---
   ```
+- using curly-brace blocks again for multi-line strings:
+  ```
+  x: {
+      this is yet
+      another
+      very
+      long string
+      that spans more
+      than
+      one
+      line
+  }
+  ```
+
+> 💡 If you want your string to contain sub-expressions that will be evaluated on-the-fly - that is *string interpolation* - all you have to do is include your code inside the string within pipe-bars and then call the function `render` (or `~`) to process it accordingly: e.g. 
+> ```red
+> x: 2
+> print ~"my variable is: |x|"
+> 
+> ; prints: 
+> ; my variable is: 2
+> ```
 
 #### :literal
 
