@@ -201,7 +201,7 @@ A string is nothing but a series of characters, seen as one unit. In Arturo, in 
 
 - using double quotes: ```x: "this is a string"```
 - using right *smart-quote* notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
-- using triple-dash blocks for multi-line strings:
+- using triple-dash blocks for literal, what-you-see-is-what-you-get, multi-line strings:
   ```
   x: 
   ---
@@ -213,7 +213,7 @@ A string is nothing but a series of characters, seen as one unit. In Arturo, in 
   line
   ---
   ```
-- using curly-brace blocks again for multi-line strings:
+- using curly-brace blocks again for stripped (read as: spaces at the beginning and end of each line are ignored) multi-line strings:
   ```
   x: {
       this is yet
