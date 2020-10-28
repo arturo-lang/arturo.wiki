@@ -94,7 +94,7 @@ Hence, let's take the function `add`. This takes two parameters, adds them up, a
 
 So, you may write:
 
-```
+```red
 print add 2 3
 ```
 and Arturo will print out `5` for you.
@@ -103,7 +103,7 @@ Now, if you don't want to use the `add` function (and *prefix notation*, which i
 
 So, you could just as well write:
 
-```
+```red
 print 2 + 3
 ```
 Only, this time you're expressing it more like you would in a normal math expression: with *infix notation*.
@@ -145,7 +145,7 @@ The complete list follows:
 
 Null values generally denote *nothing* and it's mostly used as a return value by functions to inform us that something went wrong. If you want to set it as a  value, you may just use the *word* `null`, like:
 
-```
+```red
 x: null
 ```
 
@@ -153,7 +153,7 @@ x: null
 
 Booleans are Arturo's logical values. And they can have a value of either `true` or `false`
 
-```
+```red
 x: true
 y: false
 ```
@@ -162,7 +162,7 @@ y: false
 
 Integers represent positive or negative integers. When they are declared they are comprised only by digits (`[0-9]+`) and they can be as long as you want - Arturo does support big numbers.
 
-```
+```red
 x: 2
 y: 876528347613438247982374913423423947329
 ```
@@ -171,7 +171,7 @@ y: 876528347613438247982374913423423947329
 
 Floating values are basically floating-point numbers, that is: decimals. They begin with an initial all-digit part, followed by a `.` (dot) and another all-digit part: `[0-9]+\.[0-9]+`
 
-```
+```red
 pi: 3.14159
 ```
 
@@ -179,11 +179,11 @@ pi: 3.14159
 
 Type is a value representing another... type. To specify a type value, the format is a `:` (colon) followed by a word - the type's name: `:\w+`
 
-```
+```red
 myType: :integer
 ```
 or
-```
+```red
 if (type x) = :integer [ print "it's an integer!" ]
 ```
 
@@ -191,7 +191,7 @@ if (type x) = :integer [ print "it's an integer!" ]
 
 Characters in Arturo can be declared using backticks:  `` `\w` ``
 
-```
+```red
 ch: `a`
 ```
 
@@ -202,7 +202,7 @@ A string is nothing but a series of characters, seen as one unit. In Arturo, in 
 - using double quotes: ```x: "this is a string"```
 - using right *smart-quote* notation ```x: » This is a string``` (in this case, everything following `»` till the end of the line, will be considered a string)
 - using triple-dash blocks for literal, what-you-see-is-what-you-get, multi-line strings:
-  ```
+  ```red
   x: 
   ---
   this is a very
@@ -214,7 +214,7 @@ A string is nothing but a series of characters, seen as one unit. In Arturo, in 
   ---
   ```
 - using curly-brace blocks again for stripped (read as: *spaces at the beginning and end of each line are ignored*) multi-line strings:
-  ```
+  ```red
   x: {
       this is yet
       another
@@ -242,7 +242,7 @@ Literals in Arturo are just a way of referring to the *name* of a word or symbol
 
 For example, the function `info` takes as an argument the name of the function for which you want some information. If you wrote like `info print`, the interpreter would execute the function `print` and try to... print something (which would not be there). If you wanted to refer to the *name* of the function -- that is: without actually calling it -- you would precede it with a `'` (single-quote): `'[\w+]`
 
-```
+```red
 func: 'print
 info func
 ```
@@ -251,20 +251,20 @@ info func
 
 Paths in Arturo are a way of defining some hierarchy between values, something along the lines of: *parent* -> *child* -> *grandchild*. For this, in Arturo, we'd use a series of *values* or *words* delimited with a `\` (backslash). You can think of them as *indexes* in other programming languages.
 
-```
+```red
 print user\name
 ```
 
 or
 
-```
+```red
 x: "name"
 print user\(x)
 ```
 
 or
 
-```
+```red
 myArray: ["zero" "one" "two" "three"]
 print myArray\1
 
@@ -275,13 +275,13 @@ print myArray\1
 
 *Inline*s in Arturo generally denote a list of words/symbols/values that are grouped and given some type of priority in evaluation. An *inline* block is denoted by `(...)` (parentheses).
 
-```
+```red
 print (2+3)*4
 ```
 
 Please note though that, apart from precedence, `:inline` is a value type on its own:
 
-```
+```red
 a: [(one) two three]
 print type a\0 			; that is: (one)
 
@@ -294,7 +294,7 @@ Blocks are a fundamental part of Arturo.
 
 As we've already said, it's just a `[...]` (square-bracket enclosed) block of words/symbols/values that - in contrast with *inline* blocks above which are evaluated in-place - are <u>not evaluated</u> until it's necessary.
 
-```
+```red
 myBlock: [one two three]
 anArray: [1 2 3 4 5]
 anotherArray: ["zero" 1 "two" 3 "cuatro"]
@@ -302,7 +302,7 @@ anotherArray: ["zero" 1 "two" 3 "cuatro"]
 
 As you can see, blocks can contain practically anything: any word, any symbol, and any value. Of course, they can contain other blocks too:
 
-```
+```red
 x: [
    1 2 [
        3 4 [
@@ -318,7 +318,7 @@ x: [
 
 Dictionaries in Arturo as what in other languages you'd call an *associative array* or *hash table*. If you want to create one, just give the `dictionary` function (or use the `#` alias) a block, with different labels, and it'll automatically convert it to a dictionary.
 
-```
+```red
 user: #[
      name: "John"
      surname: "Doe"
@@ -340,7 +340,7 @@ Functions are another important value type in Arturo - and yes, you heard right:
 To define a function, all you have to do is call the `function`... function (or use the `$` alias) followed by two parameters:
 - the parameters' names (this can be either a literal, e.g. `'x` - if it's just one argument - or a block, e.g. `[x y]`. If you want to use commas, for readability, like `[x,y]` you are free to do so: Arturo will simply ignore them.
 
-```
+```red
 multiply: function [x y][
      x * y
 ]
@@ -352,7 +352,7 @@ print multiply 2 3
 
 or
 
-```
+```red
 addThemUp: $[x,y][x+y]
 
 print addThemUp 2 3
@@ -364,7 +364,7 @@ print addThemUp 2 3
 
 Dates in Arturo are a distinct type of value. If you want to create one, you'll have to use one of the corresponding functions. For example, the function `now` returns a `:date` object, representing the current point in time. And it can be handled pretty much like you would handle a `:dictionary`.
 
-```
+```red
 print now
 
 ; would print 2020-10-26T10:27:14+01:00
@@ -378,7 +378,7 @@ print now\year
 
 Binary values are used to represent *binary* data, that is: an array of bytes. You cannot define them directly, however, you can sure convert other data to binary.
 
-```
+```red
 print to :binary "Hello world!"
 
 ; would print 4865 6C6C 6F20 776F 726C 6421
@@ -400,7 +400,7 @@ There are two types:
 Attributes are basically optional on/off-type of values, set during a function call, that is there to denote some variation of the initial meaning of the function. To define an attribute, we'll be using a `.`(dot) followed by a normal word: `\.\w+`
 
 Let's say we used the function `split`, to split a string into parts:
-```
+```red
 split "hello world"
 
 ; => [`h` `e` `l` `l` `o` ` ` `w` `o` `r` `l` `d` ]
@@ -409,7 +409,7 @@ That does what it says: splits the string into an array of `:char`s.
 
 What if we want for example to split the string into words? For that, there is the `.words` attribute for the function `split`. So:
 
-```
+```red
 split.words "hello world"
 
 ; = ["hello" "world"]
@@ -422,7 +422,7 @@ Attribute labels are pretty much like simple *attributes*, only they can also ta
 
 Here's an example:
 
-```
+```red
 split .every: 2 "hello world"
 
 ; => ["he" "ll" "ow" "or" "ld"]
@@ -443,7 +443,7 @@ The main expression evaluation order of Arturo is *right-to-left*. But with a ti
 
 Let's take a very simple example:
 
-```
+```red
 print add 1 2 
 print "Done"
 ```
@@ -465,14 +465,14 @@ What you have to understand here is that evaluation within an expression will *a
 
 Re-visiting our previous, seemingly paradoxical, example:
 
-```
+```red
 2 * 3 + 4
 ```
 > 💡 Remember: our `+` and `*` operators are nothing but simple *infix* aliases to the functions `add` and `mul` respectively -- nothing more!
 
 This is as if we had written (moving the operators in front):
 
-```
+```red
 * 2 + 3 4
 ```
 
@@ -480,13 +480,13 @@ which practically means: FIRST add 3 and 4 and THEN take the result and multiply
 
 If this is not what intended, then the right way in Arturo would be, either:
 
-```
+```red
 4 + 2 * 3
 ```
 
 or (giving precedence to the multiplication, artificially, using parentheses): 
 
-```
+```red
 (2 * 3) + 4
 ``` 
 
@@ -505,12 +505,12 @@ The function of the right operator is rather straightforward: basically, it wrap
 
 Let's take a simple example.
 
-```
+```red
 x: -> 2
 ```
 This is 100% equivalent to:
 
-```
+```red
 x: [2]
 ```
 
@@ -518,12 +518,12 @@ You can also use the right-arrow operator to make many common constructs far mor
 
 For example:
 
-```
+```red
 if x=2 -> print "x was 2!"
 ```
 is the same as writing:
 
-```
+```red
 if x=2 [ print "x was 2!" ]
 ```
 
@@ -531,7 +531,7 @@ As you can see, it can be pretty handy. Just remember that `->` can wrap only <u
 
 For example:
 
-```
+```red
 x: -> 2 3
 ```
 
@@ -539,13 +539,13 @@ This doesn't result in `x: [2 3]` but in `x: [2] 3`
 
 Another interesting way of making use of the power of the *right-arrow operator*:
 
-```
+```red
 loop 1..10 'x -> print x
 ```
 
 which is the same as writing (only much more elegant):
 
-```
+```red
 loop 1..10 'x [ print x ]
 ```
 
@@ -559,13 +559,13 @@ If `->` was used to wrap the following terminal into a block, the `=>` operator 
 
 Let's take this simple example:
 
-```
+```red
 x: $ => 2+
 ```
 
 This is equivalent to writing:
 
-```
+```red
 x: $[y] [2+y]
 ```
 
@@ -575,19 +575,19 @@ As you can already imagine, this is perfect for easily defining functions or act
 
 For example, to print an array of the even numbers between 1 and 10:
 
-```
+```red
 print select 1..10 'x [even? x]
 ```
 
 This could be easily written as (using the `->` operator):
 
-```
+```red
 print select 1..10 'x -> even? x
 ```
 
 But pushing the limits more, we can also use the `=>` operator:
 
-```
+```red
 print select 1..10 => even?
 ```
 
@@ -602,18 +602,18 @@ The *pipe* operator is an easy way of reversing the default *prefix* notation of
 
 Let's take this simple example:
 
-```
+```red
 1..10 | print
 ```
 
 This equivalent to:
 
-```
+```red
 print 1..10
 ```
 Or a bit more elaborate example (using *pipes* and the `=>` operator):
 
-```
+```red
 1..10 | map => 2*
       | select => even?
       | print
@@ -621,7 +621,7 @@ Or a bit more elaborate example (using *pipes* and the `=>` operator):
 
 which would be like writing:
 
-```
+```red
 print select map 1..10 'x [2*x] 'x [even? x] 
 ```
 
