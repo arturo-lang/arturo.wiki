@@ -552,15 +552,6 @@ try [
 ]
 
 ; we catch the exception but do nothing with it
-try? [
-    ; let's try something dangerous
-    print 10 / 0
-]
-else [
-    print "something went terribly wrong..."
-]
-
-; something went terribly wrong...
 ```
 
 ## try?
