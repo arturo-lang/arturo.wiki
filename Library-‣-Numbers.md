@@ -174,7 +174,6 @@ Get average from given collection of numbers
 
 #### Returns
 
-- *:integer*  
 - *:floating*
 
 #### Examples

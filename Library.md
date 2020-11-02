@@ -11,6 +11,7 @@ Here is the complete list, each one containing all the defined words/function:
 - [Conversion](Library-‣-Conversion)
 - [Core](Library-‣-Core)
 - [Crypto](Library-‣-Crypto)
+- [Database](Library-‣-Database)
 - [Dates](Library-‣-Dates)
 - [Files](Library-‣-Files)
 - [Logic](Library-‣-Logic)

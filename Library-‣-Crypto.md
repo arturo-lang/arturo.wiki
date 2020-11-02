@@ -4,8 +4,8 @@
 
 <!--ts-->
    * [decode](#decode)
+   * [digest](#digest)
    * [encode](#encode)
-   * [hash](#hash)
 
 <!--te-->
 
@@ -34,6 +34,39 @@ print decode "TnVtcXVhbSBmdWdpZW5zIHJlc3BleGVyaXM="
 ; Numquam fugiens respexeris
 ```
 
+## digest
+
+#### Description
+
+Get digest for given value (default: MD5)
+
+#### Usage
+
+<pre>
+<b>digest</b> <ins>value</ins> <i>:string</i> <i>:literal</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|sha||use SHA1|
+
+
+#### Returns
+
+- *:string*
+
+#### Examples
+
+```red
+print digest "Hello world"
+; 3e25960a79dbc69b674cd4ec67a72c62
+
+print digest.sha "Hello world"
+; 7b502c3a1f48c8609ae212cdfb639dee39673f5e
+```
+
 ## encode
 
 #### Description
@@ -55,37 +88,4 @@ Base-64 encode given value
 ```red
 print encode "Numquam fugiens respexeris"
 ; TnVtcXVhbSBmdWdpZW5zIHJlc3BleGVyaXM=
-```
-
-## hash
-
-#### Description
-
-Get (MD5) hash for given value
-
-#### Usage
-
-<pre>
-<b>hash</b> <ins>value</ins> <i>:string</i> <i>:literal</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|sha||use SHA1|
-
-
-#### Returns
-
-- *:string*
-
-#### Examples
-
-```red
-print hash "Hello world"
-; 3e25960a79dbc69b674cd4ec67a72c62
-
-print hash.sha "Hello world"
-; 7b502c3a1f48c8609ae212cdfb639dee39673f5e
 ```

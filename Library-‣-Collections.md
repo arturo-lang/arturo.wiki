@@ -6,9 +6,7 @@
    * [all?](#all)
    * [any?](#any)
    * [append](#append)
-   * [array](#array)
    * [combine](#combine)
-   * [dictionary](#dictionary)
    * [drop](#drop)
    * [empty](#empty)
    * [empty?](#empty-1)
@@ -16,7 +14,6 @@
    * [first](#first)
    * [flatten](#flatten)
    * [fold](#fold)
-   * [function](#function)
    * [in](#in)
    * [in?](#in-1)
    * [index](#index)
@@ -124,44 +121,6 @@ b: [1 2 3]
 print b                   ; [1 2 3 4]
 ```
 
-## array
-
-**Alias:** `@`
-
-#### Description
-
-Create array from given block by calculating all internal values
-
-#### Usage
-
-<pre>
-<b>array</b> <ins>source</ins> <i>:string</i> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:block*
-
-#### Examples
-
-```red
-none: @[]               ; none: []
-a: @[1 2 3]             ; a: [1 2 3]
-
-b: 5
-c: @[b b+1 b+2]         ; c: [5 6 7]
-
-d: @[
-    3+1
-    print "we are in the block"
-    123
-    print "yep"
-]
-; we are in the block
-; yep
-; => [4 123]
-```
-
 ## combine
 
 #### Description
@@ -184,45 +143,6 @@ Get combination of elements in given collections
 ```red
 combine ["one" "two" "three"] [1 2 3]
 ; => [[1 "one"] [2 "two"] [3 "three"]]
-```
-
-## dictionary
-
-**Alias:** `#`
-
-#### Description
-
-Create dictionary from given block or file by getting all internal symbols
-
-#### Usage
-
-<pre>
-<b>dictionary</b> <ins>source</ins> <i>:string</i> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:dictionary*
-
-#### Examples
-
-```red
-none: #[]               ; none: []
-a: #[
-    name: "John"
-    age: 34
-]
-; a: [name: "John", age: 34]
-
-d: #[
-    name: "John"
-    print "we are in the block"
-    age: 34
-    print "yep"
-]
-; we are in the block
-; yep
-; => [name: "John", age: 34]
 ```
 
 ## drop
@@ -440,68 +360,6 @@ fold 1..3 [x y]-> x - y
 
 fold.right 1..3 [x y]-> x - y
 ; => 2
-```
-
-## function
-
-**Alias:** `$`
-
-#### Description
-
-Create function with given arguments and body
-
-#### Usage
-
-<pre>
-<b>function</b> <ins>arguments</ins> <i>:block</i>
-         <ins>body</ins> <i>:block</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|export|<i>:block</i>|export given symbols to parent|
-|pure||denotes pure function with no access to parent|
-
-
-#### Returns
-
-- *:function*
-
-#### Examples
-
-```red
-f: function [x][ x + 2 ]
-print f 10                ; 12
-
-f: $[x][x+2]
-print f 10                ; 12
-
-multiply: function [x,y][
-    x * y
-]
-print multiply 3 5        ; 15
-
-publicF: function .export['x] [z][
-    print ["z =>" z]
-    x: 5
-]
-
-publicF 10
-; z => 10
-
-print x
-; 5
-
-pureF: function.pure [sth][
-    print ["sth =>" sth]
-    print ["is x set?" set? 'x]
-]
-
-pureF 23
-; sth => 23
-; is x set? false
 ```
 
 ## in
@@ -768,6 +626,13 @@ Loop through collection using given iterator and block
      <ins>action</ins> <i>:block</i>
 </pre>
 
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|with|<i>:literal</i>|use given index|
+
+
 #### Returns
 
 - *:null*
@@ -806,6 +671,13 @@ loop user [k v][
 ]
 ; name => John
 ; surname => Doe
+
+loop.with:'i ["zero" "one" "two"] 'x [
+    print ["item at:" i "=>" x]
+]
+; 0 => zero
+; 1 => one
+; 2 => two
 ```
 
 ## map

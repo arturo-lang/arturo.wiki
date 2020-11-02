@@ -5,7 +5,9 @@
 <!--ts-->
    * [exists?](#exists)
    * [read](#read)
+   * [unzip](#unzip)
    * [write](#write)
+   * [zip](#zip)
 
 <!--te-->
 
@@ -91,6 +93,29 @@ data: read.json "mydata.json"
 html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
 ```
 
+## unzip
+
+#### Description
+
+Unzip given archive to destination
+
+#### Usage
+
+<pre>
+<b>unzip</b> <ins>destination</ins> <i>:string</i>
+      <ins>original</ins> <i>:string</i>
+</pre>
+
+#### Returns
+
+- *:null*
+
+#### Examples
+
+```red
+unzip "folder" "archive.zip"
+```
+
 ## write
 
 **Alias:** `>>`
@@ -126,4 +151,27 @@ write "somefile.txt" "Hello world!"
 
 ; we can also write any type of data as JSON
 write.json "data.json" myData
+```
+
+## zip
+
+#### Description
+
+Zip given files to file at destination
+
+#### Usage
+
+<pre>
+<b>zip</b> <ins>destination</ins> <i>:string</i>
+    <ins>files</ins> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:null*
+
+#### Examples
+
+```red
+zip "dest.zip" ["file1.txt" "img.png"]
 ```

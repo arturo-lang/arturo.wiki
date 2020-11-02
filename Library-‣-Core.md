@@ -3,18 +3,23 @@
 ---
 
 <!--ts-->
+   * [array](#array)
    * [call](#call)
    * [case](#case)
    * [clear](#clear)
+   * [dictionary](#dictionary)
    * [do](#do)
    * [else](#else)
    * [exit](#exit)
+   * [function](#function)
    * [globalize](#globalize)
    * [if](#if)
    * [if?](#if-1)
    * [input](#input)
    * [let](#let)
+   * [native](#native)
    * [new](#new)
+   * [panic](#panic)
    * [pause](#pause)
    * [pop](#pop)
    * [print](#print)
@@ -32,6 +37,44 @@
 <!--te-->
 
 ---
+
+## array
+
+**Alias:** `@`
+
+#### Description
+
+Create array from given block by calculating all internal values
+
+#### Usage
+
+<pre>
+<b>array</b> <ins>source</ins> <i>:string</i> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:block*
+
+#### Examples
+
+```red
+none: @[]               ; none: []
+a: @[1 2 3]             ; a: [1 2 3]
+
+b: 5
+c: @[b b+1 b+2]         ; c: [5 6 7]
+
+d: @[
+    3+1
+    print "we are in the block"
+    123
+    print "yep"
+]
+; we are in the block
+; yep
+; => [4 123]
+```
 
 ## call
 
@@ -108,6 +151,45 @@ Clear terminal
 
 ```red
 clear             ; (clears the screen)
+```
+
+## dictionary
+
+**Alias:** `#`
+
+#### Description
+
+Create dictionary from given block or file by getting all internal symbols
+
+#### Usage
+
+<pre>
+<b>dictionary</b> <ins>source</ins> <i>:string</i> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:dictionary*
+
+#### Examples
+
+```red
+none: #[]               ; none: []
+a: #[
+    name: "John"
+    age: 34
+]
+; a: [name: "John", age: 34]
+
+d: #[
+    name: "John"
+    print "we are in the block"
+    age: 34
+    print "yep"
+]
+; we are in the block
+; yep
+; => [name: "John", age: 34]
 ```
 
 ## do
@@ -195,13 +277,6 @@ Exit program
 <b>exit</b> 
 </pre>
 
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|with|<i>:integer</i>|return given exit code|
-
-
 #### Returns
 
 - *:null*
@@ -212,6 +287,68 @@ Exit program
 exit              ; (terminates the program)
 
 exit.with: 3      ; (terminates the program with code 3)
+```
+
+## function
+
+**Alias:** `$`
+
+#### Description
+
+Create function with given arguments and body
+
+#### Usage
+
+<pre>
+<b>function</b> <ins>arguments</ins> <i>:block</i>
+         <ins>body</ins> <i>:block</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|export|<i>:block</i>|export given symbols to parent|
+|pure||denotes pure function with no access to parent|
+
+
+#### Returns
+
+- *:function*
+
+#### Examples
+
+```red
+f: function [x][ x + 2 ]
+print f 10                ; 12
+
+f: $[x][x+2]
+print f 10                ; 12
+
+multiply: function [x,y][
+    x * y
+]
+print multiply 3 5        ; 15
+
+publicF: function .export['x] [z][
+    print ["z =>" z]
+    x: 5
+]
+
+publicF 10
+; z => 10
+
+print x
+; 5
+
+pureF: function.pure [sth][
+    print ["sth =>" sth]
+    print ["is x set?" set? 'x]
+]
+
+pureF 23
+; sth => 23
+; is x set? false
 ```
 
 ## globalize
@@ -344,6 +481,23 @@ let 'x 10         ; x: 10
 print x           ; 10
 ```
 
+## native
+
+#### Description
+
+Execute native function with given arguments
+
+#### Usage
+
+<pre>
+<b>native</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
+       <ins>arguments</ins> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:null*
+
 ## new
 
 #### Description
@@ -359,6 +513,29 @@ Create new value by cloning given one
 #### Returns
 
 - *:any*
+
+## panic
+
+#### Description
+
+Exit program with error message
+
+#### Usage
+
+<pre>
+<b>panic</b> <ins>message</ins> <i>:string</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|code|<i>:integer</i>|return given exit code|
+
+
+#### Returns
+
+- *:null*
 
 ## pause
 
@@ -552,6 +729,15 @@ try [
 ]
 
 ; we catch the exception but do nothing with it
+try? [
+    ; let's try something dangerous
+    print 10 / 0
+]
+else [
+    print "something went terribly wrong..."
+]
+
+; something went terribly wrong...
 ```
 
 ## try?

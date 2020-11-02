@@ -3,12 +3,48 @@
 ---
 
 <!--ts-->
+   * [extract](#extract)
    * [module](#module)
    * [relative](#relative)
 
 <!--te-->
 
 ---
+
+## extract
+
+#### Description
+
+Extract components from path
+
+#### Usage
+
+<pre>
+<b>extract</b> <ins>path</ins> <i>:string</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|directory||get path directory|
+|basename||get path basename (filename+ext)|
+|filename||get path filename|
+|extension||get path extension|
+|scheme||get scheme field from URL|
+|host||get host field from URL|
+|port||get port field from URL|
+|user||get user field from URL|
+|password||get password field from URL|
+|path||get path field from URL|
+|query||get query field from URL|
+|anchor||get anchor field from URL|
+
+
+#### Returns
+
+- *:string*  
+- *:dictionary*
 
 ## module
 
@@ -36,6 +72,8 @@ do.import module 'html    ; (imports given module)
 ```
 
 ## relative
+
+**Alias:** `./`
 
 #### Description
 
