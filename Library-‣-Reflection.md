@@ -163,12 +163,12 @@ benchmark [
 
 #### Description
 
-Print complete list of built-in functions
+Print help for given function or  a complete list of built-in functions
 
 #### Usage
 
 <pre>
-<b>help</b> 
+<b>help</b> <ins>function</ins> <i>:literal</i> <i>:block</i>
 </pre>
 
 #### Returns
@@ -184,6 +184,16 @@ help
 ; acos     (angle)   calculate the inverse cosine of given angle
 ; acosh    (angle)   calculate the inverse hyperbolic cosine of given angle
 ; ...
+
+help 'print
+; |------------------------------------------------------------------
+;           print  print given value to screen with newline
+; |------------------------------------------------------------------
+; |          usage  print value  :any
+; |
+; |        returns  :null
+; |------------------------------------------------------------------
+
 ```
 
 ## info
@@ -198,13 +208,6 @@ Print info for given symbol
 <b>info</b> <ins>symbol</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|get||return info as a dictionary|
-
-
 #### Returns
 
 - *:null*  
@@ -213,17 +216,7 @@ Print info for given symbol
 #### Examples
 
 ```red
-info 'print
-
-; |------------------------------------------------------------------
-;           print  print given value to screen with newline
-; |------------------------------------------------------------------
-; |          usage  print value  :any
-; |
-; |        returns  :null
-; |------------------------------------------------------------------
-
-print info.get 'print
+print info 'print
 
 ; [
 ;    name:           print

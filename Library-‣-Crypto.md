@@ -6,6 +6,7 @@
    * [decode](#decode)
    * [digest](#digest)
    * [encode](#encode)
+   * [hash](#hash)
 
 <!--te-->
 
@@ -89,3 +90,26 @@ Base-64 encode given value
 print encode "Numquam fugiens respexeris"
 ; TnVtcXVhbSBmdWdpZW5zIHJlc3BleGVyaXM=
 ```
+
+## hash
+
+#### Description
+
+Get hash for given value
+
+#### Usage
+
+<pre>
+<b>hash</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|string||get as a string|
+
+
+#### Returns
+
+- *:integer*
