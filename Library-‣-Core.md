@@ -3,78 +3,47 @@
 ---
 
 <!--ts-->
-   * [array](#array)
+   * [break](#break)
    * [call](#call)
    * [case](#case)
-   * [clear](#clear)
-   * [dictionary](#dictionary)
+   * [continue](#continue)
    * [do](#do)
    * [else](#else)
-   * [exit](#exit)
-   * [function](#function)
    * [globalize](#globalize)
    * [if](#if)
-   * [if?](#if-1)
-   * [input](#input)
+   * [if?](#if?)
    * [let](#let)
-   * [native](#native)
    * [new](#new)
-   * [panic](#panic)
-   * [pause](#pause)
    * [pop](#pop)
-   * [print](#print)
-   * [prints](#prints)
    * [push](#push)
-   * [repeat](#repeat)
    * [return](#return)
    * [try](#try)
-   * [try?](#try-1)
+   * [try?](#try?)
    * [until](#until)
    * [var](#var)
-   * [when?](#when)
+   * [when?](#when?)
    * [while](#while)
-
 <!--te-->
 
 ---
 
-## array
 
-**Alias:** `@`
+## break
 
 #### Description
 
-Create array from given block by calculating all internal values
+Break out of current block or loop
 
 #### Usage
 
 <pre>
-<b>array</b> <ins>source</ins> <i>:string</i> <i>:block</i>
+<b>break</b> 
 </pre>
 
 #### Returns
 
 - *:block*
 
-#### Examples
-
-```red
-none: @[]               ; none: []
-a: @[1 2 3]             ; a: [1 2 3]
-
-b: 5
-c: @[b b+1 b+2]         ; c: [5 6 7]
-
-d: @[
-    3+1
-    print "we are in the block"
-    123
-    print "yep"
-]
-; we are in the block
-; yep
-; => [4 123]
-```
 
 ## call
 
@@ -96,13 +65,14 @@ Call function with given list of parameters
 #### Examples
 
 ```red
-multiply: function [x y][
-    x * y
-]
-
-call 'multiply [3 5]          ; => 15
-
-call $[x][x+2] [5]            ; 7
+        multiply: function [x y][
+            x * y
+        ]
+        
+        call 'multiply [3 5]          ; => 15
+        
+        call $[x][x+2] [5]            ; 7
+    
 ```
 
 ## case
@@ -119,78 +89,35 @@ Initiate a case block to check for different cases
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-a: 2
-case [a]
-    when? [<2] -> print "a is less than 2"
-    when? [=2] -> print "a is 2"
-    else       -> print "a is greater than 2"
+        a: 2
+        case [a]
+            when? [<2] -> print "a is less than 2"
+            when? [=2] -> print "a is 2"
+            else       -> print "a is greater than 2"
+    
 ```
 
-## clear
+## continue
 
 #### Description
 
-Clear terminal
+Immediately continue with next iteration
 
 #### Usage
 
 <pre>
-<b>clear</b> 
+<b>continue</b> 
 </pre>
 
 #### Returns
 
-- *:null*
+- *:block*
 
-#### Examples
-
-```red
-clear             ; (clears the screen)
-```
-
-## dictionary
-
-**Alias:** `#`
-
-#### Description
-
-Create dictionary from given block or file by getting all internal symbols
-
-#### Usage
-
-<pre>
-<b>dictionary</b> <ins>source</ins> <i>:string</i> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:dictionary*
-
-#### Examples
-
-```red
-none: #[]               ; none: []
-a: #[
-    name: "John"
-    age: 34
-]
-; a: [name: "John", age: 34]
-
-d: #[
-    name: "John"
-    print "we are in the block"
-    age: 34
-    print "yep"
-]
-; we are in the block
-; yep
-; => [name: "John", age: 34]
-```
 
 ## do
 
@@ -203,36 +130,35 @@ Evaluate and execute given code
 <pre>
 <b>do</b> <ins>code</ins> <i>:string</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|import||execute at root level|
-
+|import|<i>:boolean</i>|execute at root level|
 
 #### Returns
 
-- *:null*  
+- *:nothing*
 - *:any*
 
 #### Examples
 
 ```red
-do "print 123"                ; 123
-
-do [
-    x: 3
-    print ["x =>" x]          ; x => 3
-]
-
-do.import [
-    x: 3
-]
-print ["x =>" x]              ; x => 3
-
-print do "https://raw.githubusercontent.com/arturo-lang/arturo/master/examples/projecteuler/euler1.art"
-; 233168
+        do "print 123"                ; 123
+        
+        do [
+            x: 3
+            print ["x =>" x]          ; x => 3
+        ]
+        
+        do.import [
+            x: 3
+        ]
+        print ["x =>" x]              ; x => 3
+        
+        print do "https://raw.githubusercontent.com/arturo-lang/arturo/master/examples/projecteuler/euler1.art"
+        ; 233168
+    
 ```
 
 ## else
@@ -244,111 +170,26 @@ Perform action, if last condition was not true
 #### Usage
 
 <pre>
-<b>else</b> <ins>alternative</ins> <i>:block</i>
+<b>else</b> <ins>otherwise</ins> <i>:block</i>
 </pre>
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-x: 2
-z: 3
-
-if? x>z [
-    print "x was greater than z"
-]
-else [
-    print "nope, x was not greater than z"
-]
-```
-
-## exit
-
-#### Description
-
-Exit program
-
-#### Usage
-
-<pre>
-<b>exit</b> 
-</pre>
-
-#### Returns
-
-- *:null*
-
-#### Examples
-
-```red
-exit              ; (terminates the program)
-
-exit.with: 3      ; (terminates the program with code 3)
-```
-
-## function
-
-**Alias:** `$`
-
-#### Description
-
-Create function with given arguments and body
-
-#### Usage
-
-<pre>
-<b>function</b> <ins>arguments</ins> <i>:block</i>
-         <ins>body</ins> <i>:block</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|export|<i>:block</i>|export given symbols to parent|
-|pure||denotes pure function with no access to parent|
-
-
-#### Returns
-
-- *:function*
-
-#### Examples
-
-```red
-f: function [x][ x + 2 ]
-print f 10                ; 12
-
-f: $[x][x+2]
-print f 10                ; 12
-
-multiply: function [x,y][
-    x * y
-]
-print multiply 3 5        ; 15
-
-publicF: function .export['x] [z][
-    print ["z =>" z]
-    x: 5
-]
-
-publicF 10
-; z => 10
-
-print x
-; 5
-
-pureF: function.pure [sth][
-    print ["sth =>" sth]
-    print ["is x set?" set? 'x]
-]
-
-pureF 23
-; sth => 23
-; is x set? false
+        x: 2
+        z: 3
+        
+        if? x>z [
+            print "x was greater than z"
+        ]
+        else [
+            print "nope, x was not greater than z"
+        ]
+    
 ```
 
 ## globalize
@@ -365,7 +206,8 @@ Make all symbols within current context global
 
 #### Returns
 
-- *:null*
+- *:nothing*
+
 
 ## if
 
@@ -382,22 +224,23 @@ Perform action, if given condition is true
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-x: 2
-
-if x=2 -> print "yes, that's right!"
-; yes, that's right!
+        x: 2
+        
+        if x=2 -> print "yes, that's right!"
+        ; yes, that's right!
+    
 ```
 
 ## if?
 
 #### Description
 
-Perform action, if given condition is true and return condition
+Perform action, if given condition is true and return condition result
 
 #### Usage
 
@@ -413,48 +256,23 @@ Perform action, if given condition is true and return condition
 #### Examples
 
 ```red
-x: 2
-
-result: if? x=2 -> print "yes, that's right!"
-; yes, that's right!
-
-print result
-; true
-
-z: 3
-
-if? x>z [
-    print "x was greater than z"
-]
-else [
-    print "nope, x was not greater than z"
-]
-```
-
-## input
-
-#### Description
-
-Print prompt and get user input
-
-#### Usage
-
-<pre>
-<b>input</b> <ins>prompt</ins> <i>:string</i>
-</pre>
-
-#### Returns
-
-- *:string*
-
-#### Examples
-
-```red
-name: input "What is your name? "
-; (user enters his name: Bob)
-
-print ["Hello" name "!"]
-; Hello Bob!
+        x: 2
+        
+        result: if? x=2 -> print "yes, that's right!"
+        ; yes, that's right!
+        
+        print result
+        ; true
+        
+        z: 3
+        
+        if? x>z [
+            print "x was greater than z"
+        ]
+        else [
+            print "nope, x was not greater than z"
+        ]
+    
 ```
 
 ## let
@@ -472,31 +290,15 @@ Set symbol to given value
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-let 'x 10         ; x: 10
-print x           ; 10
+        let 'x 10         ; x: 10
+        print x           ; 10
+    
 ```
-
-## native
-
-#### Description
-
-Execute native function with given arguments
-
-#### Usage
-
-<pre>
-<b>native</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
-       <ins>arguments</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:null*
 
 ## new
 
@@ -514,126 +316,34 @@ Create new value by cloning given one
 
 - *:any*
 
-## panic
-
-#### Description
-
-Exit program with error message
-
-#### Usage
-
-<pre>
-<b>panic</b> <ins>message</ins> <i>:string</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|code|<i>:integer</i>|return given exit code|
-
-
-#### Returns
-
-- *:null*
-
-## pause
-
-#### Description
-
-Pause program's execution for the given amount of milliseconds
-
-#### Usage
-
-<pre>
-<b>pause</b> <ins>time</ins> <i>:integer</i>
-</pre>
-
-#### Returns
-
-- *:null*
 
 ## pop
 
 #### Description
 
-Pop top <n> values from stack
+Pop top <number> values from stack
 
 #### Usage
 
 <pre>
-<b>pop</b> <ins>n</ins> <i>:integer</i>
+<b>pop</b> <ins>number</ins> <i>:integer</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|discard||do not return anything|
-
+|discard|<i>:boolean</i>|do not return anything|
 
 #### Returns
 
 - *:any*
 
-## print
-
-#### Description
-
-Print given value to screen with newline
-
-#### Usage
-
-<pre>
-<b>print</b> <ins>value</ins> <i>:any</i>
-</pre>
-
-#### Returns
-
-- *:null*
-
-#### Examples
-
-```red
-print "Hello world!"          ; Hello world!
-prints "Hello "
-prints "world"
-print "!"
-
-; Hello world!
-```
-
-## prints
-
-#### Description
-
-Print given value to screen
-
-#### Usage
-
-<pre>
-<b>prints</b> <ins>value</ins> <i>:any</i>
-</pre>
-
-#### Returns
-
-- *:null*
-
-#### Examples
-
-```red
-prints "Hello "
-prints "world"
-print "!"
-
-; Hello world!
-```
 
 ## push
 
 #### Description
 
-Push given value to stack
+Push given value to stack twice
 
 #### Usage
 
@@ -643,36 +353,8 @@ Push given value to stack
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
-## repeat
-
-#### Description
-
-Repeat action the given number of times
-
-#### Usage
-
-<pre>
-<b>repeat</b> <ins>times</ins> <i>:integer</i>
-       <ins>action</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:null*
-
-#### Examples
-
-```red
-repeat 3 [
-    print "hi there"
-]
-
-; hi there
-; hi there
-; hi there
-```
 
 ## return
 
@@ -688,20 +370,21 @@ Return given value from current function
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-f: function [x][
-    loop 1..x 'y [
-        if y=5 [ return y*2 ]
-    ]
-    return x*2
-]
-
-print f 3         ; 6
-print f 6         ; 10
+        f: function [x][ 
+            loop 1..x 'y [ 
+                if y=5 [ return y*2 ] 
+            ] 
+            return x*2
+        ]
+        
+        print f 3         ; 6
+        print f 6         ; 10
+    
 ```
 
 ## try
@@ -718,26 +401,18 @@ Perform action and catch possible errors
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-try [
-    ; let's try something dangerous
-    print 10 / 0
-]
-
-; we catch the exception but do nothing with it
-try? [
-    ; let's try something dangerous
-    print 10 / 0
-]
-else [
-    print "something went terribly wrong..."
-]
-
-; something went terribly wrong...
+        try [
+            ; let's try something dangerous
+            print 10 / 0
+        ]
+        
+        ; we catch the exception but do nothing with it
+    
 ```
 
 ## try?
@@ -759,15 +434,16 @@ Perform action, catch possible errors and return status
 #### Examples
 
 ```red
-try? [
-    ; let's try something dangerous
-    print 10 / 0
-]
-else [
-    print "something went terribly wrong..."
-]
-
-; something went terribly wrong...
+        try? [
+            ; let's try something dangerous
+            print 10 / 0
+        ]
+        else [
+            print "something went terribly wrong..."
+        ]
+        
+        ; something went terribly wrong...
+    
 ```
 
 ## until
@@ -785,27 +461,28 @@ Execute action until the given condition is true
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-i: 0
-until [
-    print ["i =>" i]
-    i: i + 1
-][i = 10]
-
-; i => 0
-; i => 1
-; i => 2
-; i => 3
-; i => 4
-; i => 5
-; i => 6
-; i => 7
-; i => 8
-; i => 9
+        i: 0 
+        until [
+            print ["i =>" i] 
+            i: i + 1
+        ][i = 10]
+        
+        ; i => 0 
+        ; i => 1 
+        ; i => 2 
+        ; i => 3 
+        ; i => 4 
+        ; i => 5 
+        ; i => 6 
+        ; i => 7 
+        ; i => 8 
+        ; i => 9 
+    
 ```
 
 ## var
@@ -824,11 +501,12 @@ Get symbol value by given name
 
 - *:any*
 
+
 ## when?
 
 #### Description
 
-Check if a specific condition is fulfilled and if so, execute given action
+Check if a specific condition is fulfilled and, if so, execute given action
 
 #### Usage
 
@@ -844,11 +522,12 @@ Check if a specific condition is fulfilled and if so, execute given action
 #### Examples
 
 ```red
-a: 2
-case [a]
-    when? [<2] -> print "a is less than 2"
-    when? [=2] -> print "a is 2"
-    else       -> print "a is greater than 2"
+        a: 2
+        case [a]
+            when? [<2] -> print "a is less than 2"
+            when? [=2] -> print "a is 2"
+            else       -> print "a is greater than 2"
+    
 ```
 
 ## while
@@ -863,28 +542,34 @@ Execute action while the given condition is true
 <b>while</b> <ins>condition</ins> <i>:block</i>
       <ins>action</ins> <i>:block</i>
 </pre>
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|import|<i>:boolean</i>|execute at root level|
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-i: 0
-while [i<10][
-    print ["i =>" i]
-    i: i + 1
-]
-
-; i => 0
-; i => 1
-; i => 2
-; i => 3
-; i => 4
-; i => 5
-; i => 6
-; i => 7
-; i => 8
-; i => 9
+        i: 0 
+        while [i<10][
+            print ["i =>" i] 
+            i: i + 1
+        ]
+        
+        ; i => 0 
+        ; i => 1 
+        ; i => 2 
+        ; i => 3 
+        ; i => 4 
+        ; i => 5 
+        ; i => 6 
+        ; i => 7 
+        ; i => 8 
+        ; i => 9 
+    
 ```

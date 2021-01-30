@@ -4,21 +4,44 @@
 
 <!--ts-->
    * [attr](#attr)
-   * [attr?](#attr-1)
+   * [attr?](#attr?)
+   * [attribute?](#attribute?)
+   * [attributeLabel?](#attributeLabel?)
    * [attrs](#attrs)
    * [benchmark](#benchmark)
+   * [binary?](#binary?)
+   * [block?](#block?)
+   * [boolean?](#boolean?)
+   * [char?](#char?)
+   * [database?](#database?)
+   * [date?](#date?)
+   * [dictionary?](#dictionary?)
    * [help](#help)
    * [info](#info)
+   * [inline?](#inline?)
    * [inspect](#inspect)
-   * [is?](#is)
-   * [set?](#set)
+   * [integer?](#integer?)
+   * [is?](#is?)
+   * [floating?](#floating?)
+   * [function?](#function?)
+   * [label?](#label?)
+   * [literal?](#literal?)
+   * [null?](#null?)
+   * [path?](#path?)
+   * [pathLabel?](#pathLabel?)
+   * [set?](#set?)
    * [stack](#stack)
+   * [standalone?](#standalone?)
+   * [string?](#string?)
+   * [symbol?](#symbol?)
    * [symbols](#symbols)
    * [type](#type)
-
+   * [type?](#type?)
+   * [word?](#word?)
 <!--te-->
 
 ---
+
 
 ## attr
 
@@ -29,42 +52,32 @@ Get given attribute, if it exists
 #### Usage
 
 <pre>
-<b>attr</b> <ins>attribute</ins> <i>:string</i>
+<b>attr</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Returns
 
-- *:null*  
+- *:null*
 - *:any*
 
 #### Examples
 
 ```red
-multiply: function [x][
-    if? attr? "with" [
-        x * attr "with"
-    ]
-    else [
-        2*x
-    ]
-]
-
-print multiply 5
-; 10
-
-print multiply.with: 6 5
-; 60
-greet: function [x][
-    print ["Hello" x "!"]
-    print attrs
-]
-
-greet.later "John"
-
-; Hello John!
-; [
-;    later:    true
-; ]
+        multiply: function [x][
+            if? attr? "with" [ 
+                x * attr "with"
+            ] 
+            else [ 
+                2*x 
+            ]
+        ]
+        
+        print multiply 5
+        ; 10
+        
+        print multiply.with: 6 5
+        ; 60
+    
 ```
 
 ## attr?
@@ -76,7 +89,7 @@ Check if given attribute exists
 #### Usage
 
 <pre>
-<b>attr?</b> <ins>attribute</ins> <i>:string</i>
+<b>attr?</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Returns
@@ -86,19 +99,54 @@ Check if given attribute exists
 #### Examples
 
 ```red
-greet: function [x][
-    if? not? attr? 'later [
-        print ["Hello" x "!"]
-    ]
-    else [
-        print [x "I'm afraid I'll greet you later!"]
-    ]
-]
-
-greet.later "John"
-
-; John I'm afraid I'll greet you later!
+        # greet: function [x][
+        #     if? not? attr? 'later [
+        #         print ["Hello" x "!"]
+        #     ]
+        #     else [
+        #         print [x "I'm afraid I'll greet you later!"]
+        #     ]
+        # ]
+        #
+        # greet.later "John"
+        #
+        # ; John I'm afraid I'll greet you later!
+    
 ```
+
+## attribute?
+
+#### Description
+
+Checks if given value is of type :attribute
+
+#### Usage
+
+<pre>
+<b>attribute?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## attributeLabel?
+
+#### Description
+
+Checks if given value is of type :attributeLabel
+
+#### Usage
+
+<pre>
+<b>attributeLabel?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## attrs
 
@@ -109,7 +157,7 @@ Get dictionary of set attributes
 #### Usage
 
 <pre>
-<b>attrs</b> 
+<b>attrs</b> <ins>name</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Returns
@@ -119,17 +167,18 @@ Get dictionary of set attributes
 #### Examples
 
 ```red
-greet: function [x][
-    print ["Hello" x "!"]
-    print attrs
-]
-
-greet.later "John"
-
-; Hello John!
-; [
-;    later:    true
-; ]
+        greet: function [x][
+            print ["Hello" x "!"]
+            print attrs
+        ]
+        
+        greet.later "John"
+        
+        ; Hello John!
+        ; [
+        ;    later:    true
+        ; ]
+    
 ```
 
 ## benchmark
@@ -146,55 +195,155 @@ Benchmark given code
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-benchmark [
-    ; some process that takes some time
-    loop 1..10000 => prime?
-]
-
-; [benchmark] time: 0.065s
+        benchmark [ 
+            ; some process that takes some time
+            loop 1..10000 => prime? 
+        ]
+        
+        ; [benchmark] time: 0.065s
+    
 ```
+
+## binary?
+
+#### Description
+
+Checks if given value is of type :binary
+
+#### Usage
+
+<pre>
+<b>binary?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## block?
+
+#### Description
+
+Checks if given value is of type :block
+
+#### Usage
+
+<pre>
+<b>block?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## boolean?
+
+#### Description
+
+Checks if given value is of type :boolean
+
+#### Usage
+
+<pre>
+<b>boolean?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## char?
+
+#### Description
+
+Checks if given value is of type :char
+
+#### Usage
+
+<pre>
+<b>char?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## database?
+
+#### Description
+
+Checks if given value is of type :database
+
+#### Usage
+
+<pre>
+<b>database?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## date?
+
+#### Description
+
+Checks if given value is of type :date
+
+#### Usage
+
+<pre>
+<b>date?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## dictionary?
+
+#### Description
+
+Checks if given value is of type :dictionary
+
+#### Usage
+
+<pre>
+<b>dictionary?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## help
 
 #### Description
 
-Print help for given function or  a complete list of built-in functions
+Print a list of all available builtin functions
 
 #### Usage
 
 <pre>
-<b>help</b> <ins>function</ins> <i>:literal</i> <i>:block</i>
+<b>help</b> 
 </pre>
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
-#### Examples
-
-```red
-help
-
-; abs      (value)   get the absolute value for given integer
-; acos     (angle)   calculate the inverse cosine of given angle
-; acosh    (angle)   calculate the inverse hyperbolic cosine of given angle
-; ...
-
-help 'print
-; |------------------------------------------------------------------
-;           print  print given value to screen with newline
-; |------------------------------------------------------------------
-; |          usage  print value  :any
-; |
-; |        returns  :null
-; |------------------------------------------------------------------
-
-```
 
 ## info
 
@@ -207,36 +356,34 @@ Print info for given symbol
 <pre>
 <b>info</b> <ins>symbol</ins> <i>:string</i> <i>:literal</i>
 </pre>
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|get|<i>:boolean</i>|get information as dictionary|
 
 #### Returns
 
-- *:null*  
 - *:dictionary*
+- *:nothing*
 
-#### Examples
 
-```red
-print info 'print
+## inline?
 
-; [
-;    name:           print
-;    description:    print given value to screen with newline
-;    alias:
-;    arguments:      [
-;        [
-;            name:           value
-;            type:           [
-;                :any
-;            ]
-;        ]
-;    ]
-;    attributes:     [
-;    ]
-;    return:         [
-;        :null
-;    ]
-; ]
-```
+#### Description
+
+Checks if given value is of type :inline
+
+#### Usage
+
+<pre>
+<b>inline?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## inspect
 
@@ -252,22 +399,40 @@ Print full dump of given value to screen
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-inspect 3                 ; 3 :integer
-
-a: "some text"
-inspect a                 ; some text :string
+        inspect 3                 ; 3 :integer
+        
+        a: "some text"
+        inspect a                 ; some text :string
+    
 ```
+
+## integer?
+
+#### Description
+
+Checks if given value is of type :integer
+
+#### Usage
+
+<pre>
+<b>integer?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## is?
 
 #### Description
 
-Check if given parameter is of a specific datatype
+Print full dump of given value to screen
 
 #### Usage
 
@@ -283,14 +448,130 @@ Check if given parameter is of a specific datatype
 #### Examples
 
 ```red
-is? :string "hello"       ; => true
-is? :block [1 2 3]        ; => true
-is? :integer "boom"       ; => false
-boom: 12
-print set? 'boom          ; true
-
-print set? 'zoom          ; false
+        is? :string "hello"       ; => true
+        is? :block [1 2 3]        ; => true
+        is? :integer "boom"       ; => false
+    
 ```
+
+## floating?
+
+#### Description
+
+Checks if given value is of type :floating
+
+#### Usage
+
+<pre>
+<b>floating?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## function?
+
+#### Description
+
+Checks if given value is of type :function
+
+#### Usage
+
+<pre>
+<b>function?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## label?
+
+#### Description
+
+Checks if given value is of type :label
+
+#### Usage
+
+<pre>
+<b>label?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## literal?
+
+#### Description
+
+Checks if given value is of type :literal
+
+#### Usage
+
+<pre>
+<b>literal?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## null?
+
+#### Description
+
+Checks if given value is of type :null
+
+#### Usage
+
+<pre>
+<b>null?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## path?
+
+#### Description
+
+Checks if given value is of type :path
+
+#### Usage
+
+<pre>
+<b>path?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## pathLabel?
+
+#### Description
+
+Checks if given value is of type :pathLabel
+
+#### Usage
+
+<pre>
+<b>pathLabel?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## set?
 
@@ -301,7 +582,7 @@ Check if given variable is defined
 #### Usage
 
 <pre>
-<b>set?</b> <ins>symbol</ins> <i>:literal</i>
+<b>set?</b> <ins>symbol</ins> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Returns
@@ -311,10 +592,11 @@ Check if given variable is defined
 #### Examples
 
 ```red
-boom: 12
-print set? 'boom          ; true
-
-print set? 'zoom          ; false
+        boom: 12
+        print set? 'boom          ; true
+        
+        print set? 'zoom          ; false
+    
 ```
 
 ## stack
@@ -333,14 +615,57 @@ Get current stack
 
 - *:dictionary*
 
-#### Examples
 
-```red
-10 15           ; push something to the stack
-print stack
+## standalone?
 
-; [ 10 ]
-```
+#### Description
+
+Checks if current script runs from the command-line
+
+#### Usage
+
+<pre>
+<b>standalone?</b> 
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## string?
+
+#### Description
+
+Checks if given value is of type :string
+
+#### Usage
+
+<pre>
+<b>string?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## symbol?
+
+#### Description
+
+Checks if given value is of type :symbol
+
+#### Usage
+
+<pre>
+<b>symbol?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
 
 ## symbols
 
@@ -361,22 +686,23 @@ Get currently defined symbols
 #### Examples
 
 ```red
-a: 2
-b: "hello"
-
-print symbols
-
-; [
-;    a: 2
-;    b: "hello"
-; ]
+        a: 2
+        b: "hello"
+        
+        print symbols
+        
+        ; [
+        ;    a: 2
+        ;    b: "hello"
+        ; ]
+    
 ```
 
 ## type
 
 #### Description
 
-Get datatype of given value
+Get type of given value
 
 #### Usage
 
@@ -387,3 +713,44 @@ Get datatype of given value
 #### Returns
 
 - *:type*
+
+#### Examples
+
+```red
+        print type 18966          ; :integer
+        print type "hello world"  ; :string
+    
+```
+
+## type?
+
+#### Description
+
+Checks if given value is of type :type
+
+#### Usage
+
+<pre>
+<b>type?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*
+
+
+## word?
+
+#### Description
+
+Checks if given value is of type :word
+
+#### Usage
+
+<pre>
+<b>word?</b> <ins>value</ins> <i>:any</i>
+</pre>
+
+#### Returns
+
+- *:boolean*

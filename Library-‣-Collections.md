@@ -3,34 +3,29 @@
 ---
 
 <!--ts-->
-   * [all?](#all)
-   * [any?](#any)
    * [append](#append)
    * [combine](#combine)
+   * [contains?](#contains?)
    * [drop](#drop)
    * [empty](#empty)
-   * [empty?](#empty-1)
-   * [filter](#filter)
+   * [empty?](#empty?)
+   * [extend](#extend)
    * [first](#first)
    * [flatten](#flatten)
-   * [fold](#fold)
-   * [in](#in)
-   * [in?](#in-1)
+   * [get](#get)
+   * [in?](#in?)
    * [index](#index)
-   * [join](#join)
-   * [key?](#key)
+   * [insert](#insert)
+   * [key?](#key?)
    * [keys](#keys)
    * [last](#last)
-   * [loop](#loop)
-   * [map](#map)
    * [max](#max)
    * [min](#min)
    * [permutate](#permutate)
-   * [range](#range)
    * [remove](#remove)
+   * [repeat](#repeat)
    * [reverse](#reverse)
    * [sample](#sample)
-   * [select](#select)
    * [set](#set)
    * [shuffle](#shuffle)
    * [size](#size)
@@ -40,46 +35,10 @@
    * [take](#take)
    * [unique](#unique)
    * [values](#values)
-
 <!--te-->
 
 ---
 
-## all?
-
-#### Description
-
-Check if all of collection's item satisfy given condition
-
-#### Usage
-
-<pre>
-<b>all?</b> <ins>collection</ins> <i>:block</i>
-     <ins>params</ins> <i>:literal</i> <i>:block</i>
-     <ins>condition</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:boolean*
-
-## any?
-
-#### Description
-
-Check if any of collection's item satisfy given condition
-
-#### Usage
-
-<pre>
-<b>any?</b> <ins>collection</ins> <i>:block</i>
-     <ins>params</ins> <i>:literal</i> <i>:block</i>
-     <ins>condition</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:boolean*
 
 ## append
 
@@ -98,27 +57,28 @@ Append value to given collection
 
 #### Returns
 
-- *:null*  
-- *:string*  
+- *:string*
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-append "hell" "o"         ; => "hello"
-append [1 2 3] 4          ; => [1 2 3 4]
-append [1 2 3] [4 5]      ; => [1 2 3 4 5]
-
-print "hell" ++ "o!"      ; hello!
-print [1 2 3] ++ 4 ++ 5   ; [1 2 3 4 5]
-
-a: "hell"
-append 'a "o"
-print a                   ; hello
-
-b: [1 2 3]
-'b ++ 4
-print b                   ; [1 2 3 4]
+        append "hell" "o"         ; => "hello"
+        append [1 2 3] 4          ; => [1 2 3 4]
+        append [1 2 3] [4 5]      ; => [1 2 3 4 5]
+        
+        print "hell" ++ "o!"      ; hello!             
+        print [1 2 3] ++ 4 ++ 5   ; [1 2 3 4 5]
+        
+        a: "hell"
+        append 'a "o"
+        print a                   ; hello
+        
+        b: [1 2 3]
+        'b ++ 4
+        print b                   ; [1 2 3 4]
+    
 ```
 
 ## combine
@@ -130,8 +90,8 @@ Get combination of elements in given collections
 #### Usage
 
 <pre>
-<b>combine</b> <ins>collection</ins> <i>:block</i>
-        <ins>collection</ins> <i>:block</i>
+<b>combine</b> <ins>collectionA</ins> <i>:block</i>
+        <ins>collectionB</ins> <i>:block</i>
 </pre>
 
 #### Returns
@@ -141,8 +101,56 @@ Get combination of elements in given collections
 #### Examples
 
 ```red
-combine ["one" "two" "three"] [1 2 3]
-; => [[1 "one"] [2 "two"] [3 "three"]]
+        combine ["one" "two" "three"] [1 2 3]
+        ; => [[1 "one"] [2 "two"] [3 "three"]]
+    
+```
+
+## contains?
+
+#### Description
+
+Check if collection contains given value
+
+#### Usage
+
+<pre>
+<b>contains?</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
+          <ins>value</ins> <i>:any</i>
+</pre>
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|regex|<i>:boolean</i>|match against a regular expression|
+
+#### Returns
+
+- *:string*
+- *:dictionary*
+- *:block*
+- *:nothing*
+
+#### Examples
+
+```red
+        arr: [1 2 3 4]
+        
+        contains? arr 5             ; => false
+        contains? arr 2             ; => true
+        
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        contains? dict "John"       ; => true
+        contains? dict "Paul"       ; => false
+        
+        contains? keys dict "name"  ; => true
+        
+        contains? "hello" "x"       ; => false
+    
 ```
 
 ## drop
@@ -160,18 +168,19 @@ Drop first <number> of elements from given collection and return the remaining o
 
 #### Returns
 
-- *:null*  
-- *:string*  
+- *:string*
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-str: drop "some text" 5
-print str                     ; text
-
-arr: 1..10
-drop 'arr 3                   ; arr: [4 5 6 7 8 9 10]
+        str: drop "some text" 5
+        print str                     ; text
+        
+        arr: 1..10
+        drop 'arr 3                   ; arr: [4 5 6 7 8 9 10]
+    
 ```
 
 ## empty
@@ -188,16 +197,17 @@ Empty given collection
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-a: [1 2 3]
-empty 'a              ; a: []
-
-str: "some text"
-empty 'str            ; str: ""
+        a: [1 2 3]
+        empty 'a              ; a: []
+        
+        str: "some text"
+        empty 'str            ; str: ""
+    
 ```
 
 ## empty?
@@ -209,7 +219,7 @@ Check if given collection is empty
 #### Usage
 
 <pre>
-<b>empty?</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
+<b>empty?</b> <ins>collection</ins> <i>:null</i> <i>:string</i> <i>:dictionary</i> <i>:block</i>
 </pre>
 
 #### Returns
@@ -219,45 +229,31 @@ Check if given collection is empty
 #### Examples
 
 ```red
-empty? ""             ; => true
-empty? []             ; => true
-empty? #[]            ; => true
-
-empty [1 "two" 3]     ; => false
+        empty? ""             ; => true
+        empty? []             ; => true
+        empty? #[]            ; => true
+        
+        empty [1 "two" 3]     ; => false
+    
 ```
 
-## filter
+## extend
 
 #### Description
 
-Get collection's items by filtering those that do not fulfil given condition
+Get new dictionary by merging given ones
 
 #### Usage
 
 <pre>
-<b>filter</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
-       <ins>params</ins> <i>:literal</i> <i>:block</i>
-       <ins>condition</ins> <i>:block</i>
+<b>extend</b> <ins>parent</ins> <i>:dictionary</i>
+       <ins>additional</ins> <i>:dictionary</i>
 </pre>
 
 #### Returns
 
-- *:null*  
-- *:block*
+- *:dictionary*
 
-#### Examples
-
-```red
-print filter 1..10 [x][
-    even? x
-]
-; 1 3 5 7 9
-
-arr: 1..10
-filter 'arr 'x -> even? x
-print arr
-; 1 3 5 7 9
-```
 
 ## first
 
@@ -270,13 +266,11 @@ Return the first item of the given collection
 <pre>
 <b>first</b> <ins>collection</ins> <i>:string</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
 |n|<i>:integer</i>|get first <n> items|
-
 
 #### Returns
 
@@ -285,10 +279,11 @@ Return the first item of the given collection
 #### Examples
 
 ```red
-print first "this is some text"       ; t
-print first ["one" "two" "three"]     ; one
-
-print first.n:2 ["one" "two" "three"] ; one two
+        print first "this is some text"       ; t
+        print first ["one" "two" "three"]     ; one
+        
+        print first.n:2 ["one" "two" "three"] ; one two
+    
 ```
 
 ## flatten
@@ -310,100 +305,62 @@ Flatten given collection by eliminating nested blocks
 #### Examples
 
 ```red
-arr: [[1 2 3] [4 5 6]]
-print flatten arr
-; 1 2 3 4 5 6
-
-arr: [[1 2 3] [4 5 6]]
-flatten 'arr
-; arr: [1 2 3 4 5 6]
+        arr: [[1 2 3] [4 5 6]]
+        print flatten arr
+        ; 1 2 3 4 5 6
+        
+        arr: [[1 2 3] [4 5 6]]
+        flatten 'arr
+        ; arr: [1 2 3 4 5 6]
+    
 ```
 
-## fold
+## get
+
+**Alias:** `\`
 
 #### Description
 
-Fold collection's items by applying given action and an initial seed value
+Get collection's item by given index
 
 #### Usage
 
 <pre>
-<b>fold</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
-     <ins>params</ins> <i>:literal</i> <i>:block</i>
-     <ins>action</ins> <i>:block</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|seed|<i>:any</i>|use specific seed value|
-|right||perform right folding|
-
-
-#### Returns
-
-- *:null*  
-- *:block*
-
-#### Examples
-
-```red
-fold 1..10 [x,y]-> x + y
-; => 55 (1+2+3+4..)
-
-fold 1..10 .seed:1 [x,y][ x * y ]
-; => 3628800 (10!)
-
-fold 1..3 [x y]-> x - y
-; => -6
-
-fold.right 1..3 [x y]-> x - y
-; => 2
-```
-
-## in
-
-#### Description
-
-Insert value in collection at given index
-
-#### Usage
-
-<pre>
-<b>in</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:dictionary</i> <i>:block</i>
-   <ins>index</ins> <i>:integer</i> <i>:string</i>
-   <ins>value</ins> <i>:any</i>
+<b>get</b> <ins>collection</ins> <i>:string</i> <i>:date</i> <i>:dictionary</i> <i>:block</i>
+    <ins>index</ins> <i>:integer</i> <i>:string</i> <i>:literal</i>
 </pre>
 
 #### Returns
 
-- *:string*  
-- *:dictionary*  
-- *:block*
+- *:any*
 
 #### Examples
 
 ```red
-in [1 2 3 4] 0 "zero"
-; => ["zero" 1 2 3 4]
-
-print in "heo" 2 "ll"
-; hello
-
-dict: #[
-    name: John
-]
-
-in 'dict 'name "Jane"
-; dict: [name: "Jane"]
-ind: index "hello" "e"
-print ind                 ; 1
-
-print index [1 2 3] 3     ; 2
-
-type index "hello" "x"
-; :null
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        print user\name               ; John
+        
+        print get user 'surname       ; Doe
+        print user \ 'username        ; Doe
+        
+        arr: ["zero" "one" "two"]
+        
+        print arr\1                   ; one
+        
+        print get arr 2               ; two
+        print arr \ 2                 ; two
+        
+        str: "Hello world!"
+        
+        print str\0                   ; H
+        
+        print get str 1               ; e
+        print str \ 1                 ; e
+    
 ```
 
 ## in?
@@ -415,40 +372,42 @@ Check if value exists in given collection
 #### Usage
 
 <pre>
-<b>in?</b> <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
-    <ins>value</ins> <i>:any</i>
+<b>in?</b> <ins>value</ins> <i>:any</i>
+    <ins>collection</ins> <i>:string</i> <i>:dictionary</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|regex||match against a regular expression|
-
+|regex|<i>:boolean</i>|match against a regular expression|
 
 #### Returns
 
-- *:boolean*
+- *:string*
+- *:dictionary*
+- *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-arr: [1 2 3 4]
-
-in? arr 5             ; => false
-in? arr 2             ; => true
-
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-in? dict "John"       ; => true
-in? dict "Paul"       ; => false
-
-in? keys dict "name"  ; => true
-
-in? "hello" "x"       ; => false
+        arr: [1 2 3 4]
+        
+        in? 5 arr             ; => false
+        in? 2 arr             ; => true
+        
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        in? "John" dict       ; => true
+        in? "Paul" dict       ; => false
+        
+        in? "name" keys dict  ; => true
+        
+        in? "x" "hello"       ; => false
+    
 ```
 
 ## index
@@ -466,58 +425,60 @@ Return first index of value in given collection
 
 #### Returns
 
-- *:null*  
-- *:integer*  
+- *:null*
+- *:integer*
 - *:string*
 
 #### Examples
 
 ```red
-ind: index "hello" "e"
-print ind                 ; 1
-
-print index [1 2 3] 3     ; 2
-
-type index "hello" "x"
-; :null
+        ind: index "hello" "e"
+        print ind                 ; 1
+        
+        print index [1 2 3] 3     ; 2
+        
+        type index "hello" "x"
+        ; :null
+    
 ```
 
-## join
+## insert
 
 #### Description
 
-Join collection of strings into string
+Insert value in collection at given index
 
 #### Usage
 
 <pre>
-<b>join</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
+<b>insert</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:dictionary</i> <i>:block</i>
+       <ins>index</ins> <i>:integer</i> <i>:string</i>
+       <ins>value</ins> <i>:any</i>
 </pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|with|<i>:string</i>|use given separator|
-
 
 #### Returns
 
-- *:null*  
+- *:string*
+- *:dictionary*
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-arr: ["one" "two" "three"]
-print join arr
-; onetwothree
-
-print join.with:"," arr
-; one,two,three
-
-join 'arr
-; arr: "onetwothree"
+        insert [1 2 3 4] 0 "zero"
+        ; => ["zero" 1 2 3 4]
+        
+        print insert "heo" 2 "ll"
+        ; hello
+        
+        dict: #[
+            name: John
+        ]
+        
+        insert 'dict 'name "Jane"
+        ; dict: [name: "Jane"]
+    
 ```
 
 ## key?
@@ -540,16 +501,17 @@ Check if dictionary contains given key
 #### Examples
 
 ```red
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-key? user 'age            ; => false
-if key? user 'name [
-    print ["Hello" user\name]
-]
-; Hello John
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        key? user 'age            ; => false
+        if key? user 'name [
+            print ["Hello" user\name]
+        ]
+        ; Hello John
+    
 ```
 
 ## keys
@@ -571,13 +533,14 @@ Get list of keys for given dictionary
 #### Examples
 
 ```red
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-keys user
-=> ["name" "surname"]
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        keys user
+        => ["name" "surname"]
+    
 ```
 
 ## last
@@ -591,13 +554,11 @@ Return the last item of the given collection
 <pre>
 <b>last</b> <ins>collection</ins> <i>:string</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
 |n|<i>:integer</i>|get last <n> items|
-
 
 #### Returns
 
@@ -606,111 +567,11 @@ Return the last item of the given collection
 #### Examples
 
 ```red
-print last "this is some text"       ; t
-print last ["one" "two" "three"]     ; three
-
-print last.n:2 ["one" "two" "three"] ; two three
-```
-
-## loop
-
-#### Description
-
-Loop through collection using given iterator and block
-
-#### Usage
-
-<pre>
-<b>loop</b> <ins>collection</ins> <i>:dictionary</i> <i>:block</i>
-     <ins>params</ins> <i>:literal</i> <i>:block</i>
-     <ins>action</ins> <i>:block</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|with|<i>:literal</i>|use given index|
-
-
-#### Returns
-
-- *:null*
-
-#### Examples
-
-```red
-loop [1 2 3] 'x [
-    print x
-]
-; 1
-; 2
-; 3
-
-loop 1..3 [x][
-    print ["x =>" x]
-]
-; x => 1
-; x => 2
-; x => 3
-
-loop [A a B b C c] [x y][
-    print [x "=>" y]
-]
-; A => a
-; B => b
-; C => c
-
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-loop user [k v][
-    print [k "=>" v]
-]
-; name => John
-; surname => Doe
-
-loop.with:'i ["zero" "one" "two"] 'x [
-    print ["item at:" i "=>" x]
-]
-; 0 => zero
-; 1 => one
-; 2 => two
-```
-
-## map
-
-#### Description
-
-Map collection's items by applying given action
-
-#### Usage
-
-<pre>
-<b>map</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
-    <ins>params</ins> <i>:literal</i> <i>:block</i>
-    <ins>action</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:null*  
-- *:block*
-
-#### Examples
-
-```red
-print map 1..5 [x][
-    2*x
-]
-; 2 4 6 8 10
-
-arr: 1..5
-map 'arr 'x -> 2*x
-print arr
-; 2 4 6 8 10
+        print last "this is some text"       ; t
+        print last ["one" "two" "three"]     ; three
+        
+        print last.n:2 ["one" "two" "three"] ; two three
+    
 ```
 
 ## max
@@ -727,13 +588,14 @@ Get maximum element in given collection
 
 #### Returns
 
-- *:null*  
+- *:null*
 - *:any*
 
 #### Examples
 
 ```red
-print max [4 2 8 5 1 9]       ; 9
+        print max [4 2 8 5 1 9]       ; 9
+    
 ```
 
 ## min
@@ -750,13 +612,14 @@ Get minimum element in given collection
 
 #### Returns
 
-- *:null*  
+- *:null*
 - *:any*
 
 #### Examples
 
 ```red
-print min [4 2 8 5 1 9]       ; 1
+        print min [4 2 8 5 1 9]       ; 1
+    
 ```
 
 ## permutate
@@ -778,41 +641,9 @@ Get all possible permutations of the elements in given collection
 #### Examples
 
 ```red
-permutate [A B C]
-; => [[A B C] [A C B] [C A B] [B A C] [B C A] [C B A]]
-```
-
-## range
-
-**Alias:** `..`
-
-#### Description
-
-Get list of numbers in given range (inclusive)
-
-#### Usage
-
-<pre>
-<b>range</b> <ins>from</ins> <i>:integer</i>
-      <ins>to</ins> <i>:integer</i>
-</pre>
-
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|step|<i>:integer</i>|use step between range values|
-
-
-#### Returns
-
-- *:block*
-
-#### Examples
-
-```red
-print range 1 4       ; 1 2 3 4
-1..10                 ; [1 2 3 4 5 6 7 8 9 10]
+        permutate [A B C]
+        ; => [[A B C] [A C B] [C A B] [B A C] [B C A] [C B A]]
+    
 ```
 
 ## remove
@@ -829,37 +660,71 @@ Remove value from given collection
 <b>remove</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:dictionary</i> <i>:block</i>
        <ins>value</ins> <i>:any</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|key||remove dictionary key|
-|once||remove only first occurrence|
+|key|<i>:boolean</i>|remove dictionary key|
+|once|<i>:boolean</i>|remove only first occurence|
 |index|<i>:integer</i>|remove specific index|
-
 
 #### Returns
 
-- *:null*  
-- *:string*  
-- *:dictionary*  
+- *:string*
+- *:dictionary*
+- *:block*
+- *:nothing*
+
+#### Examples
+
+```red
+        remove "hello" "l"        ; => "heo"
+        print "hello" -- "l"      ; heo
+        
+        str: "mystring"
+        remove 'str "str"         
+        print str                 ; mying
+        
+        print remove.once "hello" "l"
+        ; helo
+        
+        remove [1 2 3 4] 4        ; => [1 2 3]
+    
+```
+
+## repeat
+
+#### Description
+
+Repeat value the given number of times and return new one
+
+#### Usage
+
+<pre>
+<b>repeat</b> <ins>value</ins> <i>:literal</i> <i>:any</i>
+       <ins>times</ins> <i>:integer</i>
+</pre>
+
+#### Returns
+
+- *:string*
 - *:block*
 
 #### Examples
 
 ```red
-remove "hello" "l"        ; => "heo"
-print "hello" -- "l"      ; heo
-
-str: "mystring"
-remove 'str "str"
-print str                 ; mying
-
-print remove.once "hello" "l"
-; helo
-
-remove [1 2 3 4] 4        ; => [1 2 3]
+        print repeat "hello" 3
+        ; hellohellohello
+        
+        repeat [1 2 3] 3
+        ; => [1 2 3 1 2 3 1 2 3]
+        
+        repeat 5 3
+        ; => [5 5 5]
+        
+        repeat [[1 2 3]] 3
+        ; => [[1 2 3] [1 2 3] [1 2 3]]
+    
 ```
 
 ## reverse
@@ -876,19 +741,20 @@ Reverse given collection
 
 #### Returns
 
-- *:null*  
-- *:string*  
+- *:string*
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-print reverse [1 2 3 4]           ; 4 3 2 1
-print reverse "Hello World"       ; dlroW olleH
-
-str: "my string"
-reverse 'str
-print str                         ; gnirts ym
+        print reverse [1 2 3 4]           ; 4 3 2 1
+        print reverse "Hello World"       ; dlroW olleH
+        
+        str: "my string"
+        reverse 'str
+        print str                         ; gnirts ym
+    
 ```
 
 ## sample
@@ -910,42 +776,10 @@ Get a random element from given collection
 #### Examples
 
 ```red
-sample [1 2 3]        ; (return a random number from 1 to 3)
-print sample ["apple" "appricot" "banana"]
-; apple
-```
-
-## select
-
-#### Description
-
-Get collection's items that fulfil given condition
-
-#### Usage
-
-<pre>
-<b>select</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
-       <ins>params</ins> <i>:literal</i> <i>:block</i>
-       <ins>condition</ins> <i>:block</i>
-</pre>
-
-#### Returns
-
-- *:null*  
-- *:block*
-
-#### Examples
-
-```red
-print select 1..10 [x][
-    even? x
-]
-; 2 4 6 8 10
-
-arr: 1..10
-select 'arr 'x -> even? x
-print arr
-; 2 4 6 8 10
+        sample [1 2 3]        ; (return a random number from 1 to 3)
+        print sample ["apple" "appricot" "banana"]
+        ; apple
+    
 ```
 
 ## set
@@ -964,20 +798,21 @@ Set collection's item at index to given value
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-myDict: #[
-    name: "John"
-    age: 34
-]
-
-set myDict 'name "Michael"        ; => [name: "Michael", age: 34]
-
-arr: [1 2 3 4]
-set arr 0 "one"                   ; => ["one" 2 3 4]
+        myDict: #[ 
+            name: "John"
+            age: 34
+        ]
+        
+        set myDict 'name "Michael"        ; => [name: "Michael", age: 34]
+        
+        arr: [1 2 3 4]
+        set arr 0 "one"                   ; => ["one" 2 3 4]
+    
 ```
 
 ## shuffle
@@ -994,17 +829,18 @@ Get given collection shuffled
 
 #### Returns
 
-- *:null*  
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-shuffle [1 2 3 4 5 6]         ; => [1 5 6 2 3 4 ]
-
-arr: [2 5 9]
-shuffle 'arr
-print arr                     ; 5 9 2
+        shuffle [1 2 3 4 5 6]         ; => [1 5 6 2 3 4 ]
+        
+        arr: [2 5 9]
+        shuffle 'arr
+        print arr                     ; 5 9 2
+    
 ```
 
 ## size
@@ -1026,10 +862,11 @@ Get size/length of given collection
 #### Examples
 
 ```red
-str: "some text"
-print size str                ; 9
-
-print size "你好!"              ; 3
+        str: "some text"      
+        print size str                ; 9
+        
+        print size "你好!"              ; 3
+    
 ```
 
 ## slice
@@ -1048,14 +885,15 @@ Get a slice of collection between given indices
 
 #### Returns
 
-- *:string*  
+- *:string*
 - *:block*
 
 #### Examples
 
 ```red
-slice "Hello" 0 3             ; => "Hell"
-print slice 1..10 3 4         ; 4 5
+        slice "Hello" 0 3             ; => "Hell"
+        print slice 1..10 3 4         ; 4 5
+    
 ```
 
 ## sort
@@ -1069,32 +907,31 @@ Sort given block in ascending order
 <pre>
 <b>sort</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|as|<i>:literal</i>|localized by ISO 639-1 language code|
-|sensitive||case-sensitive sort|
-|descending||sort descending|
-
+|as|<i>:literal</i>|localizezd by ISO 639-1 language code|
+|sensitive|<i>:boolean</i>|case-sensitive sorting|
+|descending|<i>:boolean</i>|sort in ascending order|
 
 #### Returns
 
-- *:null*  
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-a: [3 1 6]
-print sort a                  ; 1 3 6
-
-print sort.descending a       ; 6 3 1
-
-b: ["one" "two" "three"]
-sort 'b
-print b                       ; one three two
+        a: [3 1 6]
+        print sort a                  ; 1 3 6
+        
+        print sort.descending a       ; 6 3 1
+        
+        b: ["one" "two" "three"]
+        sort 'b
+        print b                       ; one three two
+    
 ```
 
 ## split
@@ -1108,46 +945,45 @@ Split collection to components
 <pre>
 <b>split</b> <ins>collection</ins> <i>:string</i> <i>:literal</i> <i>:block</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|words||split string by whitespace|
-|lines||split string by lines|
+|words|<i>:boolean</i>|split string by whitespace|
+|lines|<i>:boolean</i>|split string by lines|
 |by|<i>:string</i>|split using given separator|
-|regex|<i>:string</i>|match against a regular expression|
+|regex|<i>:boolean</i>|match against a regular expression|
 |at|<i>:integer</i>|split collection at given position|
-|every|<i>:integer</i>|split collection every number of elements|
-
+|every|<i>:integer</i>|split collection every <n> elements|
 
 #### Returns
 
-- *:null*  
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-split "hello"                 ; => [`h` `e` `l` `l` `o`]
-split.words "hello world"     ; => ["hello" "world"]
-
-split.every: 2 "helloworld"
-; => ["he" "ll" "ow" "or" "ld"]
-
-split.at: 4 "helloworld"
-; => ["hell" "oworld"]
-
-arr: 1..9
-split.at:3 'arr
-; => [ [1 2 3 4] [5 6 7 8 9] ]
+        split "hello"                 ; => [`h` `e` `l` `l` `o`]
+        split.words "hello world"     ; => ["hello" "world"]
+        
+        split.every: 2 "helloworld"
+        ; => ["he" "ll" "ow" "or" "ld"]
+        
+        split.at: 4 "helloworld"
+        ; => ["hell" "oworld"]
+        
+        arr: 1..9
+        split.at:3 'arr
+        ; => [ [1 2 3 4] [5 6 7 8 9] ]
+    
 ```
 
 ## take
 
 #### Description
 
-Return first <number> of elements from given collection
+Keep first <number> of elements from given collection and return the remaining ones
 
 #### Usage
 
@@ -1158,18 +994,19 @@ Return first <number> of elements from given collection
 
 #### Returns
 
-- *:null*  
-- *:string*  
+- *:string*
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-str: take "some text" 5
-print str                     ; some
-
-arr: 1..10
-take 'arr 3                   ; arr: [1 2 3]
+        str: take "some text" 5
+        print str                     ; some
+        
+        arr: 1..10
+        take 'arr 3                   ; arr: [1 2 3]
+    
 ```
 
 ## unique
@@ -1186,18 +1023,19 @@ Get given block without duplicates
 
 #### Returns
 
-- *:null*  
 - *:block*
+- *:nothing*
 
 #### Examples
 
 ```red
-arr: [1 2 4 1 3 2]
-print unique arr              ; 1 2 4 3
-
-arr: [1 2 4 1 3 2]
-unique 'arr
-print arr                     ; 1 2 4 3
+        arr: [1 2 4 1 3 2]
+        print unique arr              ; 1 2 4 3
+        
+        arr: [1 2 4 1 3 2]
+        unique 'arr
+        print arr                     ; 1 2 4 3
+    
 ```
 
 ## values
@@ -1219,11 +1057,12 @@ Get list of values for given dictionary
 #### Examples
 
 ```red
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-values user
-=> ["John" "Doe"]
+        user: #[
+            name: "John"
+            surname: "Doe"
+        ]
+        
+        values user
+        => ["John" "Doe"]
+    
 ```

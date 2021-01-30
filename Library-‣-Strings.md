@@ -5,26 +5,27 @@
 <!--ts-->
    * [capitalize](#capitalize)
    * [color](#color)
+   * [join](#join)
    * [levenshtein](#levenshtein)
    * [lower](#lower)
-   * [lower?](#lower-1)
+   * [lower?](#lower?)
    * [match](#match)
-   * [numeric?](#numeric)
+   * [numeric?](#numeric?)
    * [pad](#pad)
    * [prefix](#prefix)
-   * [prefix?](#prefix-1)
+   * [prefix?](#prefix?)
    * [render](#render)
    * [replace](#replace)
    * [strip](#strip)
    * [suffix](#suffix)
-   * [suffix?](#suffix-1)
+   * [suffix?](#suffix?)
    * [upper](#upper)
-   * [upper?](#upper-1)
-   * [whitespace?](#whitespace)
-
+   * [upper?](#upper?)
+   * [whitespace?](#whitespace?)
 <!--te-->
 
 ---
+
 
 ## capitalize
 
@@ -40,16 +41,17 @@ Convert given string to capitalized
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-print capitalize "hello World"      ; "Hello World"
-
-str: "hello World"
-capitalize 'str                     ; str: "Hello World"
+        print capitalize "hello World"      ; "Hello World"
+        
+        str: "hello World"
+        capitalize 'str                     ; str: "Hello World"
+    
 ```
 
 ## color
@@ -63,23 +65,21 @@ Get colored version of given string
 <pre>
 <b>color</b> <ins>string</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
 |rgb|<i>:integer</i>|use specific RGB color|
-|bold||bold color|
-|black||black foreground|
-|red||red foreground|
-|green||green foreground|
-|yellow||yellow foreground|
-|blue||blue foreground|
-|magenta||magenta foreground|
-|cyan||cyan foreground|
-|white||white foreground|
-|gray||gray foreground|
-
+|bold|<i>:boolean</i>|bold font|
+|black|<i>:boolean</i>|black foreground color|
+|red|<i>:boolean</i>|red foreground color|
+|green|<i>:boolean</i>|green foreground color|
+|yellow|<i>:boolean</i>|yellow foreground color|
+|blue|<i>:boolean</i>|blue foreground color|
+|magenta|<i>:boolean</i>|magenta foreground color|
+|cyan|<i>:boolean</i>|cyan foreground color|
+|white|<i>:boolean</i>|white foreground color|
+|gray|<i>:boolean</i>|gray foreground color|
 
 #### Returns
 
@@ -88,15 +88,54 @@ Get colored version of given string
 #### Examples
 
 ```red
-print color.green "Hello!"                ; Hello! (in green)
-print color.red.bold "Some text"          ; Some text (in red/bold)
+        print color.green "Hello!"                ; Hello! (in green)
+        print color.red.bold "Some text"          ; Some text (in red/bold)
+    
+```
+
+## join
+
+#### Description
+
+Join collection of strings into string
+
+#### Usage
+
+<pre>
+<b>join</b> <ins>collection</ins> <i>:literal</i> <i>:block</i>
+</pre>
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|with|<i>:string</i>|use given separator|
+|path|<i>:boolean</i>|join as path components|
+
+#### Returns
+
+- *:string*
+- *:nothing*
+
+#### Examples
+
+```red
+        arr: ["one" "two" "three"]
+        print join arr
+        ; onetwothree
+        
+        print join.with:"," arr
+        ; one,two,three
+        
+        join 'arr
+        ; arr: "onetwothree"
+    
 ```
 
 ## levenshtein
 
 #### Description
 
-Get the Levenshtein edit distance between given strings
+Calculate Levenshtein distance between given strings
 
 #### Usage
 
@@ -112,8 +151,9 @@ Get the Levenshtein edit distance between given strings
 #### Examples
 
 ```red
-print levenshtein "for" "fur"         ; 1
-print levenshtein "one" "one"         ; 0
+        print levenshtein "for" "fur"         ; 1
+        print levenshtein "one" "one"         ; 0
+    
 ```
 
 ## lower
@@ -130,16 +170,17 @@ Convert given string to lowercase
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-print lower "hello World, 你好!"      ; "hello world, 你好!"
-
-str: "hello World, 你好!"
-lower 'str                           ; str: "hello world, 你好!"
+        print lower "hello World, 你好!"      ; "hello world, 你好!"
+        
+        str: "hello World, 你好!"
+        lower 'str                           ; str: "hello world, 你好!"
+    
 ```
 
 ## lower?
@@ -161,17 +202,18 @@ Check if given string is lowercase
 #### Examples
 
 ```red
-lower? "ñ"               ; => true
-lower? "X"               ; => false
-lower? "Hello World"     ; => false
-lower? "hello"           ; => true
+        lower? "ñ"               ; => true
+        lower? "X"               ; => false
+        lower? "Hello World"     ; => false
+        lower? "hello"           ; => true
+    
 ```
 
 ## match
 
 #### Description
 
-Get matches within string using given regular expression
+Get matches within string, using given regular expression
 
 #### Usage
 
@@ -187,16 +229,17 @@ Get matches within string using given regular expression
 #### Examples
 
 ```red
-print match "hello" "hello"             ; => ["hello"]
-match "x: 123, y: 456" "[0-9]+"         ; => [123 456]
-match "this is a string" "[0-9]+"       ; => []
+        print match "hello" "hello"             ; => ["hello"]
+        match "x: 123, y: 456" "[0-9]+"         ; => [123 456]
+        match "this is a string" "[0-9]+"       ; => []
+    
 ```
 
 ## numeric?
 
 #### Description
 
-Check if given string contains a valid number
+Check if given string is numeric
 
 #### Usage
 
@@ -211,17 +254,18 @@ Check if given string contains a valid number
 #### Examples
 
 ```red
-numeric? "hello"           ; => false
-numeric? "3.14"            ; => true
-numeric? "18966"           ; => true
-numeric? "123xxy"          ; => false
+        numeric? "hello"           ; => false
+        numeric? "3.14"            ; => true
+        numeric? "18966"           ; => true
+        numeric? "123xxy"          ; => false
+    
 ```
 
 ## pad
 
 #### Description
 
-Align string by adding given padding (spaces)
+Check if given string consists only of whitespace
 
 #### Usage
 
@@ -229,14 +273,12 @@ Align string by adding given padding (spaces)
 <b>pad</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
     <ins>padding</ins> <i>:integer</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|center||add padding to both sides|
-|right||add right padding|
-
+|center|<i>:boolean</i>|add padding to both sides|
+|right|<i>:boolean</i>|add right padding|
 
 #### Returns
 
@@ -245,12 +287,13 @@ Align string by adding given padding (spaces)
 #### Examples
 
 ```red
-pad "good" 10                 ; => "      good"
-pad.right "good" 10           ; => "good      "
-pad.center "good" 10          ; => "   good   "
-
-a: "hello"
-pad 'a 10            ; a: "     hello"
+        pad "good" 10                 ; => "      good"
+        pad.right "good" 10           ; => "good      "
+        pad.center "good" 10          ; => "   good   "
+        
+        a: "hello"
+        pad 'a 10            ; a: "     hello"
+    
 ```
 
 ## prefix
@@ -263,21 +306,22 @@ Add given prefix to string
 
 <pre>
 <b>prefix</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
-       <ins>start</ins> <i>:string</i>
+       <ins>prefix</ins> <i>:string</i>
 </pre>
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-prefix "ello" "h"                  ; => "hello"
-
-str: "ello"
-prefix 'str                        ; str: "hello"
+        prefix "ello" "h"                  ; => "hello"
+        
+        str: "ello"
+        prefix 'str                        ; str: "hello"
+    
 ```
 
 ## prefix?
@@ -290,15 +334,13 @@ Check if string starts with given prefix
 
 <pre>
 <b>prefix?</b> <ins>string</ins> <i>:string</i>
-        <ins>start</ins> <i>:string</i>
+        <ins>prefix</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|regex||match against a regular expression|
-
+|regex|<i>:boolean</i>|match against a regular expression|
 
 #### Returns
 
@@ -307,8 +349,9 @@ Check if string starts with given prefix
 #### Examples
 
 ```red
-prefix? "hello" "he"          ; => true
-prefix? "boom" "he"           ; => false
+        prefix? "hello" "he"          ; => true
+        prefix? "boom" "he"           ; => false
+    
 ```
 
 ## render
@@ -324,41 +367,42 @@ Render template with |string| interpolation
 <pre>
 <b>render</b> <ins>template</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|with|<i>:dictionary</i>|use given dictionary|
-
+|single|<i>:boolean</i>|don't render recursively|
+|with|<i>:dictionary</i>|use given dictionary for reference|
 
 #### Returns
 
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-x: 2
-greeting: "hello"
-print ~"|greeting|, your number is |x|"       ; hello, your number is 2
-
-data: #[
-    name: "John"
-    age: 34
-]
-
-print render.with: data
-    "Hello, your name is |name| and you are |age| years old"
-
-; Hello, your name is John and you are 34 years old
+        x: 2
+        greeting: "hello"
+        print ~"|greeting|, your number is |x|"       ; hello, your number is 2
+        
+        data: #[
+            name: "John"
+            age: 34
+        ]
+        
+        print render.with: data 
+            "Hello, your name is |name| and you are |age| years old"
+        
+        ; Hello, your name is John and you are 34 years old
+    
 ```
 
 ## replace
 
 #### Description
 
-Look for substring in given string and replace them given replacement
+Add given suffix to string
 
 #### Usage
 
@@ -367,26 +411,25 @@ Look for substring in given string and replace them given replacement
         <ins>match</ins> <i>:string</i>
         <ins>replacement</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|regex||match against a regular expression|
-
+|regex|<i>:boolean</i>|match against a regular expression|
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-replace "hello" "l" "x"           ; => "hexxo"
-
-str: "hello"
-replace 'str "l" "x"              ; str: "hexxo"
+        replace "hello" "l" "x"           ; => "hexxo"
+        
+        str: "hello"
+        replace 'str "l" "x"              ; str: "hexxo"
+    
 ```
 
 ## strip
@@ -403,16 +446,17 @@ Strip whitespace from given string
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-strip "  this is a string "        ; => "this is a string"
-
-str: "  some string  "
-strip 'str                         ; str: "some string"
+        strip "  this is a string "        ; => "this is a string"
+        
+        str: "  some string  "
+        strip 'str                         ; str: "some string"
+    
 ```
 
 ## suffix
@@ -425,21 +469,22 @@ Add given suffix to string
 
 <pre>
 <b>suffix</b> <ins>string</ins> <i>:string</i> <i>:literal</i>
-       <ins>ending</ins> <i>:string</i>
+       <ins>suffix</ins> <i>:string</i>
 </pre>
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-suffix "hell" "o"                  ; => "hello"
-
-str: "hell"
-suffix 'str                        ; str: "hello"
+        suffix "hell" "o"                  ; => "hello"
+        
+        str: "hell"
+        suffix 'str                        ; str: "hello"
+    
 ```
 
 ## suffix?
@@ -452,15 +497,13 @@ Check if string ends with given suffix
 
 <pre>
 <b>suffix?</b> <ins>string</ins> <i>:string</i>
-        <ins>ending</ins> <i>:string</i>
+        <ins>suffix</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|regex||match against a regular expression|
-
+|regex|<i>:boolean</i>|match against a regular expression|
 
 #### Returns
 
@@ -469,8 +512,9 @@ Check if string ends with given suffix
 #### Examples
 
 ```red
-suffix? "hello" "lo"          ; => true
-suffix? "boom" "lo"           ; => false
+        suffix? "hello" "lo"          ; => true
+        suffix? "boom" "lo"           ; => false
+    
 ```
 
 ## upper
@@ -487,16 +531,17 @@ Convert given string to uppercase
 
 #### Returns
 
-- *:null*  
 - *:string*
+- *:nothing*
 
 #### Examples
 
 ```red
-print upper "hello World, 你好!"       ; "HELLO WORLD, 你好!"
-
-str: "hello World, 你好!"
-upper 'str                           ; str: "HELLO WORLD, 你好!"
+        print upper "hello World, 你好!"       ; "HELLO WORLD, 你好!"
+        
+        str: "hello World, 你好!"
+        upper 'str                           ; str: "HELLO WORLD, 你好!"
+    
 ```
 
 ## upper?
@@ -518,10 +563,11 @@ Check if given string is uppercase
 #### Examples
 
 ```red
-upper? "Ñ"               ; => true
-upper? "x"               ; => false
-upper? "Hello World"     ; => false
-upper? "HELLO"           ; => true
+        upper? "Ñ"               ; => true
+        upper? "x"               ; => false
+        upper? "Hello World"     ; => false
+        upper? "HELLO"           ; => true
+    
 ```
 
 ## whitespace?
@@ -543,7 +589,8 @@ Check if given string consists only of whitespace
 #### Examples
 
 ```red
-whitespace? "hello"           ; => false
-whitespace? " "               ; => true
-whitespace? "\n \n"           ; => true
+        whitespace? "hello"           ; => false
+        whitespace? " "               ; => true
+        whitespace? "\n \n"           ; => true
+    
 ```

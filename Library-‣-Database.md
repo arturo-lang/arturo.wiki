@@ -4,12 +4,12 @@
 
 <!--ts-->
    * [close](#close)
-   * [open](#open)
    * [query](#query)
-
+   * [open](#open)
 <!--te-->
 
 ---
+
 
 ## close
 
@@ -25,7 +25,33 @@ Close given database
 
 #### Returns
 
+- *:nothing*
+
+
+## query
+
+#### Description
+
+Execute command or block of commands in given database and get returned rows
+
+#### Usage
+
+<pre>
+<b>query</b> <ins>database</ins> <i>:database</i>
+      <ins>commands</ins> <i>:string</i> <i>:block</i>
+</pre>
+#### Attributes
+
+|Attribute|Type|Description|
+|---|---|---|
+|id|<i>:boolean</i>|return last INSERT id|
+
+#### Returns
+
 - *:null*
+- *:integer*
+- *:block*
+
 
 ## open
 
@@ -38,32 +64,13 @@ Opens a new database connection and returns database
 <pre>
 <b>open</b> <ins>name</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|sqlite||support for SQLite databases|
-|mysql||support for MySQL databases|
-
-
-#### Returns
-
-- *:database*
-
-## query
-
-#### Description
-
-Execute command in given database
-
-#### Usage
-
-<pre>
-<b>query</b> <ins>database</ins> <i>:database</i>
-      <ins>command</ins> <i>:string</i>
-</pre>
+|sqlite|<i>:boolean</i>|support for SQLite databases|
+|mysql|<i>:boolean</i>|support for MySQL databases|
 
 #### Returns
 
-- *:null*
+- *:integer*

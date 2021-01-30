@@ -3,15 +3,15 @@
 ---
 
 <!--ts-->
-   * [exists?](#exists)
+   * [exists?](#exists?)
    * [read](#read)
    * [unzip](#unzip)
    * [write](#write)
    * [zip](#zip)
-
 <!--te-->
 
 ---
+
 
 ## exists?
 
@@ -24,13 +24,11 @@ Check if given file exists
 <pre>
 <b>exists?</b> <ins>file</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|dir||check for directory|
-
+|dir|<i>:boolean</i>|check for directory|
 
 #### Returns
 
@@ -39,9 +37,10 @@ Check if given file exists
 #### Examples
 
 ```red
-if exists? "somefile.txt" [
-    print "file exists!"
-]
+        if exists? "somefile.txt" [ 
+            print "file exists!" 
+        ]
+    
 ```
 
 ## read
@@ -57,40 +56,38 @@ Read file from given path
 <pre>
 <b>read</b> <ins>file</ins> <i>:string</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|lines||read file lines into block|
-|json||read json file into a valid value|
-|csv||read CSV file into a block of rows|
-|withHeaders||read CSV headers|
-|html*||read html file into node dictionary|
-|markdown*||read markdown and convert to html|
-|binary||read as binary|
-
+|lines|<i>:boolean</i>|read file lines into block|
+|json|<i>:boolean</i>|read CSV file into a block of rows|
+|withHeaders|<i>:boolean</i>|read CSV headers|
+|html|<i>:boolean</i>|read HTML file into node dictionary|
+|markdown|<i>:boolean</i>|read Markdown and convert to HTML|
+|binary|<i>:boolean</i>|read as binary|
 
 #### Returns
 
-- *:string*  
-- *:binary*  
+- *:string*
+- *:binary*
 - *:block*
 
 #### Examples
 
 ```red
-; reading a simple local file
-str: read "somefile.txt"
+        ; reading a simple local file
+        str: read "somefile.txt"
 
-; also works with remote urls
-page: read "http://www.somewebsite.com/page.html"
+        ; also works with remote urls
+        page: read "http://www.somewebsite.com/page.html"
 
-; we can also "read" JSON data as an object
-data: read.json "mydata.json"
+        ; we can also "read" JSON data as an object
+        data: read.json "mydata.json"
 
-; or even convert Markdown to HTML on-the-fly
-html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
+        ; or even convert Markdown to HTML on-the-fly
+        html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
+    
 ```
 
 ## unzip
@@ -108,12 +105,13 @@ Unzip given archive to destination
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-unzip "folder" "archive.zip"
+        unzip "folder" "archive.zip"
+    
 ```
 
 ## write
@@ -127,30 +125,30 @@ Write content to file at given path
 #### Usage
 
 <pre>
-<b>write</b> <ins>file</ins> <i>:string</i>
+<b>write</b> <ins>file</ins> <i>:null</i> <i>:string</i>
       <ins>content</ins> <i>:any</i>
 </pre>
-
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|json||write value as json|
-|binary||write as binary|
-
+|directory|<i>:boolean</i>|create directory at path|
+|json|<i>:boolean</i>|write value as Json|
+|binary|<i>:boolean</i>|write as binary|
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-; write some string data to given file path
-write "somefile.txt" "Hello world!"
+        ; write some string data to given file path
+        write "somefile.txt" "Hello world!"
 
-; we can also write any type of data as JSON
-write.json "data.json" myData
+        ; we can also write any type of data as JSON
+        write.json "data.json" myData
+    
 ```
 
 ## zip
@@ -168,10 +166,11 @@ Zip given files to file at destination
 
 #### Returns
 
-- *:null*
+- *:nothing*
 
 #### Examples
 
 ```red
-zip "dest.zip" ["file1.txt" "img.png"]
+        zip "dest.zip" ["file1.txt" "img.png"]
+    
 ```
