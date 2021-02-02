@@ -6,10 +6,10 @@
    * [extract](#extract)
    * [module](#module)
    * [relative](#relative)
+
 <!--te-->
 
 ---
-
 
 ## extract
 
@@ -22,34 +22,35 @@ Extract components from path
 <pre>
 <b>extract</b> <ins>path</ins> <i>:string</i>
 </pre>
+
 #### Attributes
 
 |Attribute|Type|Description|
 |---|---|---|
-|directory|<i>:boolean</i>|get path directory|
-|basename|<i>:boolean</i>|get path basename (filename+extension)|
-|filename|<i>:boolean</i>|get path filename|
-|extension|<i>:boolean</i>|get path extension|
-|scheme|<i>:boolean</i>|get scheme field from URL|
-|host|<i>:boolean</i>|get host field from URL|
-|port|<i>:boolean</i>|get port field from URL|
-|user|<i>:boolean</i>|get user field from URL|
-|password|<i>:boolean</i>|get password field from URL|
-|path|<i>:boolean</i>|get path field from URL|
-|query|<i>:boolean</i>|get query field from URL|
-|anchor|<i>:boolean</i>|get anchor field from URL|
+|directory||get path directory|
+|basename||get path basename (filename+ext)|
+|filename||get path filename|
+|extension||get path extension|
+|scheme||get scheme field from URL|
+|host||get host field from URL|
+|port||get port field from URL|
+|user||get user field from URL|
+|password||get password field from URL|
+|path||get path field from URL|
+|query||get query field from URL|
+|anchor||get anchor field from URL|
+
 
 #### Returns
 
-- *:string*
+- *:string*  
 - *:dictionary*
-
 
 ## module
 
 #### Description
 
-Get path for given module name
+Get module path for given name
 
 #### Usage
 
@@ -59,7 +60,7 @@ Get path for given module name
 
 #### Returns
 
-- *:null*
+- *:null*  
 - *:string*
 
 #### Examples
@@ -76,7 +77,7 @@ do.import module 'html    ; (imports given module)
 
 #### Description
 
-Get relative path for given path, based on current script's location
+Get relative path for given path based on current script's location
 
 #### Usage
 
