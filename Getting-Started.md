@@ -22,7 +22,7 @@ brew install arturo
 
 ### Manually
 
-> 💡  Arturo should compile practically everywhere: Windows, Linux, Mac OS. If you encounter any issue, or your OS is not supported, drop me a line!
+> 💡  Arturo should compile practically everywhere: Windows, Linux, Mac OS. If you encounter an issue, or your OS is not supported, drop me a line!
 
 #### Prerequisites
 
@@ -32,19 +32,22 @@ brew install arturo
       curl https://nim-lang.org/choosenim/init.sh -sSf | sh
       choosenim stable
 * Dependencies (for Linux):
-   - gtk+-3.0 *(\* needed only for "complete" builds)*
-   - webkit2gtk-4.0 *(\* needed only for "complete" builds)*
+   - gtk+-3.0 *(\* needed only for non-mini builds)*
+   - webkit2gtk-4.0 *(\* needed only for non-mini builds)*
    - libgmp-dev
 
 #### Build & Install Arturo
 
-a) via the main build script
+**a) via the main build script** (*recommended)
 
-    sudo ./build.sh install
+    ./install
 
-The binary will be automatically installed in `/usr/local/bin`
+The binary will be automatically installed in `~/.arturo/bin`
 
-b) via Nimble
+> 💡  For *mini* builds - that is without GTK dependencies and a tiny bit less library functions - just install via `./install mini`
+
+
+**b) via Nimble**
 
     nimble install -Y
 
@@ -54,10 +57,14 @@ The compiler will be built and installed automatically in your `$HOME/.nimble/bi
 
 Just use the existing docker image:
 
-	docker run -it fingidor/arturo-repl
+	docker run -it arturolang/arturo
+
+or (to run a specific local script):
+
+	docker run -it -v $(pwd):/home arturolang/arturo <yourscript.art>
 	
 ### Online
 
-► [arturo-lang.io](http://arturo-lang.io/)
+► ~[arturo-lang.io](http://arturo-lang.io/)~ (Temporarily in maintenance)
 
-<img src="https://raw.githubusercontent.com/arturo-lang/arturo/master/demo.gif"/>
+<img src="https://raw.githubusercontent.com/arturo-lang/arturo/master/docs/demo.gif"/>
