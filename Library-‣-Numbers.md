@@ -62,7 +62,7 @@ Get the absolute value for given integer
 
 ```red
 print abs 6       ; 6
-print abs 6-7     ; 1
+    print abs 6-7     ; 1
 ```
 
 ## acos
@@ -187,7 +187,7 @@ Get average from given collection of numbers
 
 ```red
 print average [2 4 5 6 7 2 3]
-; 4.142857142857143
+    ; 4.142857142857143
 ```
 
 ## cos
@@ -312,9 +312,9 @@ Check if given number is even
 
 ```red
 even? 4           ; => true
-even? 3           ; => false
-
-print select 1..10 => even?       ; 2 4 6 8 10
+    even? 3           ; => false
+    
+    print select 1..10 => even?       ; 2 4 6 8 10
 ```
 
 ## factors
@@ -342,7 +342,7 @@ Get list of factors for given integer
 
 ```red
 factors 16          ; => [1 2 4 8 16]
-factors.prime 16    ; => [2]
+    factors.prime 16    ; => [2]
 ```
 
 ## gcd
@@ -389,10 +389,10 @@ Get median from given collection of numbers
 
 ```red
 print median [2 4 5 6 7 2 3]
-; 6
-
-print median [1 5 2 3 4 7 9 8]
-; 3.5
+    ; 6
+    
+    print median [1 5 2 3 4 7 9 8]
+    ; 3.5
 ```
 
 ## negative?
@@ -415,7 +415,7 @@ Check if given number is negative
 
 ```red
 negative? 5       ; => false
-negative? 6-7     ; => true
+    negative? 6-7     ; => true
 ```
 
 ## odd?
@@ -438,9 +438,9 @@ Check if given number is odd
 
 ```red
 odd? 4            ; => false
-odd? 3            ; => true
-
-print select 1..10 => odd?       ; 1 3 5 7 9
+    odd? 3            ; => true
+    
+    print select 1..10 => odd?       ; 1 3 5 7 9
 ```
 
 ## positive?
@@ -463,7 +463,7 @@ Check if given number is positive
 
 ```red
 positive? 5       ; => true
-positive? 6-7     ; => false
+    positive? 6-7     ; => false
 ```
 
 ## prime?
@@ -486,15 +486,15 @@ Check if given integer is prime
 
 ```red
 prime? 2          ; => true
-prime? 6          ; => false
-prime? 11         ; => true
-
-; let's check the 14th Mersenne:
-; 53113799281676709868958820655246862732959311772703192319944413
-; 82004035598608522427391625022652292856688893294862465010153465
-; 79337652707239409519978766587351943831270835393219031728127
-
-prime? (2^607)-1  ; => true
+    prime? 6          ; => false
+    prime? 11         ; => true
+    
+    ; let's check the 14th Mersenne:
+    ; 53113799281676709868958820655246862732959311772703192319944413
+    ; 82004035598608522427391625022652292856688893294862465010153465
+    ; 79337652707239409519978766587351943831270835393219031728127
+    
+    prime? (2^607)-1  ; => true
 ```
 
 ## product
@@ -518,9 +518,9 @@ Calculate the product of all values in given list
 
 ```red
 print product [3 4]       ; 12
-print product [1 2 4 6]   ; 48
-
-print product 1..10       ; 3628800
+    print product [1 2 4 6]   ; 48
+    
+    print product 1..10       ; 3628800
 ```
 
 ## random
@@ -548,6 +548,8 @@ rnd: random 0 60          ; rnd: (a random number between 0 and 60)
 
 ## range
 
+**Alias:** `..`
+
 #### Description
 
 Get list of numbers in given range (inclusive)
@@ -572,7 +574,7 @@ Get list of numbers in given range (inclusive)
 
 ```red
 print range 1 4       ; 1 2 3 4
-1..10                 ; [1 2 3 4 5 6 7 8 9 10]
+    1..10                 ; [1 2 3 4 5 6 7 8 9 10]
 ```
 
 ## sec
@@ -681,9 +683,9 @@ Calculate the sum of all values in given list
 
 ```red
 print sum [3 4]           ; 7
-print sum [1 2 4 6]       ; 13
-
-print sum 1..10           ; 55
+    print sum [1 2 4 6]       ; 13
+    
+    print sum 1..10           ; 55
 ```
 
 ## tan
@@ -740,5 +742,5 @@ Check if given number is zero
 
 ```red
 zero? 5-5         ; => true
-zero? 4           ; => false
+    zero? 4           ; => false
 ```

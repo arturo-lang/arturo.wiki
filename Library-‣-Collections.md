@@ -65,19 +65,19 @@ Append value to given collection
 
 ```red
 append "hell" "o"         ; => "hello"
-append [1 2 3] 4          ; => [1 2 3 4]
-append [1 2 3] [4 5]      ; => [1 2 3 4 5]
-
-print "hell" ++ "o!"      ; hello!             
-print [1 2 3] ++ 4 ++ 5   ; [1 2 3 4 5]
-
-a: "hell"
-append 'a "o"
-print a                   ; hello
-
-b: [1 2 3]
-'b ++ 4
-print b                   ; [1 2 3 4]
+    append [1 2 3] 4          ; => [1 2 3 4]
+    append [1 2 3] [4 5]      ; => [1 2 3 4 5]
+    
+    print "hell" ++ "o!"      ; hello!             
+    print [1 2 3] ++ 4 ++ 5   ; [1 2 3 4 5]
+    
+    a: "hell"
+    append 'a "o"
+    print a                   ; hello
+    
+    b: [1 2 3]
+    'b ++ 4
+    print b                   ; [1 2 3 4]
 ```
 
 ## combine
@@ -101,7 +101,7 @@ Get combination of elements in given collections
 
 ```red
 combine ["one" "two" "three"] [1 2 3]
-; => [[1 "one"] [2 "two"] [3 "three"]]
+    ; => [[1 "one"] [2 "two"] [3 "three"]]
 ```
 
 ## contains?
@@ -133,21 +133,21 @@ Check if collection contains given value
 
 ```red
 arr: [1 2 3 4]
-
-contains? arr 5             ; => false
-contains? arr 2             ; => true
-
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-contains? dict "John"       ; => true
-contains? dict "Paul"       ; => false
-
-contains? keys dict "name"  ; => true
-
-contains? "hello" "x"       ; => false
+    
+    contains? arr 5             ; => false
+    contains? arr 2             ; => true
+    
+    user: #[
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    contains? dict "John"       ; => true
+    contains? dict "Paul"       ; => false
+    
+    contains? keys dict "name"  ; => true
+    
+    contains? "hello" "x"       ; => false
 ```
 
 ## drop
@@ -173,10 +173,10 @@ Drop first <number> of elements from given collection and return the remaining o
 
 ```red
 str: drop "some text" 5
-print str                     ; text
-
-arr: 1..10
-drop 'arr 3                   ; arr: [4 5 6 7 8 9 10]
+    print str                     ; text
+    
+    arr: 1..10
+    drop 'arr 3                   ; arr: [4 5 6 7 8 9 10]
 ```
 
 ## empty
@@ -199,10 +199,10 @@ Empty given collection
 
 ```red
 a: [1 2 3]
-empty 'a              ; a: []
-
-str: "some text"
-empty 'str            ; str: ""
+    empty 'a              ; a: []
+    
+    str: "some text"
+    empty 'str            ; str: ""
 ```
 
 ## empty?
@@ -225,10 +225,10 @@ Check if given collection is empty
 
 ```red
 empty? ""             ; => true
-empty? []             ; => true
-empty? #[]            ; => true
-
-empty [1 "two" 3]     ; => false
+    empty? []             ; => true
+    empty? #[]            ; => true
+    
+    empty [1 "two" 3]     ; => false
 ```
 
 ## extend
@@ -274,9 +274,9 @@ Return the first item of the given collection
 
 ```red
 print first "this is some text"       ; t
-print first ["one" "two" "three"]     ; one
-
-print first.n:2 ["one" "two" "three"] ; one two
+    print first ["one" "two" "three"]     ; one
+    
+    print first.n:2 ["one" "two" "three"] ; one two
 ```
 
 ## flatten
@@ -299,12 +299,12 @@ Flatten given collection by eliminating nested blocks
 
 ```red
 arr: [[1 2 3] [4 5 6]]
-print flatten arr
-; 1 2 3 4 5 6
-
-arr: [[1 2 3] [4 5 6]]
-flatten 'arr
-; arr: [1 2 3 4 5 6]
+    print flatten arr
+    ; 1 2 3 4 5 6
+    
+    arr: [[1 2 3] [4 5 6]]
+    flatten 'arr
+    ; arr: [1 2 3 4 5 6]
 ```
 
 ## get
@@ -330,28 +330,28 @@ Get collection's item by given index
 
 ```red
 user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-print user\name               ; John
-
-print get user 'surname       ; Doe
-print user \ 'username        ; Doe
-
-arr: ["zero" "one" "two"]
-
-print arr\1                   ; one
-
-print get arr 2               ; two
-print arr \ 2                 ; two
-
-str: "Hello world!"
-
-print str\0                   ; H
-
-print get str 1               ; e
-print str \ 1                 ; e
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    print user\name               ; John
+    
+    print get user 'surname       ; Doe
+    print user \ 'username        ; Doe
+    
+    arr: ["zero" "one" "two"]
+    
+    print arr\1                   ; one
+    
+    print get arr 2               ; two
+    print arr \ 2                 ; two
+    
+    str: "Hello world!"
+    
+    print str\0                   ; H
+    
+    print get str 1               ; e
+    print str \ 1                 ; e
 ```
 
 ## in?
@@ -383,21 +383,21 @@ Check if value exists in given collection
 
 ```red
 arr: [1 2 3 4]
-
-in? 5 arr             ; => false
-in? 2 arr             ; => true
-
-user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-in? "John" dict       ; => true
-in? "Paul" dict       ; => false
-
-in? "name" keys dict  ; => true
-
-in? "x" "hello"       ; => false
+    
+    in? 5 arr             ; => false
+    in? 2 arr             ; => true
+    
+    user: #[
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    in? "John" dict       ; => true
+    in? "Paul" dict       ; => false
+    
+    in? "name" keys dict  ; => true
+    
+    in? "x" "hello"       ; => false
 ```
 
 ## index
@@ -423,12 +423,12 @@ Return first index of value in given collection
 
 ```red
 ind: index "hello" "e"
-print ind                 ; 1
-
-print index [1 2 3] 3     ; 2
-
-type index "hello" "x"
-; :null
+    print ind                 ; 1
+    
+    print index [1 2 3] 3     ; 2
+    
+    type index "hello" "x"
+    ; :null
 ```
 
 ## insert
@@ -456,17 +456,17 @@ Insert value in collection at given index
 
 ```red
 insert [1 2 3 4] 0 "zero"
-; => ["zero" 1 2 3 4]
-
-print insert "heo" 2 "ll"
-; hello
-
-dict: #[
-    name: John
-]
-
-insert 'dict 'name "Jane"
-; dict: [name: "Jane"]
+    ; => ["zero" 1 2 3 4]
+    
+    print insert "heo" 2 "ll"
+    ; hello
+    
+    dict: #[
+        name: John
+    ]
+    
+    insert 'dict 'name "Jane"
+    ; dict: [name: "Jane"]
 ```
 
 ## key?
@@ -490,15 +490,15 @@ Check if dictionary contains given key
 
 ```red
 user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-key? user 'age            ; => false
-if key? user 'name [
-    print ["Hello" user\name]
-]
-; Hello John
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    key? user 'age            ; => false
+    if key? user 'name [
+        print ["Hello" user\name]
+    ]
+    ; Hello John
 ```
 
 ## keys
@@ -521,12 +521,12 @@ Get list of keys for given dictionary
 
 ```red
 user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-keys user
-=> ["name" "surname"]
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    keys user
+    => ["name" "surname"]
 ```
 
 ## last
@@ -554,9 +554,9 @@ Return the last item of the given collection
 
 ```red
 print last "this is some text"       ; t
-print last ["one" "two" "three"]     ; three
-
-print last.n:2 ["one" "two" "three"] ; two three
+    print last ["one" "two" "three"]     ; three
+    
+    print last.n:2 ["one" "two" "three"] ; two three
 ```
 
 ## max
@@ -625,7 +625,7 @@ Get all possible permutations of the elements in given collection
 
 ```red
 permutate [A B C]
-; => [[A B C] [A C B] [C A B] [B A C] [B C A] [C B A]]
+    ; => [[A B C] [A C B] [C A B] [B A C] [B C A] [C B A]]
 ```
 
 ## remove
@@ -661,16 +661,16 @@ Remove value from given collection
 
 ```red
 remove "hello" "l"        ; => "heo"
-print "hello" -- "l"      ; heo
-
-str: "mystring"
-remove 'str "str"         
-print str                 ; mying
-
-print remove.once "hello" "l"
-; helo
-
-remove [1 2 3 4] 4        ; => [1 2 3]
+    print "hello" -- "l"      ; heo
+    
+    str: "mystring"
+    remove 'str "str"         
+    print str                 ; mying
+    
+    print remove.once "hello" "l"
+    ; helo
+    
+    remove [1 2 3 4] 4        ; => [1 2 3]
 ```
 
 ## repeat
@@ -695,16 +695,16 @@ Repeat value the given number of times and return new one
 
 ```red
 print repeat "hello" 3
-; hellohellohello
-
-repeat [1 2 3] 3
-; => [1 2 3 1 2 3 1 2 3]
-
-repeat 5 3
-; => [5 5 5]
-
-repeat [[1 2 3]] 3
-; => [[1 2 3] [1 2 3] [1 2 3]]
+    ; hellohellohello
+    
+    repeat [1 2 3] 3
+    ; => [1 2 3 1 2 3 1 2 3]
+    
+    repeat 5 3
+    ; => [5 5 5]
+    
+    repeat [[1 2 3]] 3
+    ; => [[1 2 3] [1 2 3] [1 2 3]]
 ```
 
 ## reverse
@@ -729,11 +729,11 @@ Reverse given collection
 
 ```red
 print reverse [1 2 3 4]           ; 4 3 2 1
-print reverse "Hello World"       ; dlroW olleH
-
-str: "my string"
-reverse 'str
-print str                         ; gnirts ym
+    print reverse "Hello World"       ; dlroW olleH
+    
+    str: "my string"
+    reverse 'str
+    print str                         ; gnirts ym
 ```
 
 ## sample
@@ -756,8 +756,8 @@ Get a random element from given collection
 
 ```red
 sample [1 2 3]        ; (return a random number from 1 to 3)
-print sample ["apple" "appricot" "banana"]
-; apple
+    print sample ["apple" "appricot" "banana"]
+    ; apple
 ```
 
 ## set
@@ -782,14 +782,14 @@ Set collection's item at index to given value
 
 ```red
 myDict: #[ 
-    name: "John"
-    age: 34
-]
-
-set myDict 'name "Michael"        ; => [name: "Michael", age: 34]
-
-arr: [1 2 3 4]
-set arr 0 "one"                   ; => ["one" 2 3 4]
+        name: "John"
+        age: 34
+    ]
+    
+    set myDict 'name "Michael"        ; => [name: "Michael", age: 34]
+    
+    arr: [1 2 3 4]
+    set arr 0 "one"                   ; => ["one" 2 3 4]
 ```
 
 ## shuffle
@@ -813,10 +813,10 @@ Get given collection shuffled
 
 ```red
 shuffle [1 2 3 4 5 6]         ; => [1 5 6 2 3 4 ]
-
-arr: [2 5 9]
-shuffle 'arr
-print arr                     ; 5 9 2
+    
+    arr: [2 5 9]
+    shuffle 'arr
+    print arr                     ; 5 9 2
 ```
 
 ## size
@@ -839,9 +839,9 @@ Get size/length of given collection
 
 ```red
 str: "some text"      
-print size str                ; 9
-
-print size "你好!"              ; 3
+    print size str                ; 9
+    
+    print size "你好!"              ; 3
 ```
 
 ## slice
@@ -867,7 +867,7 @@ Get a slice of collection between given indices
 
 ```red
 slice "Hello" 0 3             ; => "Hell"
-print slice 1..10 3 4         ; 4 5
+    print slice 1..10 3 4         ; 4 5
 ```
 
 ## sort
@@ -898,13 +898,13 @@ Sort given block in ascending order
 
 ```red
 a: [3 1 6]
-print sort a                  ; 1 3 6
-
-print sort.descending a       ; 6 3 1
-
-b: ["one" "two" "three"]
-sort 'b
-print b                       ; one three two
+    print sort a                  ; 1 3 6
+    
+    print sort.descending a       ; 6 3 1
+    
+    b: ["one" "two" "three"]
+    sort 'b
+    print b                       ; one three two
 ```
 
 ## split
@@ -938,17 +938,17 @@ Split collection to components
 
 ```red
 split "hello"                 ; => [`h` `e` `l` `l` `o`]
-split.words "hello world"     ; => ["hello" "world"]
-
-split.every: 2 "helloworld"
-; => ["he" "ll" "ow" "or" "ld"]
-
-split.at: 4 "helloworld"
-; => ["hell" "oworld"]
-
-arr: 1..9
-split.at:3 'arr
-; => [ [1 2 3 4] [5 6 7 8 9] ]
+    split.words "hello world"     ; => ["hello" "world"]
+    
+    split.every: 2 "helloworld"
+    ; => ["he" "ll" "ow" "or" "ld"]
+    
+    split.at: 4 "helloworld"
+    ; => ["hell" "oworld"]
+    
+    arr: 1..9
+    split.at:3 'arr
+    ; => [ [1 2 3 4] [5 6 7 8 9] ]
 ```
 
 ## take
@@ -974,10 +974,10 @@ Keep first <number> of elements from given collection and return the remaining o
 
 ```red
 str: take "some text" 5
-print str                     ; some
-
-arr: 1..10
-take 'arr 3                   ; arr: [1 2 3]
+    print str                     ; some
+    
+    arr: 1..10
+    take 'arr 3                   ; arr: [1 2 3]
 ```
 
 ## unique
@@ -1001,11 +1001,11 @@ Get given block without duplicates
 
 ```red
 arr: [1 2 4 1 3 2]
-print unique arr              ; 1 2 4 3
-
-arr: [1 2 4 1 3 2]
-unique 'arr
-print arr                     ; 1 2 4 3
+    print unique arr              ; 1 2 4 3
+    
+    arr: [1 2 4 1 3 2]
+    unique 'arr
+    print arr                     ; 1 2 4 3
 ```
 
 ## values
@@ -1028,10 +1028,10 @@ Get list of values for given dictionary
 
 ```red
 user: #[
-    name: "John"
-    surname: "Doe"
-]
-
-values user
-=> ["John" "Doe"]
+        name: "John"
+        surname: "Doe"
+    ]
+    
+    values user
+    => ["John" "Doe"]
 ```

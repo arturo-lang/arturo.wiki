@@ -37,9 +37,9 @@ Check if valueA = valueB (equality)
 
 ```red
 equal? 5 2            ; => false
-equal? 5 6-1          ; => true
-
-print 3=3             ; true
+    equal? 5 6-1          ; => true
+    
+    print 3=3             ; true
 ```
 
 ## greater?
@@ -65,9 +65,9 @@ Check if valueA > valueB (greater than)
 
 ```red
 greater? 5 2          ; => true
-greater? 5 6-1        ; => false
-
-print 3>2             ; true
+    greater? 5 6-1        ; => false
+    
+    print 3>2             ; true
 ```
 
 ## greaterOrEqual?
@@ -93,9 +93,9 @@ Check if valueA >= valueB (greater than or equal)
 
 ```red
 greaterOrEqual? 5 2   ; => true
-greaterOrEqual? 5 4-1 ; => false
-
-print 2>=2            ; true
+    greaterOrEqual? 5 4-1 ; => false
+    
+    print 2>=2            ; true
 ```
 
 ## less?
@@ -121,9 +121,9 @@ Check if valueA < valueB (less than)
 
 ```red
 less? 5 2             ; => false
-less? 5 6+1           ; => true
-
-print 2<3             ; true
+    less? 5 6+1           ; => true
+    
+    print 2<3             ; true
 ```
 
 ## lessOrEqual?
@@ -149,9 +149,9 @@ Check if valueA =< valueB (less than or equal)
 
 ```red
 lessOrEqual? 5 2      ; => false
-lessOrEqual? 5 6-1    ; => true
-
-print 2=<3            ; true
+    lessOrEqual? 5 6-1    ; => true
+    
+    print 2=<3            ; true
 ```
 
 ## notEqual?
@@ -177,7 +177,7 @@ Check if valueA <> valueB (not equal)
 
 ```red
 notEqual? 5 2         ; => true
-notEqual? 5 6-1       ; => false
-
-print 2<>3            ; true
+    notEqual? 5 6-1       ; => false
+    
+    print 2<>3            ; true
 ```

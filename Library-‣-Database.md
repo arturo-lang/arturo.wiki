@@ -74,9 +74,3 @@ Opens a new database connection and returns database
 #### Returns
 
 - *:integer*
-
-#### Examples
-
-```red
-db: open "my.db"    ; opens an SQLite database named 'my.db'
-```

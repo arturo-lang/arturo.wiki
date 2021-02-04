@@ -48,9 +48,9 @@ Convert given string to capitalized
 
 ```red
 print capitalize "hello World"      ; "Hello World"
-
-str: "hello World"
-capitalize 'str                     ; str: "Hello World"
+    
+    str: "hello World"
+    capitalize 'str                     ; str: "Hello World"
 ```
 
 ## color
@@ -88,7 +88,7 @@ Get colored version of given string
 
 ```red
 print color.green "Hello!"                ; Hello! (in green)
-print color.red.bold "Some text"          ; Some text (in red/bold)
+    print color.red.bold "Some text"          ; Some text (in red/bold)
 ```
 
 ## join
@@ -118,14 +118,14 @@ Join collection of strings into string
 
 ```red
 arr: ["one" "two" "three"]
-print join arr
-; onetwothree
-
-print join.with:"," arr
-; one,two,three
-
-join 'arr
-; arr: "onetwothree"
+    print join arr
+    ; onetwothree
+    
+    print join.with:"," arr
+    ; one,two,three
+    
+    join 'arr
+    ; arr: "onetwothree"
 ```
 
 ## levenshtein
@@ -149,7 +149,7 @@ Calculate Levenshtein distance between given strings
 
 ```red
 print levenshtein "for" "fur"         ; 1
-print levenshtein "one" "one"         ; 0
+    print levenshtein "one" "one"         ; 0
 ```
 
 ## lower
@@ -173,9 +173,9 @@ Convert given string to lowercase
 
 ```red
 print lower "hello World, 你好!"      ; "hello world, 你好!"
-
-str: "hello World, 你好!"
-lower 'str                           ; str: "hello world, 你好!"
+    
+    str: "hello World, 你好!"
+    lower 'str                           ; str: "hello world, 你好!"
 ```
 
 ## lower?
@@ -198,9 +198,9 @@ Check if given string is lowercase
 
 ```red
 lower? "ñ"               ; => true
-lower? "X"               ; => false
-lower? "Hello World"     ; => false
-lower? "hello"           ; => true
+    lower? "X"               ; => false
+    lower? "Hello World"     ; => false
+    lower? "hello"           ; => true
 ```
 
 ## match
@@ -224,8 +224,8 @@ Get matches within string, using given regular expression
 
 ```red
 print match "hello" "hello"             ; => ["hello"]
-match "x: 123, y: 456" "[0-9]+"         ; => [123 456]
-match "this is a string" "[0-9]+"       ; => []
+    match "x: 123, y: 456" "[0-9]+"         ; => [123 456]
+    match "this is a string" "[0-9]+"       ; => []
 ```
 
 ## numeric?
@@ -248,9 +248,9 @@ Check if given string is numeric
 
 ```red
 numeric? "hello"           ; => false
-numeric? "3.14"            ; => true
-numeric? "18966"           ; => true
-numeric? "123xxy"          ; => false
+    numeric? "3.14"            ; => true
+    numeric? "18966"           ; => true
+    numeric? "123xxy"          ; => false
 ```
 
 ## pad
@@ -280,11 +280,11 @@ Check if given string consists only of whitespace
 
 ```red
 pad "good" 10                 ; => "      good"
-pad.right "good" 10           ; => "good      "
-pad.center "good" 10          ; => "   good   "
-
-a: "hello"
-pad 'a 10            ; a: "     hello"
+    pad.right "good" 10           ; => "good      "
+    pad.center "good" 10          ; => "   good   "
+    
+    a: "hello"
+    pad 'a 10            ; a: "     hello"
 ```
 
 ## prefix
@@ -309,9 +309,9 @@ Add given prefix to string
 
 ```red
 prefix "ello" "h"                  ; => "hello"
-
-str: "ello"
-prefix 'str                        ; str: "hello"
+    
+    str: "ello"
+    prefix 'str                        ; str: "hello"
 ```
 
 ## prefix?
@@ -340,7 +340,7 @@ Check if string starts with given prefix
 
 ```red
 prefix? "hello" "he"          ; => true
-prefix? "boom" "he"           ; => false
+    prefix? "boom" "he"           ; => false
 ```
 
 ## render
@@ -362,6 +362,7 @@ Render template with |string| interpolation
 |---|---|---|
 |single|<i>:boolean</i>|don't render recursively|
 |with|<i>:dictionary</i>|use given dictionary for reference|
+|template|<i>:boolean</i>|render as a template|
 
 #### Returns
 
@@ -372,18 +373,18 @@ Render template with |string| interpolation
 
 ```red
 x: 2
-greeting: "hello"
-print ~"|greeting|, your number is |x|"       ; hello, your number is 2
-
-data: #[
-    name: "John"
-    age: 34
-]
-
-print render.with: data 
-    "Hello, your name is |name| and you are |age| years old"
-
-; Hello, your name is John and you are 34 years old
+    greeting: "hello"
+    print ~"|greeting|, your number is |x|"       ; hello, your number is 2
+    
+    data: #[
+        name: "John"
+        age: 34
+    ]
+    
+    print render.with: data 
+        "Hello, your name is |name| and you are |age| years old"
+    
+    ; Hello, your name is John and you are 34 years old
 ```
 
 ## replace
@@ -414,9 +415,9 @@ Add given suffix to string
 
 ```red
 replace "hello" "l" "x"           ; => "hexxo"
-
-str: "hello"
-replace 'str "l" "x"              ; str: "hexxo"
+    
+    str: "hello"
+    replace 'str "l" "x"              ; str: "hexxo"
 ```
 
 ## strip
@@ -440,9 +441,9 @@ Strip whitespace from given string
 
 ```red
 strip "  this is a string "        ; => "this is a string"
-
-str: "  some string  "
-strip 'str                         ; str: "some string"
+    
+    str: "  some string  "
+    strip 'str                         ; str: "some string"
 ```
 
 ## suffix
@@ -467,9 +468,9 @@ Add given suffix to string
 
 ```red
 suffix "hell" "o"                  ; => "hello"
-
-str: "hell"
-suffix 'str                        ; str: "hello"
+    
+    str: "hell"
+    suffix 'str                        ; str: "hello"
 ```
 
 ## suffix?
@@ -498,7 +499,7 @@ Check if string ends with given suffix
 
 ```red
 suffix? "hello" "lo"          ; => true
-suffix? "boom" "lo"           ; => false
+    suffix? "boom" "lo"           ; => false
 ```
 
 ## upper
@@ -522,9 +523,9 @@ Convert given string to uppercase
 
 ```red
 print upper "hello World, 你好!"       ; "HELLO WORLD, 你好!"
-
-str: "hello World, 你好!"
-upper 'str                           ; str: "HELLO WORLD, 你好!"
+    
+    str: "hello World, 你好!"
+    upper 'str                           ; str: "HELLO WORLD, 你好!"
 ```
 
 ## upper?
@@ -547,9 +548,9 @@ Check if given string is uppercase
 
 ```red
 upper? "Ñ"               ; => true
-upper? "x"               ; => false
-upper? "Hello World"     ; => false
-upper? "HELLO"           ; => true
+    upper? "x"               ; => false
+    upper? "Hello World"     ; => false
+    upper? "HELLO"           ; => true
 ```
 
 ## whitespace?
@@ -572,6 +573,6 @@ Check if given string consists only of whitespace
 
 ```red
 whitespace? "hello"           ; => false
-whitespace? " "               ; => true
-whitespace? "\n \n"           ; => true
+    whitespace? " "               ; => true
+    whitespace? "\n \n"           ; => true
 ```

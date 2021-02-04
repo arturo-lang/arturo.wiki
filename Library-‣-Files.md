@@ -38,8 +38,8 @@ Check if given file exists
 
 ```red
 if exists? "somefile.txt" [ 
-    print "file exists!" 
-]
+        print "file exists!" 
+    ]
 ```
 
 ## read
@@ -76,16 +76,16 @@ Read file from given path
 
 ```red
 ; reading a simple local file
-str: read "somefile.txt"
+    str: read "somefile.txt"
 
-; also works with remote urls
-page: read "http://www.somewebsite.com/page.html"
+    ; also works with remote urls
+    page: read "http://www.somewebsite.com/page.html"
 
-; we can also "read" JSON data as an object
-data: read.json "mydata.json"
+    ; we can also "read" JSON data as an object
+    data: read.json "mydata.json"
 
-; or even convert Markdown to HTML on-the-fly
-html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
+    ; or even convert Markdown to HTML on-the-fly
+    html: read.markdown "## Hello"     ; "<h2>Hello</h2>"
 ```
 
 ## unzip
@@ -141,10 +141,10 @@ Write content to file at given path
 
 ```red
 ; write some string data to given file path
-write "somefile.txt" "Hello world!"
+    write "somefile.txt" "Hello world!"
 
-; we can also write any type of data as JSON
-write.json "data.json" myData
+    ; we can also write any type of data as JSON
+    write.json "data.json" myData
 ```
 
 ## zip

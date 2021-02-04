@@ -39,9 +39,9 @@ Calculate the binary AND for the given values
 
 ```red
 print and 2 3      ; 2
-
-a: 2
-and 'a 3           ; a: 2
+    
+    a: 2
+    and 'a 3           ; a: 2
 ```
 
 ## nand
@@ -66,9 +66,9 @@ Calculate the binary NAND for the given values
 
 ```red
 print nand 2 3     ; -3
-
-a: 2
-nand 'a 3          ; a: -3
+    
+    a: 2
+    nand 'a 3          ; a: -3
 ```
 
 ## nor
@@ -93,9 +93,9 @@ Calculate the binary NOR for the given values
 
 ```red
 print nor 2 3      ; -4
-
-a: 2
-nor 'a 3           ; a: -4
+    
+    a: 2
+    nor 'a 3           ; a: -4
 ```
 
 ## not
@@ -119,9 +119,9 @@ Calculate the binary complement the given value
 
 ```red
 print not 123      ; -124
-
-a: 123
-not 'a             ; a: -124
+    
+    a: 123
+    not 'a             ; a: -124
 ```
 
 ## or
@@ -146,9 +146,9 @@ Calculate the binary OR for the given values
 
 ```red
 print or 2 3       ; 3
-
-a: 2
-or 'a 3            ; a: 3
+    
+    a: 2
+    or 'a 3            ; a: 3
 ```
 
 ## shl
@@ -173,9 +173,9 @@ Shift-left first value bits by second value
 
 ```red
 print shl 2 3      ; 16
-
-a: 2
-shl 'a 3           ; a: 16
+    
+    a: 2
+    shl 'a 3           ; a: 16
 ```
 
 ## shr
@@ -200,9 +200,9 @@ Shift-right first value bits by second value
 
 ```red
 print shr 16 3     ; 2
-
-a: 16
-shr 'a 3           ; a: 2
+    
+    a: 16
+    shr 'a 3           ; a: 2
 ```
 
 ## xnor
@@ -227,9 +227,9 @@ Calculate the binary XNOR for the given values
 
 ```red
 print xnor 2 3     ; -2
-
-a: 2
-xnor 'a 3          ; a: -2
+    
+    a: 2
+    xnor 'a 3          ; a: -2
 ```
 
 ## xor
@@ -254,7 +254,7 @@ Calculate the binary XOR for the given values
 
 ```red
 print xor 2 3      ; 1
-
-a: 2
-xor 'a 3           ; a: 1
+    
+    a: 2
+    xor 'a 3           ; a: 1
 ```
