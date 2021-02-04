@@ -54,10 +54,10 @@ Print prompt and get user input
 
 ```red
 name: input "What is your name? "
-    ; (user enters his name: Bob)
-    
-    print ["Hello" name "!"]
-    ; Hello Bob!
+; (user enters his name: Bob)
+
+print ["Hello" name "!"]
+; Hello Bob!
 ```
 
 ## print
@@ -102,8 +102,8 @@ Print given value to screen
 
 ```red
 prints "Hello "
-    prints "world"
-    print "!"             
-    
-    ; Hello world!
+prints "world"
+print "!"             
+
+; Hello world!
 ```

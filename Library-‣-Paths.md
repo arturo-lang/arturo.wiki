@@ -66,8 +66,8 @@ Get path for given module name
 
 ```red
 print module 'html        ; /usr/local/lib/arturo/html.art
-    
-    do.import module 'html    ; (imports given module)
+
+do.import module 'html    ; (imports given module)
 ```
 
 ## relative
@@ -92,7 +92,7 @@ Get relative path for given path, based on current script's location
 
 ```red
 ; we are in folder: /Users/admin/Desktop
-    
-    print relative "test.txt"
-    ; /Users/admin/Desktop/test.txt
+
+print relative "test.txt"
+; /Users/admin/Desktop/test.txt
 ```

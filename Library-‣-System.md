@@ -33,10 +33,10 @@ Execute given shell command
 
 ```red
 print execute "pwd"
-    ; /Users/admin/Desktop
-    
-    split.lines execute "ls"
-    ; => ["tests" "var" "data.txt"]
+; /Users/admin/Desktop
+
+split.lines execute "ls"
+; => ["tests" "var" "data.txt"]
 ```
 
 ## exit
@@ -59,8 +59,8 @@ Exit program
 
 ```red
 exit              ; (terminates the program)
-    
-    exit.with: 3      ; (terminates the program with code 3)
+
+exit.with: 3      ; (terminates the program with code 3)
 ```
 
 ## list
@@ -89,20 +89,20 @@ Get files at given path
 
 ```red
 loop list "." 'file [
-       print file
-    ]
-    
-    ; ./tests
-    ; ./var
-    ; ./data.txt
-    
-    loop list.relative "tests" 'file [
-       print file
-    ]
-    
-    ; test1.art
-    ; test2.art
-    ; test3.art
+   print file
+]
+
+; ./tests
+; ./var
+; ./data.txt
+
+loop list.relative "tests" 'file [
+   print file
+]
+
+; test1.art
+; test2.art
+; test3.art
 ```
 
 ## panic
