@@ -527,6 +527,8 @@ is the same as writing:
 if x=2 [ print "x was 2!" ]
 ```
 
+**Use cases**
+
 As you can see, it can be pretty handy. Just remember that `->` can wrap only <u>one</u> *terminal* value.
 
 For example:
@@ -576,6 +578,8 @@ x: $ => [add & &]
 ```
 
 (The first `&` will pop the first argument, and the second the next one - and so on...)
+
+**Use cases**
 
 As you can already imagine, this is perfect for easily defining functions or action blocks that take exactly one parameter.
 
