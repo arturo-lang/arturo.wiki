@@ -551,8 +551,6 @@ loop 1..10 'x [ print x ]
 
 ### Fat right-arrow operator: `=>`
 
-> ⚠️ This is experimental and may still not be stable enough for use in production scripts
-
 The fat right-arrow operator is like a super-charged *simple* right arrow operator (`->`) as described above.
 
 If `->` was used to wrap the following terminal into a block, the `=>` operator does even more.
@@ -560,16 +558,26 @@ If `->` was used to wrap the following terminal into a block, the `=>` operator 
 Let's take this simple example:
 
 ```red
-x: $ => 2+
+x: $ => add
 ```
 
 This is equivalent to writing:
 
 ```red
-x: $[y] [2+y]
+x: $[x,y][add x y]
 ```
 
-Basically, we do as with the `->` operator (wrap the following terminal *or* partial into a block), add an extra anonymous word/variable at the end and also add another parameter block with that anonymous variable in it.
+Basically, it reads the following word, and if it's a function, pushes all it's needed arguments as anonymous variables.
+
+The same could work with a block argument, where `&` can be used as a placeholder for the needed anonymous variables:
+
+```red
+x: $ => [add & &]
+```
+
+(The first `&` will pop the first argument, and the second the next one - and so on...)
+
+---
 
 As you can already imagine, this is perfect for easily defining functions or action blocks that take exactly one parameter.
 
