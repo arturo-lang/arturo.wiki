@@ -577,8 +577,6 @@ x: $ => [add & &]
 
 (The first `&` will pop the first argument, and the second the next one - and so on...)
 
----
-
 As you can already imagine, this is perfect for easily defining functions or action blocks that take exactly one parameter.
 
 For example, to print an array of the even numbers between 1 and 10:
