@@ -2,6 +2,8 @@ The Standard Library is split into different modules/dictionaries for keeping th
 
 Here is the complete list, each one containing all the defined words/function:
 
+### Modules
+
 ---
 
 - [Arithmetic](Library-‣-Arithmetic)
