@@ -113,25 +113,31 @@ Some of the existing *aliases* in the built-in dictionary:
 |Symbol| Aliased word |
 |--|--|
 | `+` | add |
-| `-` | sub |
-| `*` | mul |
-| `/` | div |
-| `%` | mod |
-| `^` | pow |
-| `=` | equal? |
-| `>` | greater? |
-| `<` | less? |
-| `>=` | greaterOrEqual? |
-| `=<` | lessOrEqual? |
-| `<>` | notEqual? |
+| `++` | append |
 | `@` | array |
 | `#` | dictionary |
+| `/` | div |
+| `<=` | dup |
+| `=` | equal? |
+| `//` | fdiv |
 | `$` | function |
-| `~` | render |
+| `\` | get |
+| `>` | greater? |
+| `>=` | greaterOrEqual? |
+| `<` | less? |
+| `=<` | lessOrEqual? |
+| `:` | let |
+| `%` | mod |
+| `*` | mul |
+| `<>` | notEqual? |
+| `^` | pow |
+| `..` | range |
 | `<<` | read |
-| `>>` | write |
-| `++` | append |
+| `./` | relative |
 | `--` | remove |
+| `~` | render |
+| `-` | sub |
+| `>>` | write |
 
 ### Values
 
