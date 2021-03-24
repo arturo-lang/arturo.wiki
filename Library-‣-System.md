@@ -3,43 +3,38 @@
 ---
 
 <!--ts-->
-   * [ensure](#ensure)
+   * [arg](#arg)
+   * [args](#args)
    * [env](#env)
    * [execute](#execute)
    * [exit](#exit)
-   * [list](#list)
    * [panic](#panic)
    * [pause](#pause)
+   * [sys](#sys)
 <!--te-->
 
 ---
 
 
-## ensure
+## arg
 
 #### Description
 
-Assert given condition is true, or exit
-
-#### Usage
-
-<pre>
-<b>ensure</b> <ins>condition</ins> <i>:block</i>
-</pre>
+Access command-line arguments as a list
 
 #### Returns
 
-- *:nothing*
+- *:block*
 
-#### Examples
+## args
 
-```red
-num: input "give me a positive number"
+#### Description
 
-ensure [num > 0]
+A dictionary with all command-line arguments parsed
 
-print "good, the number is positive indeed. let's continue..."
-```
+#### Returns
+
+- *:dictionary*
 
 ## env
 
@@ -120,40 +115,6 @@ exit              ; (terminates the program)
 exit.with: 3      ; (terminates the program with code 3)
 ```
 
-## list
-
-#### Description
-
-Get files in given path
-
-#### Usage
-
-<pre>
-<b>list</b> <ins>path</ins> <i>:string</i>
-</pre>
-#### Attributes
-
-|Attribute|Type|Description|
-|---|---|---|
-|recursive|<i>:boolean</i>|perform recursive search|
-|relative|<i>:boolean</i>|get relative paths|
-
-#### Returns
-
-- *:block*
-
-#### Examples
-
-```red
-loop list "." 'file [
-   print file
-]
-
-; tests
-; var
-; data.txt
-```
-
 ## panic
 
 #### Description
@@ -206,3 +167,13 @@ pause 1000      ; sleeping for one second
 
 print "done. let's continue..."
 ```
+
+## sys
+
+#### Description
+
+Information about the current system
+
+#### Returns
+
+- *:dictionary*

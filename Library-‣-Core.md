@@ -10,10 +10,12 @@
    * [do](#do)
    * [dup](#dup)
    * [else](#else)
+   * [ensure](#ensure)
    * [if](#if)
    * [if?](#if?)
    * [let](#let)
    * [new](#new)
+   * [null](#null)
    * [pop](#pop)
    * [return](#return)
    * [switch](#switch)
@@ -267,6 +269,32 @@ else [
 ]
 ```
 
+## ensure
+
+#### Description
+
+Assert given condition is true, or exit
+
+#### Usage
+
+<pre>
+<b>ensure</b> <ins>condition</ins> <i>:block</i>
+</pre>
+
+#### Returns
+
+- *:nothing*
+
+#### Examples
+
+```red
+num: input "give me a positive number"
+
+ensure [num > 0]
+
+print "good, the number is positive indeed. let's continue..."
+```
+
 ## if
 
 #### Description
@@ -386,6 +414,16 @@ d: new c        ; make a copy of the older string
 print d                 ; HelloWorld
 print c                 ; Hello
 ```
+
+## null
+
+#### Description
+
+The NULL constant
+
+#### Returns
+
+- *:null*
 
 ## pop
 
