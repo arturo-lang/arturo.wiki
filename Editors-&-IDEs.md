@@ -12,7 +12,7 @@ https://github.com/xigoi/vim-arturo
 - **ArtIDE Editor for Windows**: (Thanks @mikeparr :-))    
 http://www.mikeparr.info/artlang.html
 
-- **Pygments**: (Thanks @RickBaretto :-))
+- **Pygments**: (Thanks @RickBarretto :-))
 https://github.com/pygments/pygments/pull/2259
 
 Fonts
