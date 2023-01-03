@@ -9,10 +9,14 @@ If you want to have the latest cutting-edge version of Arturo, the easiest and m
 
       curl https://nim-lang.org/choosenim/init.sh -sSf | sh
       choosenim stable
-* Dependencies (*only* for Linux & full builds):
-   - gtk+-3.0 *(\* needed only for non-mini builds)*
-   - webkit2gtk-4.0 *(\* needed only for non-mini builds)*
-   - libgmp-dev
+* Dependencies (non-MINI builds) 
+   - **Linux**
+       - gtk+-3.0
+       - webkit2gtk-4.0
+       - libgmp-dev
+       - libmpfr-dev
+   - **macOS**
+       - GMP (can be easily installed with `brew update && brew install gmp`)
 
 #### Build & Install Arturo
 
