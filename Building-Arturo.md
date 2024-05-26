@@ -27,9 +27,9 @@ All the process in a nutshell:
 ```bash
 git clone https://github.com/arturo-lang/arturo.git
 cd arturo
-./build.nims install
+./build.nims --install
 ```
 
 After this, Arturo will be installed in `~/.arturo/bin`. Just make sure the aforementioned path is in your `$PATH` as per the installation script instructions.
 
-> 💡  For *mini* builds - that is without GTK dependencies and a tiny bit less library functions - just install via `./build.nims install mini`.
+> 💡  For *mini* builds - that is without GTK dependencies and a tiny bit less library functions - just install via `./build.nims --install --mode mini`.
