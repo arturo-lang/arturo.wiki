@@ -1,2 +1,2 @@
-**Copyright (c) 2019-2022 Arturo Language contributors**  
+**Copyright (c) 2019-2026 Yanis Zafirópulos & Arturo Language contributors**  
 Wiki created and maintained by the community / The official language website is: https://arturo-lang.io
